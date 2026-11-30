@@ -5,6 +5,11 @@ BEGIN
         ALTER TABLE public.model_outputs ADD COLUMN post_id text;
     END IF;
 
+    -- 添加 author_id 列（跨平台关联与溯源必需）
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='model_outputs' AND column_name='author_id') THEN
+        ALTER TABLE public.model_outputs ADD COLUMN author_id text;
+    END IF;
+
     -- 添加 parent_id 列
     IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='model_outputs' AND column_name='parent_id') THEN
         ALTER TABLE public.model_outputs ADD COLUMN parent_id text;
@@ -23,6 +28,9 @@ BEGIN
         ALTER TABLE public.model_outputs ADD COLUMN spread_score float8;
     END IF;
 END $$;
+
+-- author_id 会被关联簇查询用 in(...) 过滤，建索引避免大表超时
+CREATE INDEX IF NOT EXISTS idx_model_outputs_author_id ON public.model_outputs (author_id);
 
 -- 4. 新建跨平台关联簇表
 CREATE TABLE IF NOT EXISTS public.user_associations (
