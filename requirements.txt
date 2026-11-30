@@ -1,0 +1,32 @@
+# Web 服务
+fastapi
+uvicorn[standard]
+requests
+
+# 数据处理与模型
+numpy
+pandas
+torch
+transformers
+safetensors
+scikit-learn
+jieba
+
+# 图计算与统计检验
+networkx
+scipy
+
+# 采集
+scrapling
+beautifulsoup4
+lxml
+
+# 图表（论文 / PPT 脚本）
+matplotlib
+seaborn
+
+# 文档处理（论文与 PPT 生成脚本）
+python-docx
+python-pptx
+PyMuPDF
+Pillow

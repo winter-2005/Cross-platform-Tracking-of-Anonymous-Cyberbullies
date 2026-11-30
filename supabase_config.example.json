@@ -1,0 +1,5 @@
+{
+  "SUPABASE_URL": "https://yhjeeftfzqpwmgjpsptb.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_这里替换成你的可公开密钥",
+  "SUPABASE_SECRET_KEY": "sb_secret_这里替换成你的服务端密钥"
+}

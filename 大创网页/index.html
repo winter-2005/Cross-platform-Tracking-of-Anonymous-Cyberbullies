@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>基于深度学习的跨平台匿名网暴者的身份识别研究</title>
+  <meta name="description" content="跨平台匿名网暴者身份识别的研究型网页，涵盖数据与特征、方法与模型、跨平台对齐、伦理与隐私、实验结果与未来工作。">
+  <style>
+    :root { --bg: #0f1223; --card: #151836; --text: #e7e9f7; --muted: #b9bfdf; --accent: #7c5cff; --accent-2: #24d3ee; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444; }
+    [data-theme="light"] { --bg: #f7f8fe; --card: #ffffff; --text: #111827; --muted: #4b5563; --accent: #5b21b6; --accent-2: #0ea5e9; }
+    html, body { height: 100%; }
+    body { margin: 0; background: radial-gradient(1200px 600px at 10% -20%, rgba(124,92,255,.25), transparent), radial-gradient(800px 400px at 90% -10%, rgba(36,211,238,.25), transparent), var(--bg); color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif; }
+    a { color: var(--accent-2); text-decoration: none; }
+    header { position: sticky; top: 0; backdrop-filter: saturate(160%) blur(10px); background: linear-gradient(180deg, rgba(10,12,24,.9), rgba(10,12,24,.5)); border-bottom: 1px solid rgba(255,255,255,.08); z-index: 20; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 20px 24px; }
+    main { padding: 18px 20px 32px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px rgba(124,92,255,.35); }
+    .title { font-weight: 700; font-size: 20px; letter-spacing: .2px; }
+    .subtitle { font-size: 13px; color: var(--muted); }
+    .toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 12px; flex-wrap: wrap; }
+    .nav { display: flex; gap: 12px; flex-wrap: wrap; }
+    .nav a { padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: var(--muted); font-size: 13px; background: rgba(0,0,0,.25); }
+    .nav a.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+    .nav a:hover { border-color: rgba(255,255,255,.3); color: var(--text); }
+    .controls { display: flex; gap: 10px; align-items: center; }
+    .btn { appearance: none; border: 1px solid rgba(255,255,255,.16); background: var(--card); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; position: relative; z-index: 10; }
+    .btn:hover { border-color: rgba(255,255,255,.28); }
+    .card { transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease; }
+    .card:hover { border-color: rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 28px rgba(0,0,0,.22); transform: translateY(-1px); }
+    .search { width: 220px; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: var(--card); color: var(--text); }
+    .hero { padding: 60px 20px 30px; }
+    .hero h1 { font-size: 34px; line-height: 1.2; margin: 0; }
+    .hero p { margin: 14px 0 0; color: var(--muted); font-size: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-column-gap: 4px; grid-row-gap: 16px; }
+    .card { grid-column: span 12; background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 8px 24px rgba(0,0,0,.18); }
+    #tools, #identity { grid-column: span 12; }
+    .card h2 { margin: 0; font-size: 20px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 12px; }
+    .card:hover { border-color: rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 28px rgba(0,0,0,.22); }
+    .card p, .card li { color: var(--muted); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(124,92,255,.15); color: var(--text); border: 1px solid rgba(124,92,255,.35); padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+    .kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    .kpi .item { background: var(--card); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 12px; }
+    .kpi .v { font-size: 22px; font-weight: 700; }
+    .kpi .t { color: var(--muted); font-size: 12px; }
+    .table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); }
+    .table th, .table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .table th { background: rgba(255,255,255,.04); }
+    .table tbody tr:hover { background: rgba(255,255,255,.03); }
+    .table tbody tr:nth-child(odd) { background: rgba(255,255,255,.015); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+    .ok { background: rgba(34,197,94,.15); color: #22c55e; border: 1px solid rgba(34,197,94,.35); }
+    .warn { background: rgba(245,158,11,.15); color: #f59e0b; border: 1px solid rgba(245,158,11,.35); }
+    .bad { background: rgba(239,68,68,.15); color: #ef4444; border: 1px solid rgba(239,68,68,.35); }
+    footer { margin: 40px 0 60px; color: var(--muted); }
+    @media (min-width: 840px) { .card.span-6 { grid-column: span 6; } .card.span-4 { grid-column: span 4; } }
+    .tabs { display: flex; gap: 8px; margin: 8px 0 16px; flex-wrap: wrap; }
+    .tab-btn { font-weight: 700; letter-spacing: .3px; padding: 10px 14px; border-radius: 12px; cursor: pointer; color: var(--text); border: 1px solid rgba(124,92,255,.45); background: linear-gradient(180deg, rgba(124,92,255,.18), rgba(36,211,238,.12)); box-shadow: 0 4px 12px rgba(124,92,255,.25); transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; position: relative; z-index: 10; }
+    .tab-btn:hover { transform: translateY(-1px); border-color: rgba(124,92,255,.65); box-shadow: 0 6px 16px rgba(124,92,255,.3); }
+    .tab-btn.active { border-color: rgba(124,92,255,.75); background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #ffffff; box-shadow: 0 6px 16px rgba(124,92,255,.35); }
+    .tool { display: none; }
+    .tool.active { display: block; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { color: var(--muted); font-size: 13px; }
+    .field textarea { min-height: 140px; resize: vertical; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: var(--card); color: var(--text); transition: border-color .15s ease, box-shadow .15s ease; position: relative; z-index: 10; }
+    .field input[type="file"], .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field select { padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: var(--card); color: var(--text); appearance: none; transition: border-color .15s ease, box-shadow .15s ease; position: relative; z-index: 10; }
+    .field textarea:focus, .field input[type="text"]:focus, .field input[type="email"]:focus, .field input[type="tel"]:focus, .search:focus, .field select:focus { outline: none; border-color: rgba(124,92,255,.55); box-shadow: 0 0 0 3px rgba(124,92,255,.15); }
+    .field select { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b9bfdf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>"); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px; padding-right: 32px; }
+    .btn.caret::after { content: '▸'; display: inline-block; margin-left: 6px; font-size: 12px; color: var(--muted); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; border: none; }
+    .btn { transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease, background .15s ease; }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.24); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+    .btn.primary:hover { background: linear-gradient(135deg, var(--accent-2), var(--accent)); }
+    .result { background: linear-gradient(180deg, rgba(15,23,42,.6), rgba(15,23,42,.9)); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+    .stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat .box { background: radial-gradient(circle at top left, rgba(124,92,255,.24), rgba(15,23,42,.95)); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 10px; }
+    .stat .v { font-weight: 700; }
+    .small { font-size: 12px; color: var(--muted); }
+    .crawl-text { font-size: 19px; line-height: 1.85; word-break: break-word; white-space: pre-wrap; padding: 18px; background: rgba(255,255,255,.02); }
+    :root { --accent-3: #3b82f6; --accent-4: #22d3ee; --accent-5: #8b5cf6; }
+    [data-theme="light"] { --accent-3: #2563eb; --accent-4: #06b6d4; --accent-5: #7c3aed; }
+    body::before { content:''; position: fixed; inset:0; pointer-events:none; background: radial-gradient(1200px 600px at 10% -20%, rgba(124,92,255,.12), transparent), radial-gradient(800px 400px at 90% -10%, rgba(36,211,238,.12), transparent); animation: aura 20s ease-in-out infinite; }
+    @keyframes aura { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(6px) } }
+    #bgfx { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    #bg-canvas { width: 100%; height: 100%; display: block; filter: blur(24px); opacity: .55; mix-blend-mode: screen; }
+    .logo { position: relative; }
+    .logo::after { content:''; position:absolute; inset:-4px; border-radius: 14px; background: radial-gradient(circle, rgba(124,92,255,.45), transparent 60%); filter: blur(6px); opacity:.6; animation: pulse 3.5s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{ transform: scale(1); opacity:.6 } 50%{ transform: scale(1.06); opacity:.9 } }
+    .card { position: relative; overflow: hidden; }
+    .card::before { content:''; position:absolute; inset:0; border-radius: 16px; padding:1px; background: conic-gradient(from 0deg, rgba(124,92,255,.35), rgba(36,211,238,.35), rgba(255,107,107,.25), rgba(255,209,102,.25), rgba(124,92,255,.35)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 16s linear infinite; opacity:.16; }
+    @keyframes spin { to { transform: rotate(1turn) } }
+    .card-head h2 { background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3)); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: moveGrad 20s ease infinite; }
+    .badge { background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3)); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 4px 14px rgba(124,92,255,.25); background-size: 200% 200%; animation: moveGrad 12s ease infinite; }
+    .tab-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3)); background-size: 200% 200%; animation: moveGrad 14s linear infinite; }
+    @keyframes moveGrad { 0%{ background-position: 0% 50% } 50%{ background-position: 100% 50% } 100%{ background-position: 0% 50% } }
+    #content > article.reveal { opacity: 0; transform: translateY(8px) scale(.995); transition: transform .5s cubic-bezier(.2,.6,.3,1), opacity .5s ease; }
+    #content > article.revealed { opacity: 1; transform: none; }
+    .table tbody tr:hover { background: linear-gradient(90deg, rgba(124,92,255,.08), rgba(36,211,238,.06)); }
+    #bgfx { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    main { position: relative; z-index: 1; }
+    body::after { content:''; position: fixed; inset:0; pointer-events:none; background:
+      conic-gradient(from 90deg at 30% 20%, rgba(124,92,255,.10), rgba(36,211,238,.08), rgba(255,209,102,.06), rgba(6,214,160,.06), rgba(124,92,255,.10)),
+      radial-gradient(1000px 600px at 80% -20%, rgba(255,255,255,.04), transparent);
+      mix-blend-mode: screen; opacity:.45; filter: blur(28px) saturate(110%); animation: aurora 28s ease-in-out infinite alternate; }
+    @keyframes aurora { 0%{ transform: translateY(-8px) scale(1) rotate(0deg) } 50%{ transform: translateY(6px) scale(1.04) rotate(10deg) } 100%{ transform: translateY(-4px) scale(1) rotate(0deg) } }
+    @media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none } }
+  </style>
+</head>
+<body>
+  <div id="bgfx"><canvas id="bg-canvas"></canvas></div>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <div class="title">跨平台匿名网暴者身份识别研究</div>
+          <div class="subtitle">采集与识别工具页</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <nav class="nav">
+          <a href="/home.html">Home</a>
+          <a href="/index.html" class="active">功能页面</a>
+          <a href="/legal.html">法律咨询</a>
+        </nav>
+        <div class="controls">
+          <input id="search" class="search" type="search" placeholder="在页面中搜索…">
+          <button id="theme" class="btn">切换深浅色</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="grid" id="content">
+
+      <article class="card" id="tools">
+        <div class="card-head"><h2>风险检测</h2><span class="badge">工具集</span></div>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tool-crawl">源抓取</button>
+          <button class="tab-btn" data-tab="tool-risk">风险评估</button>
+          <button class="tab-btn" data-tab="tool-sim">相似度对比</button>
+        </div>
+
+        <div id="tool-crawl" class="tool active">
+          <div class="row">
+            <div class="field">
+              <label>站点类型</label>
+              <select id="crawl-site">
+                <option value="weibo">微博</option>
+                <option value="tieba">贴吧</option>
+                <option value="generic" selected>通用</option>
+              </select>
+              <label>目标页面 URL</label>
+              <input id="crawl-url" type="text" placeholder="例如：https://weibo.com/… 或 https://tieba.baidu.com/…">
+              <div style="margin-top:8px">
+                <button id="crawl-start" class="btn primary caret">开始抓取</button>
+                <button id="crawl-stop" class="btn caret" disabled>停止</button>
+              </div>
+              <div id="crawl-status" style="margin-top:12px; font-size:13px; color:var(--muted);"></div>
+            </div>
+            <div class="result" style="overflow:auto; max-height:700px">
+              <table class="table" id="crawl-table">
+                <thead>
+                  <tr><th colspan="4">最新抓取内容</th></tr>
+                  <tr><th>来源平台</th><th>抓取时间</th><th>状态</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="tool-risk" class="tool">
+          <div class="row">
+            <div class="field">
+              <label>全库待评估数据 (包含源抓取数据)</label>
+              <div style="margin-top:4px">
+                <button id="risk-eval-all" class="btn primary">一键评估全部</button>
+                <button id="risk-sync" class="btn">刷新最新数据</button>
+                <button id="risk-sort" class="btn">按风险分排序</button>
+              </div>
+              <div id="risk-status" style="margin-top:12px; font-size:13px; color:var(--muted);"></div>
+              <div class="result" style="overflow:auto; max-height:600px; margin-top:8px">
+                <table class="table" id="risk-table">
+                  <thead><tr><th>文本内容</th><th>风险分</th><th>网暴等级</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="result">
+              <div class="stat">
+                <div class="box"><div class="v" id="risk-avg">—</div><div class="small">平均风险</div></div>
+                <div class="box"><div class="v" id="risk-high">—</div><div class="small">高风险条数</div></div>
+                <div class="box"><div class="v" id="risk-count">—</div><div class="small">总评论数</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tool-sim" class="tool">
+          <div class="row">
+            <div class="field">
+              <label>自动比对最新抓取内容</label>
+              <div style="margin-top:4px;">
+                <button id="sim-auto-compare" class="btn primary">比对最新抓取内容</button>
+              </div>
+              <p style="font-size:13px; color:var(--muted); margin-top:8px;">
+                此功能会自动取用在“源抓取”中最新抓取的内容，并在全库中进行相似度计算和关联分析，寻找高相似度的历史关联记录。
+              </p>
+              
+              <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <label>文本组比较 (A/B)</label>
+                <div style="display: flex; gap: 12px; margin-top: 8px;">
+                  <textarea id="sim-a" style="flex: 1; width: 100%; box-sizing: border-box;" placeholder="用于与 B 比较的文本组…"></textarea>
+                  <textarea id="sim-b" style="flex: 1; width: 100%; box-sizing: border-box;" placeholder="用于与 A 比较的文本组…"></textarea>
+                </div>
+                <div style="margin-top: 8px;">
+                  <button id="sim-run" class="btn primary">计算相似度</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="result">
+              <div class="small">关联相似度结果</div>
+              <div id="sim-auto-results" style="margin-top:8px; font-size:13px; color:var(--muted); overflow:auto; max-height:400px;">
+                  暂无比对结果...
+              </div>
+              
+              <div class="stat" style="margin-top: 24px;">
+                <div class="box"><div class="v" id="sim-score">—</div><div class="small">AB相似度</div></div>
+                <div class="box"><div class="v" id="sim-style">—</div><div class="small">风格接近度</div></div>
+                <div class="box"><div class="v" id="sim-toxic">—</div><div class="small">毒性模式</div></div>
+              </div>
+              <div id="sim-detail" class="small" style="margin-top:10px"></div>
+            </div>
+          </div>
+          
+          <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="field">
+                    <label>全库检索：发现相似历史记录 (Backend Search)</label>
+                    <textarea id="sim-search-input" placeholder="输入一段文本，查找数据库中相似的谣言/攻击文案…"></textarea>
+                    <div>
+                        <button id="sim-search-btn" class="btn primary">搜索相似记录</button>
+                    </div>
+                </div>
+                <div class="result" style="overflow:auto; max-height:300px">
+                    <div class="small">检索结果 (Top 5)</div>
+                    <div id="sim-search-results" style="margin-top:8px; font-size:13px; color:var(--muted);">
+                        暂无搜索结果...
+                    </div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="identity">
+        <div class="card-head"><h2>身份识别与跨平台关联</h2><span class="badge">GNN深度分析</span></div>
+        <div class="row">
+          <div class="field">
+            <label>跨平台分析引擎 (GraphSAGE)</label>
+            <p style="font-size:13px; color:var(--muted); margin:4px 0 12px;">
+              基于图神经网络，自动识别 V2EX、Reddit 等平台间的潜在关联账号。
+            </p>
+            <div>
+              <button id="gnn-run" class="btn primary">运行全网关联分析</button>
+              <button id="gnn-refresh" class="btn">刷新关联结果</button>
+            </div>
+            <div style="margin-top:12px" id="gnn-status"></div>
+          </div>
+          <div class="result" style="overflow:auto; max-height:400px">
+            <div class="small">发现的跨平台关联簇 (Clusters)</div>
+            <div id="gnn-clusters" style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">
+              <!-- Clusters will be injected here -->
+              <div style="color:var(--muted); font-size:13px; padding:10px;">暂无数据，请点击运行分析...</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    <footer>
+      <div class="wrap"></div>
+    </footer>
+  </main>
+
+  <script>
+    // Configuration for API endpoint
+    // If we are on port 5500 (Live Server) or 3000 (React dev), point to backend at 8000
+    // Otherwise (if we are served by backend at 8000), use relative path
+    const getApiBase = () => {
+        const port = window.location.port;
+        if (port === '5500' || port === '3000' || port === '5173') {
+            return 'http://127.0.0.1:8000';
+        }
+        return '';
+    };
+    const API_BASE = getApiBase();
+
+    const root = document.documentElement
+    const themeBtn = document.getElementById('theme')
+    const search = document.getElementById('search')
+    const bgfx = (() => {
+      let canvas, ctx, w=0, h=0, raf=null, t=0, ox=0, oy=0, tox=0, toy=0, palette=[]
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+      const makePalette = () => ['--accent','--accent-2'].map(v=>cssVar(v)).filter(Boolean)
+      const lerp = (a,b,k)=>a+(b-a)*k
+      const resize = () => { w = window.innerWidth; h = window.innerHeight; canvas.width = w; canvas.height = h }
+      const onMove = e => { tox = (e.clientX - w/2)/w; toy = (e.clientY - h/2)/h }
+      const updatePalette = () => { palette = makePalette() }
+      class Node {
+        constructor(){ this.x = Math.random()*w; this.y = Math.random()*h; this.vx = (Math.random()-0.5)*0.4; this.vy = (Math.random()-0.5)*0.4; this.r = 1 + Math.random()*1.4 }
+        step(){ this.x += this.vx + ox*0.8; this.y += this.vy + oy*0.8; if(this.x<0||this.x>w) this.vx*=-1; if(this.y<0||this.y>h) this.vy*=-1 }
+        draw(color){ ctx.globalAlpha = 0.22; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI*2); ctx.fill() }
+      }
+      let nodes=[]
+      let edges=[]
+      const connect = () => {
+        const c1 = palette[0]||'#7c5cff'
+        const c2 = palette[1]||'#24d3ee'
+        const maxD = Math.min(180, Math.max(120, Math.round(Math.min(w,h)*0.18)))
+        ctx.lineWidth = 0.6
+        edges.length = 0
+        for(let i=0;i<nodes.length;i++){
+          const a = nodes[i]
+          for(let j=i+1;j<nodes.length;j++){
+            const b = nodes[j]
+            const dx = a.x - b.x, dy = a.y - b.y
+            const d = Math.sqrt(dx*dx + dy*dy)
+            if(d < maxD){
+              const alpha = Math.max(0.05, 1 - d/maxD) * 0.28
+              ctx.globalAlpha = alpha
+              ctx.strokeStyle = d < maxD*0.55 ? c1 : c2
+              ctx.beginPath()
+              ctx.moveTo(a.x, a.y)
+              ctx.lineTo(b.x, b.y)
+              ctx.stroke()
+              if(Math.random() < 0.065){
+                edges.push({ ax:a.x, ay:a.y, bx:b.x, by:b.y, t: 0, col: ctx.strokeStyle })
+              }
+            }
+          }
+        }
+      }
+      const pulses = () => {
+        edges.forEach(e => {
+          e.t += 0.02
+          if(e.t >= 1){ e.t = 0 }
+          const x = e.ax + (e.bx - e.ax) * e.t
+          const y = e.ay + (e.by - e.ay) * e.t
+          ctx.globalAlpha = 0.9
+          ctx.fillStyle = e.col
+          ctx.beginPath()
+          ctx.arc(x, y, 1.6, 0, Math.PI*2)
+          ctx.fill()
+        })
+      }
+      const tick = () => {
+        if(prefersReduced) return
+        raf = requestAnimationFrame(tick)
+        t += 1
+        ox = lerp(ox, tox, 0.06)
+        oy = lerp(oy, toy, 0.06)
+        ctx.clearRect(0,0,w,h)
+        ctx.globalCompositeOperation = 'lighter'
+        nodes.forEach(n=>{ n.step(); n.draw(palette[(n.r>1.6)?1:0]||'#7c5cff') })
+        connect()
+        pulses()
+        ctx.globalCompositeOperation = 'source-over'
+      }
+      const init = () => {
+        const holder = document.createElement('div')
+        holder.id='bgfx'
+        const c = document.createElement('canvas')
+        holder.appendChild(c)
+        document.body.appendChild(holder)
+        canvas=c
+        ctx=canvas.getContext('2d')
+        resize()
+        updatePalette()
+        const count = Math.min(85, Math.round(Math.sqrt(w*h)/38))
+        nodes = new Array(count).fill(0).map(()=>new Node())
+        window.addEventListener('resize', () => { resize(); nodes = new Array(count).fill(0).map(()=>new Node()) })
+        window.addEventListener('mousemove', onMove, {passive:true})
+        tick()
+      }
+      return { init, updatePalette }
+    })()
+    bgfx.init()
+    const headerWrap = document.querySelector('header .wrap')
+    const navEl = document.querySelector('.toolbar .nav')
+    const ctrlEl = document.querySelector('.toolbar .controls')
+    function alignContent(){ if(!headerWrap || !navEl || !ctrlEl) return; const wr = headerWrap.getBoundingClientRect(); const nl = navEl.getBoundingClientRect(); const cr = ctrlEl.getBoundingClientRect(); const extra = Math.round(wr.width * 0.12); const ml = Math.max(0, Math.round(nl.left - wr.left) + extra); const mr = Math.max(0, Math.round(wr.right - cr.right) + extra); Array.from(document.querySelectorAll('#content > article')).forEach(el => { el.style.marginLeft = ml+'px'; el.style.marginRight = mr+'px' }) }
+    alignContent()
+    window.addEventListener('resize', alignContent)
+    const sections = Array.from(document.querySelectorAll('#content > article'))
+    const revealEls = Array.from(document.querySelectorAll('#content > article'))
+    revealEls.forEach(el => el.classList.add('reveal'))
+    const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('revealed'); io.unobserve(e.target) } }) }, {threshold: 0.15})
+    revealEls.forEach(el => io.observe(el))
+    const getTheme = () => localStorage.getItem('theme') || 'dark'
+    const setTheme = t => { if (t === 'light') root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme'); localStorage.setItem('theme', t); bgfx.updatePalette() }
+    setTheme(getTheme())
+    themeBtn.addEventListener('click', () => { const t = getTheme() === 'light' ? 'dark' : 'light'; setTheme(t) })
+    const btns = Array.from(document.querySelectorAll('.btn'))
+    btns.forEach(b=>{ b.style.position='relative'; b.style.overflow='hidden'; b.addEventListener('click', e=>{ const r = b.getBoundingClientRect(); const x = e.clientX - r.left; const y = e.clientY - r.top; const d = Math.max(r.width,r.height); const s = document.createElement('span'); s.style.position='absolute'; s.style.left=(x-d/2)+'px'; s.style.top=(y-d/2)+'px'; s.style.width=d+'px'; s.style.height=d+'px'; s.style.borderRadius='999px'; s.style.background='radial-gradient(circle, rgba(255,255,255,.35), rgba(255,255,255,0) 60%)'; s.style.transform='scale(0)'; s.style.opacity='0.8'; s.style.pointerEvents='none'; s.style.transition='transform .5s ease, opacity .8s ease'; b.appendChild(s); requestAnimationFrame(()=>{ s.style.transform='scale(1)'; s.style.opacity='0'; }); setTimeout(()=>{ s.remove() }, 800) }) })
+    const norm = s => s.toLowerCase()
+    const textOf = el => norm(el.textContent || '')
+    const filter = q => { const n = norm(q); sections.forEach(sec => { const hit = textOf(sec).includes(n); sec.style.display = hit ? '' : 'none' }) }
+    search.addEventListener('input', e => filter(e.target.value))
+    const tabs = Array.from(document.querySelectorAll('.tab-btn'))
+    const tools = Array.from(document.querySelectorAll('.tool'))
+    tabs.forEach(b => b.addEventListener('click', () => { tabs.forEach(x => x.classList.remove('active')); tools.forEach(t => t.classList.remove('active')); b.classList.add('active'); document.getElementById(b.dataset.tab).classList.add('active') }))
+    const toxicLex = ['傻', '蠢', '垃圾', '滚', '臭', '狗', '废物', '死', '去死', '黑', '喷', '脑残', '疯', '烂', '菜', '崽子', 'sb', 'shit', 'idiot', 'stupid', 'hate']
+    const negLex = ['差', '坏', '不行', '讨厌', '愤怒', '失望', '生气', '可耻', '糟糕', '恶心', '失败', '悲伤']
+    const emojiRe = /[\u{1F300}-\u{1FAD6}\u{1F600}-\u{1F64F}]/u
+    const riskAvgEl = document.getElementById('risk-avg')
+    const riskHighEl = document.getElementById('risk-high')
+    const riskCountEl = document.getElementById('risk-count')
+    const riskDetailEl = document.getElementById('risk-detail')
+    const animateNumber = (el, to) => { const from = Number(el.textContent||0) || 0; const dur = 600; const t0 = performance.now(); const step = now => { const p = Math.min(1,(now - t0)/dur); const v = Math.round(from + (to - from)*p); el.textContent = String(v); if (p<1) requestAnimationFrame(step) }; requestAnimationFrame(step) }
+    const countHits = (t, lex) => { const n = norm(t); let c = 0; const hits = []; lex.forEach(w => { const k = norm(w); const m = (n.match(new RegExp(k,'g'))||[]).length; if (m>0){ c+=m; hits.push(w+':'+m) } }); return {c, hits} }
+    const riskEval = t => { const len = t.length; const ex = (t.match(/!/g)||[]).length; const qm = (t.match(/\?/g)||[]).length; const upper = (t.match(/[A-Z]/g)||[]).length; const {c:h, hits} = countHits(t, toxicLex); const {c:nc} = countHits(t, negLex); const emo = emojiRe.test(t) ? 1 : 0; const base = h*18 + nc*8 + Math.min(ex,6)*6 + Math.min(qm,6)*4 + Math.min(upper/Math.max(len,1)*100,30); const score = Math.max(0, Math.min(100, Math.round(base + emo*3))) ; const level = score>=75?'高':score>=45?'中':'低'; return {score, level, hits}
+    }
+    let riskData = []
+    const riskTableBody = document.getElementById('risk-table').querySelector('tbody')
+    const riskStatus = document.getElementById('risk-status')
+    
+    const riskRender = () => { 
+        riskTableBody.innerHTML = riskData.map(r=>{
+            const scoreVal = r.score ?? r.risk_score;
+            const scoreStr = scoreVal !== undefined && scoreVal !== null ? Number(scoreVal).toFixed(2) : '—';
+            const levelStr = r.level || r.prediction || '待评估';
+            return '<tr><td style="word-break: break-word;">'+esc(r.text)+'</td><td>'+scoreStr+'</td><td><span class="pill '+(levelStr==='待评估'?'warn':(levelStr==='网暴'?'bad':'ok'))+'">'+levelStr+'</span></td></tr>';
+        }).join('') 
+    }
+    
+    const riskSync = document.getElementById('risk-sync')
+    const riskEvalAll = document.getElementById('risk-eval-all')
+    const riskSort = document.getElementById('risk-sort')
+    
+    riskSync.addEventListener('click', async () => { 
+        riskSync.disabled = true;
+        riskStatus.innerHTML = '<span style="color:var(--muted)">正在刷新数据...</span>';
+        try {
+            await loadRiskData(); 
+            riskStatus.innerHTML = '<span style="color:var(--ok)">数据已刷新</span>';
+        } catch(e) {
+            riskStatus.innerHTML = '<span style="color:var(--bad)">刷新失败: ' + e + '</span>';
+        } finally {
+            riskSync.disabled = false;
+        }
+    })
+    
+    riskEvalAll.addEventListener('click', async () => { 
+        riskEvalAll.disabled = true;
+        riskEvalAll.textContent = "正在调用后端评估...";
+        riskStatus.innerHTML = '<span style="color:var(--accent-2)">正在调用后端模型进行批量风险评估并更新图计算，这可能需要几十秒时间...</span>';
+        try {
+            const resp = await fetch(API_BASE + '/api/assess-risk', { method: 'POST' });
+            const res = await resp.json();
+            if(res.error) {
+                riskStatus.innerHTML = '<span style="color:var(--bad)">后端评估失败: ' + res.error + '</span>';
+            } else {
+                riskStatus.innerHTML = '<span style="color:var(--ok)">评估完成！共评估了 ' + res.assessed_count + ' 条待评估数据。</span>';
+                await loadRiskData(); // 会自动更新 riskData 并重新渲染
+                if(res.similarity_link && simAutoResults) {
+                    const linked = res.similarity_link.filter(x => x && !x.error);
+                    if(linked.length) {
+                        simAutoResults.innerHTML = linked.map(item => {
+                            const matches = item.matches || [];
+                            const matchHtml = matches.length
+                                ? matches.map(m => `
+                                    <div style="background:rgba(255,255,255,0.05); padding:10px; border-radius:8px; margin-top:6px;">
+                                        <div style="display:flex; justify-content:space-between;">
+                                            <span style="color:var(--accent-2); font-weight:bold;">${(Number(m.similarity||0)*100).toFixed(1)}% 相似</span>
+                                            <span class="pill ${Number(m.risk_score||0) > 50 ? 'bad':'ok'}">风险分: ${Number(m.risk_score||0).toFixed(0)}</span>
+                                        </div>
+                                        <div style="color:var(--muted); margin-top:4px;">${esc(m.text || '')}</div>
+                                    </div>
+                                `).join('')
+                                : '<div style="color:var(--ok); margin-top:6px;">未发现显著历史相似内容</div>';
+                            return `
+                                <div style="margin-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:10px;">
+                                    <div style="color:var(--text);"><strong>新评估高风险文本：</strong>${esc(item.text).substring(0, 120)}...</div>
+                                    ${matchHtml}
+                                </div>
+                            `;
+                        }).join('');
+                    }
+                }
+            }
+        } catch(e) {
+            riskStatus.innerHTML = '<span style="color:var(--bad)">请求后端失败: ' + e + '</span>';
+            // Fallback to local evaluation if backend fails
+            riskData = riskData.map(r=>{ const ev = riskEval(r.text); return {...r, score: ev.score, level: ev.level} }); 
+            riskRender();
+        } finally {
+            riskEvalAll.disabled = false;
+            riskEvalAll.textContent = "一键评估全部";
+            
+            const n = riskData.length; 
+            const avg = n?Math.round(riskData.reduce((a,b)=>a+(Number(b.score||b.risk_score)||0),0)/n):0; 
+            const high = riskData.filter(r=> (Number(r.score||r.risk_score)||0)>=75 || r.level === '网暴' || r.prediction === '网暴').length; 
+            animateNumber(riskAvgEl, avg); 
+            animateNumber(riskHighEl, high); 
+            animateNumber(riskCountEl, n); 
+        }
+    })
+    
+    riskSort.addEventListener('click', () => { 
+        riskData = riskData.slice().sort((a,b)=> {
+            const scoreA = Number(a.score ?? a.risk_score) || 0;
+            const scoreB = Number(b.score ?? b.risk_score) || 0;
+            return scoreB - scoreA;
+        }); 
+        riskRender(); 
+    })
+    const simA = document.getElementById('sim-a')
+    const simB = document.getElementById('sim-b')
+    const simRun = document.getElementById('sim-run')
+    const simScoreEl = document.getElementById('sim-score')
+    const simStyleEl = document.getElementById('sim-style')
+    const simToxicEl = document.getElementById('sim-toxic')
+    const simDetailEl = document.getElementById('sim-detail')
+    
+    // 增加缺失的 splitLines 辅助函数
+    const splitLines = txt => (txt||'').split(/\r?\n/).map(x=>x.trim()).filter(x=>x);
+    
+    // New Search Elements
+    const simSearchInput = document.getElementById('sim-search-input')
+    const simSearchBtn = document.getElementById('sim-search-btn')
+    const simSearchResults = document.getElementById('sim-search-results')
+    
+    // Auto Compare
+    const simAutoCompare = document.getElementById('sim-auto-compare')
+    const simAutoResults = document.getElementById('sim-auto-results')
+    
+    if(simAutoCompare) {
+        simAutoCompare.addEventListener('click', async () => {
+            if (!crawlData || crawlData.length === 0) {
+                alert("没有最新抓取的数据，请先在源抓取中获取数据。");
+                return;
+            }
+            
+            simAutoCompare.disabled = true;
+            simAutoCompare.textContent = "比对中...";
+            simAutoResults.innerHTML = "正在全库检索最新抓取的内容...";
+            
+            try {
+                // Let's just pick the top 5 most recent texts to compare
+                const textsToCompare = crawlData.slice(0, 5);
+                let resultsHtml = '';
+                
+                for (const item of textsToCompare) {
+                    const resp = await fetch(API_BASE + '/api/similarity/search', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({text: item.text, limit: 3})
+                    });
+                    const data = await resp.json();
+                    
+                    resultsHtml += `<div style="margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                        <div style="color:var(--text); margin-bottom: 8px;"><strong>源文本:</strong> ${esc(item.text).substring(0, 100)}...</div>`;
+                        
+                    if(data.error) {
+                        resultsHtml += `<div style="color:var(--bad)">错误: ${data.error}</div>`;
+                    } else {
+                        const realMatches = data.filter(r => r.text !== item.text && r.similarity > 0.5);
+                        if (realMatches.length === 0) {
+                            resultsHtml += `<div style="color:var(--ok)">没有高相似的历史内容。</div>`;
+                        } else {
+                            realMatches.forEach(r => {
+                                resultsHtml += `
+                                <div style="background:rgba(255,255,255,0.05); padding:10px; border-radius:8px; margin-bottom:4px;">
+                                    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                                        <span style="color:var(--accent-2); font-weight:bold;">${(r.similarity*100).toFixed(1)}% 相似</span>
+                                        <span class="pill ${r.risk_score > 50 ? 'bad' : 'ok'}">风险分: ${Number(r.risk_score).toFixed(0)}</span>
+                                    </div>
+                                    <div style="color:var(--muted); margin-bottom:4px;">${esc(r.text)}</div>
+                                </div>`;
+                            });
+                        }
+                    }
+                    resultsHtml += `</div>`;
+                }
+                
+                simAutoResults.innerHTML = resultsHtml;
+                
+            } catch(e) {
+                simAutoResults.innerHTML = `<span style="color:var(--bad)">请求失败: ${e}</span>`;
+            } finally {
+                simAutoCompare.disabled = false;
+                simAutoCompare.textContent = "比对最新抓取内容";
+            }
+        });
+    }
+
+    simRun.addEventListener('click', async () => { 
+        const ta = splitLines(simA.value).join('\n');
+        const tb = splitLines(simB.value).join('\n');
+        if(!ta || !tb) { alert("请确保文本组 A 和 B 都不为空"); return; }
+        
+        simRun.disabled = true;
+        simRun.textContent = "计算中...";
+        
+        try {
+             // Call backend
+             const resp = await fetch(API_BASE + '/api/similarity/compare', {
+                 method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({text_a: ta, text_b: tb})
+            });
+            const data = await resp.json();
+            
+            if(data.error) {
+                alert("计算出错: " + data.error);
+            } else {
+                simScoreEl.textContent = Number(data.similarity).toFixed(4);
+                simStyleEl.textContent = "—"; 
+                simToxicEl.textContent = "—";
+                simDetailEl.textContent = "基于 BERT 语义特征计算 (Backend)";
+            }
+        } catch(e) {
+            alert("请求失败: " + e);
+        } finally {
+            simRun.disabled = false;
+            simRun.textContent = "计算相似度";
+        }
+    })
+    
+    if(simSearchBtn) {
+        simSearchBtn.addEventListener('click', async () => {
+            const txt = simSearchInput.value.trim();
+            if(!txt) { alert("请输入要搜索的文本"); return; }
+            
+            simSearchBtn.disabled = true;
+            simSearchBtn.textContent = "搜索中...";
+            simSearchResults.innerHTML = "正在检索数据库...";
+            
+            try {
+                 const resp = await fetch(API_BASE + '/api/similarity/search', {
+                     method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({text: txt, limit: 5})
+                });
+                const data = await resp.json();
+                
+                if(data.error) {
+                    simSearchResults.innerHTML = '<span style="color:var(--bad)">错误: '+data.error+'</span>';
+                } else if(data.length === 0) {
+                    simSearchResults.innerHTML = "未找到相似记录。";
+                } else {
+                    simSearchResults.innerHTML = data.map(r => `
+                        <div style="background:rgba(255,255,255,0.05); padding:10px; border-radius:8px; margin-bottom:8px;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                                <span style="color:var(--accent-2); font-weight:bold;">${(r.similarity*100).toFixed(1)}% 相似</span>
+                                <span class="pill ${r.risk_score > 50 ? 'bad' : 'ok'}">风险分: ${Number(r.risk_score).toFixed(0)}</span>
+                            </div>
+                            <div style="color:var(--text); margin-bottom:4px;">${esc(r.text)}</div>
+                            <div style="color:var(--muted); font-size:11px;">
+                                来源: ${r.platform} | 时间: ${new Date(r.created_at*1000).toLocaleString()}
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch(e) {
+                simSearchResults.innerHTML = '<span style="color:var(--bad)">请求失败: '+e+'</span>';
+            } finally {
+                simSearchBtn.disabled = false;
+                simSearchBtn.textContent = "搜索相似记录";
+            }
+        })
+    }
+
+    const crawlSite = document.getElementById('crawl-site')
+    const crawlUrl = document.getElementById('crawl-url')
+    const crawlStart = document.getElementById('crawl-start')
+    const crawlStop = document.getElementById('crawl-stop')
+    const crawlStatus = document.getElementById('crawl-status')
+    const crawlTableBody = document.getElementById('crawl-table').querySelector('tbody')
+    crawlSite.addEventListener('change', () => { const v = crawlSite.value; if(v==='weibo'){ crawlUrl.value = 'https://weibo.com' } else if(v==='tieba'){ crawlUrl.value = 'https://tieba.baidu.com' } else { crawlUrl.value = '' } })
+    let crawlTimer = null
+    let crawlData = []
+    let isScraping = false
+    const hasZh = s => /[\u4e00-\u9fa5]/.test(s)
+    const normUrl = u => { if(!u) return ''; return u; }
+    const extractLines = txt => { const lines = (txt||'').split(/\r?\n/).map(x=>x.trim()).filter(x=>x.length>=8 && hasZh(x)); const uniq = []; const seen = new Set(); lines.forEach(l=>{ const k = l.toLowerCase(); if(!seen.has(k)){ seen.add(k); uniq.push(l) } }); return uniq }
+    const esc = s => (String(s||'')).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m]))
+    const renderCrawl = () => { crawlTableBody.innerHTML = crawlData.map(r=>'<tr><td class="crawl-text" colspan="4">'+esc(r.text)+'</td></tr><tr><td><a href="'+(r.source||'#')+'" target="_blank">来源</a></td><td>'+(r.ts||'—')+'</td><td>'+(r.score??'—')+'</td><td>'+(r.level??'—')+'</td></tr>').join('') }
+    
+    const renderCrawlFromDb = (data) => {
+        crawlTableBody.innerHTML = data.slice(0, 100).map(r=>{
+            const levelStr = r.prediction || r.level || '待评估';
+            const sourceStr = r.source || r.platform || '#';
+            const timeStr = r.ts || (r.created_at ? new Date(r.created_at*1000).toLocaleString() : '—');
+            const scoreVal = r.score ?? r.risk_score;
+            const scoreStr = scoreVal !== undefined && scoreVal !== null ? Number(scoreVal).toFixed(2) : '—';
+            return '<tr><td class="crawl-text" colspan="4">'+esc(r.text)+'</td></tr><tr><td>'+sourceStr+'</td><td>'+timeStr+'</td><td>'+scoreStr+'</td><td><span class="pill '+(levelStr==='待评估'?'warn':(levelStr==='网暴'?'bad':'ok'))+'">'+levelStr+'</span></td></tr>';
+        }).join('')
+    }
+    
+    const doScrape = async () => {
+        if(!isScraping) return;
+        const url = crawlUrl.value.trim();
+        if(!url) {
+            alert("请输入目标 URL");
+            crawlStop.click();
+            return;
+        }
+        
+        crawlStatus.innerHTML = '<span style="color:var(--accent-2)">正在请求后端爬虫服务，请耐心等待 (约需5-15秒)...</span>';
+        
+        try {
+            const resp = await fetch(API_BASE + '/api/scrape-url', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({url: url})
+            });
+            const res = await resp.json();
+            
+            if(res.error) {
+                crawlStatus.innerHTML = '<span style="color:var(--bad)">抓取出错: ' + res.error + '</span>';
+            } else if(res.data && res.data.length > 0) {
+                // Prepend new data to crawlData
+                crawlData = res.data.concat(crawlData);
+                renderCrawlFromDb(crawlData);
+                const db = res.db_write || {};
+                if(db.status === 'ok') {
+                    crawlStatus.innerHTML = '<span style="color:var(--ok)">成功抓取 ' + res.data.length + ' 条；已落库 ' + (db.inserted ?? db.attempted ?? res.data.length) + ' 条，状态：' + (db.detail || 'ok') + '。</span>';
+                } else if(db.status === 'error') {
+                    crawlStatus.innerHTML = '<span style="color:var(--warn)">抓取成功 ' + res.data.length + ' 条，但落库失败：' + (db.detail || '未知错误') + '</span>';
+                } else {
+                    crawlStatus.innerHTML = '<span style="color:var(--warn)">抓取成功 ' + res.data.length + ' 条，当前未配置 Supabase，未执行落库。</span>';
+                }
+            } else {
+                crawlStatus.innerHTML = '<span style="color:var(--warn)">页面访问成功，但未提取到有效内容。</span>';
+            }
+        } catch(e) {
+            crawlStatus.innerHTML = '<span style="color:var(--bad)">请求后端失败: ' + e + '</span>';
+        }
+        
+        // 单次抓取即停止，不进行循环轮询
+        crawlStop.click();
+    }
+    
+    crawlStart.addEventListener('click', () => { 
+        if(isScraping) return;
+        isScraping = true;
+        crawlStart.disabled = true;
+        crawlStop.disabled = false;
+        crawlStart.textContent = "抓取中...";
+        doScrape();
+    })
+    
+    crawlStop.addEventListener('click', () => { 
+        isScraping = false;
+        if(crawlTimer) clearTimeout(crawlTimer);
+        crawlStart.disabled = false;
+        crawlStop.disabled = true;
+        crawlStart.textContent = "开始抓取";
+        if(crawlStatus.innerText.includes("正在请求")) {
+            crawlStatus.innerHTML = '<span style="color:var(--muted)">已发送停止指令。</span>';
+        }
+    })
+    
+    // 加载真实风险数据
+    const loadRiskData = async () => {
+        const resp = await fetch(API_BASE + '/api/risk-data');
+        const data = await resp.json();
+        if(data && data.length) {
+            riskData = data; // 格式: {text, source, ts, score, level...}
+            renderCrawlFromDb(data);
+            riskRender(); // 更新 risk tab 的表格
+            updateStats();
+        }
+    }
+    
+    const updateStats = async () => {
+        const resp = await fetch(API_BASE + '/api/stats');
+        const stats = await resp.json();
+        if(stats) {
+            animateNumber(riskAvgEl, stats.avg_confidence * 100); // 暂时用置信度代替
+            animateNumber(riskHighEl, stats.high_risk_count);
+            animateNumber(riskCountEl, stats.total_comments);
+        }
+    }
+
+    // 初始化加载
+    loadRiskData();
+
+    const gnnRun = document.getElementById('gnn-run')
+    const gnnRefresh = document.getElementById('gnn-refresh')
+    const gnnStatus = document.getElementById('gnn-status')
+    const gnnClusters = document.getElementById('gnn-clusters')
+    
+    const renderClusters = (clusters) => {
+        if(!clusters || Object.keys(clusters).length === 0) {
+            gnnClusters.innerHTML = '<div style="color:var(--muted); font-size:13px; padding:10px;">未发现显著的关联簇，或数据不足。</div>';
+            return;
+        }
+        
+        let html = '';
+        Object.entries(clusters).forEach(([cid, items]) => {
+            // items 是一个数组，包含 {author_id, platform, confidence}
+            // 我们过滤掉只有单个用户的簇（虽然API应该已经过滤了）
+            const platforms = new Set(items.map(i=>i.platform));
+            
+            html += `<div style="background:rgba(255,255,255,0.05); padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.1);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                    <span style="font-weight:bold; color:var(--accent-2); font-size:13px;">关联簇 #${cid.replace('gnn_cluster_','')}</span>
+                    <span class="pill ok" style="font-size:11px;">跨 ${platforms.size} 平台</span>
+                </div>
+                <div style="font-size:12px; color:var(--text);">`;
+            
+            items.forEach(u => {
+                const accountName = u.account_name ? u.account_name : u.author_id;
+                const texts = Array.isArray(u.cyberbully_texts) ? u.cyberbully_texts : (u.post_text ? [u.post_text] : []);
+                const detailHtml = texts.length
+                    ? texts.map((t, idx) => `<div style="margin-top:4px; color:var(--muted); font-size:12px; line-height:1.45;">${idx + 1}. ${esc(t)}</div>`).join('')
+                    : '<div style="margin-top:4px; color:var(--muted); font-size:12px;">暂无涉网暴文本</div>';
+                const riskStr = (u.latest_risk_score === null || u.latest_risk_score === undefined)
+                    ? '—'
+                    : Number(u.latest_risk_score).toFixed(2);
+                const countStr = Number(u.text_count || 0);
+                html += `<div style="margin-top:6px; padding: 8px; background:rgba(0,0,0,0.2); border-radius:6px; border-left: 2px solid var(--accent);">
+                    <div style="display:flex; justify-content:space-between; align-items: center;">
+                        <span><span style="color:var(--accent-2); font-weight: bold;">[${u.platform}]</span> <strong style="color:var(--text);">${accountName}</strong> <span style="color:var(--muted); font-size:10px;">(ID: ${u.author_id})</span></span>
+                        <span style="color:var(--ok); font-size:11px; font-weight:bold;">关联置信度 ${(Number(u.confidence||0)*100).toFixed(0)}%</span>
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:6px; font-size:11px; color:var(--muted);">
+                        <span>涉网暴文本: ${countStr} 条</span>
+                        <span>最近风险分: ${riskStr}</span>
+                        <span>文本来源: ${u.text_source === 'platform_fallback' ? '同平台样本' : '账号文本'}</span>
+                    </div>
+                    <div style="margin-top:6px;">${detailHtml}</div>
+                </div>`
+            });
+            
+            html += `</div></div>`;
+        });
+        gnnClusters.innerHTML = html;
+    }
+    
+    const loadAssociations = async () => {
+        try {
+            const resp = await fetch(API_BASE + '/api/associations');
+            const data = await resp.json();
+            renderClusters(data);
+        } catch(e) {
+            console.error(e);
+        }
+    }
+    
+    gnnRun.addEventListener('click', async () => {
+        gnnRun.disabled = true;
+        gnnRun.textContent = "分析中 (GraphSAGE)...";
+        gnnStatus.innerHTML = '<span style="color:var(--accent-2)">正在构建异质图并进行 GNN 推理，请稍候...</span>';
+        
+        try {
+            const resp = await fetch(API_BASE + '/api/run-analysis', { method: 'POST' });
+            const res = await resp.json();
+            if(res.status === 'completed') {
+                const assoc = res.association_summary && res.association_summary.association_write ? res.association_summary.association_write : null;
+                const inserted = assoc ? Number(assoc.inserted || 0) : 0;
+                gnnStatus.innerHTML = '<span style="color:var(--ok)">分析完成！已写入关联记录 ' + inserted + ' 条。</span>';
+                loadAssociations();
+            } else {
+                gnnStatus.innerHTML = '<span style="color:var(--bad)">分析失败: ' + res.message + '</span>';
+            }
+        } catch(e) {
+            gnnStatus.innerHTML = '<span style="color:var(--bad)">请求失败: ' + e + '</span>';
+        } finally {
+            gnnRun.disabled = false;
+            gnnRun.textContent = "运行全网关联分析";
+        }
+    });
+    
+    gnnRefresh.addEventListener('click', loadAssociations);
+    
+    // 初始加载
+    loadAssociations();
+  </script>
+</body>
+</html>

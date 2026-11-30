@@ -1,0 +1,51 @@
+# ===== 密钥与本地配置（绝不提交）=====
+supabase_config.json
+.env
+.env.*
+set_cookies.bat
+.local/
+
+# ===== 模型权重（走 GitHub Releases，见 README）=====
+best_bert_cyberbully_model/
+best_bert_cyberbully_model*.zip
+
+# 训练中间产物：整目录忽略，但保留真实评估报告
+bert_cyberbully_results/*
+!bert_cyberbully_results/classification_report.txt
+
+# ===== 数据集（第三方来源，见 README）=====
+*.csv
+
+# ===== 敏感词库（不适合公开分发）=====
+Vocabulary/
+
+# ===== 文字工作（含个人信息与他人版权文献）=====
+初始文字工作/
+论文校对/
+引用论文/
+
+# ===== 系统截图与素材 =====
+PPT可用图片/
+
+# ===== 本地遗留数据库 =====
+local_database.db
+demo_seed.db
+
+# ===== 运行时与缓存 =====
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+venv/
+env/
+
+# ===== 工具目录 =====
+.trae/
+.workbuddy/
+.vscode/
+.idea/
+
+# ===== 系统垃圾 =====
+.DS_Store
+Thumbs.db
+desktop.ini

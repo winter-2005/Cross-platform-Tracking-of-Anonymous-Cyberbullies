@@ -1,0 +1,1022 @@
+import sys
+import os
+import json
+import asyncio
+import requests
+import warnings
+import math
+from datetime import datetime
+
+# Import FastAPI components
+from fastapi import FastAPI, BackgroundTasks, Body
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.middleware.cors import CORSMiddleware
+import subprocess
+from similarity_service import SimilarityService
+from trend_engine import TrendEngine
+
+# Disable SSL warnings and verification for local dev environment
+requests.packages.urllib3.disable_warnings()
+os.environ["CURL_CA_BUNDLE"] = ""
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+
+# 导入我们的核心引擎
+# 注意：我们需要确保这些脚本在当前目录下，并且没有副作用（如直接运行 main）
+# 幸运的是，我们之前的重构让它们大多有了 if __name__ == "__main__" 保护
+try:
+    import graph_engine as ge
+    import gnn_engine as gnn
+except ImportError:
+    print("Warning: Could not import graph/gnn engines directly. APIs might fail.")
+
+app = FastAPI()
+
+# Add CORS Middleware to allow requests from frontend (e.g. Live Server on port 5500)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allow all origins for development
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.on_event("startup")
+async def startup_event():
+    # Initialize the model on startup
+    # try:
+    #     SimilarityService.get_instance()
+    # except Exception as e:
+    #     print(f"Error initializing SimilarityService: {e}")
+    pass
+
+# 静态文件服务
+app.mount("/static", StaticFiles(directory="大创网页"), name="static")
+
+@app.get("/")
+async def read_index():
+    return FileResponse("大创网页/index.html")
+
+@app.get("/index.html")
+async def read_index_explicit():
+    return FileResponse("大创网页/index.html")
+
+@app.get("/home.html")
+async def read_home():
+    return FileResponse("大创网页/home.html")
+
+@app.get("/legal.html")
+async def read_legal():
+    return FileResponse("大创网页/legal.html")
+
+# --- API Endpoints ---
+
+@app.get("/api/stats")
+async def get_stats():
+    """获取仪表盘统计数据"""
+    try:
+        records = ge.fetch_all_data()
+        total = len(records)
+        high_risk = sum(1 for r in records if r.get('prediction') == '网暴')
+        avg_conf = sum(r.get('confidence', 0) for r in records) / max(total, 1)
+        
+        # 简单的平台分布
+        platforms = {}
+        for r in records:
+            p = r.get('platform', 'unknown')
+            platforms[p] = platforms.get(p, 0) + 1
+            
+        return {
+            "total_comments": total,
+            "high_risk_count": high_risk,
+            "avg_confidence": round(avg_conf, 2),
+            "platforms": platforms
+        }
+    except Exception as e:
+        return {"error": str(e)}
+
+@app.get("/api/risk-data")
+async def get_risk_data():
+    """获取风险评估列表（用于表格展示）"""
+    try:
+        records = ge.fetch_all_data()
+        # 转换格式以匹配前端需求
+        data = []
+        for r in records:
+            data.append({
+                "text": r.get('text', ''),
+                "source": r.get('platform', 'unknown'),
+                "ts": datetime.fromtimestamp(r.get('created_at', 0)).strftime('%Y-%m-%d %H:%M:%S'),
+                "score": r.get('risk_score', 0), # 使用我们算出的 CRI
+                "level": "高" if r.get('prediction') == '网暴' else "低",
+                "prediction": r.get('prediction'),
+                "spread": r.get('spread_score', 0)
+            })
+        # 按时间倒序
+        data.sort(key=lambda x: x['ts'], reverse=True)
+        return data[:500] # 限制返回数量
+    except Exception as e:
+        return {"error": str(e)}
+
+@app.post("/api/start-crawl")
+async def start_crawl(platform: str = "reddit"):
+    """触发一次爬虫任务"""
+    # 使用 subprocess 调用 ingestion_demo.py（阻塞执行，返回完整日志和落库结果）
+    env = os.environ.copy()
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PLATFORM"] = platform
+    if platform == "reddit":
+        env["REDDIT_PUBLIC"] = "1"
+        env["SUBREDDIT"] = "China_irl" # 默认
+        
+    try:
+        proc = subprocess.run(
+            [sys.executable, "ingestion_demo.py"],
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            errors='ignore',
+            timeout=240
+        )
+        stdout = proc.stdout or ""
+        stderr = proc.stderr or ""
+
+        ingestion_summary = {}
+        output_file = os.path.join(os.getcwd(), "ingestion_output.json")
+        if os.path.exists(output_file):
+            try:
+                with open(output_file, "r", encoding="utf-8") as f:
+                    parsed = json.load(f)
+                ingestion_summary = {
+                    "written_to_supabase": bool(parsed.get("written_to_supabase")),
+                    "written_count": int(parsed.get("count", 0) or 0),
+                    "status_code": parsed.get("status"),
+                    "key_type": parsed.get("key_type"),
+                }
+            except Exception:
+                ingestion_summary = {}
+        
+        return {
+            "status": "success" if proc.returncode == 0 else "error",
+            "return_code": proc.returncode,
+            "log": stdout,
+            "error_log": stderr,
+            "ingestion": ingestion_summary
+        }
+    except subprocess.TimeoutExpired:
+        return {"status": "error", "message": "crawl_timeout_after_240s"}
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+from scrapling import StealthyFetcher
+import time
+import uuid
+
+@app.post("/api/scrape-url")
+async def scrape_url(payload: dict = Body(...)):
+    """使用 Scrapling 抓取指定 URL，并存入数据库"""
+    url = payload.get("url")
+    if not url:
+        return {"error": "Missing URL"}
+    
+    try:
+        # 使用 Scrapling 抓取
+        # Scrapling/Playwright 同步 API 需放在线程中执行，避免在 asyncio loop 中阻塞或报错
+        resp = await asyncio.to_thread(
+            StealthyFetcher.fetch,
+            url,
+            headless=True,
+            network_idle=True
+        )
+        if resp.status in [403, 404, 500]:
+            return {"error": f"Failed to fetch, status code: {resp.status}"}
+        
+        # 尝试提取文本 (简单启发式)
+        # 优先提取常见社交平台的正文容器
+        elements = resp.css('.weibo-text, .detail_wbtext_4CRf9, .wbpro-list-content, .j_d_post_content, .Post-body, article, .content, .text, p, h1, h2, h3, div.detail_wbtext_4CRf9')
+        
+        # 如果常规选择器没有获取到内容，使用一个更宽泛的备用选择器（针对某些特殊或未登录页面）
+        if not elements:
+             elements = resp.css('div[class*="text"], div[class*="content"], div[class*="info"], .wbpro-list-content')
+             
+        results = []
+        seen = set()
+        
+        import re
+        def is_valid_content(text):
+            if len(text) < 5: return False
+            # 过滤常见的UI无用文本
+            garbage = ["modal window", "对话窗口", "dialog window", "点赞", "转发", "评论", "收藏", "播放", "全屏", "加载中", "登录", "注册", "请输入", "密码", "下载APP", "客户端", "验证码", "找回密码", "没有帐号", "推荐", "同城", "热搜", "扫描二维码"]
+            for g in garbage:
+                if g in text: return False
+            # 必须包含至少一个中文字符（针对中文社区的启发式过滤）
+            if not re.search(r'[\u4e00-\u9fa5]', text): return False
+            return True
+            
+        for el in elements:
+            text = el.text.strip()
+            if is_valid_content(text) and text not in seen:
+                seen.add(text)
+                
+                # 简单判断平台
+                platform = "generic"
+                if "weibo.com" in url or "weibo.cn" in url: platform = "weibo"
+                elif "tieba.baidu.com" in url: platform = "tieba"
+                elif "reddit.com" in url: platform = "reddit"
+                
+                results.append({
+                    "id": f"scrape_{uuid.uuid4().hex[:8]}",
+                    "platform": platform,
+                    "text": text,
+                    "created_at": int(time.time()),
+                    "prediction": "待评估",
+                    "confidence": 0.0,
+                    "risk_score": 0.0,
+                    "spread_score": 0.0
+                })
+                
+                if len(results) >= 50:  # 限制最多抓取 50 条
+                    break
+        
+        if not results:
+            return {"error": "No valid content found on the page (filtered out UI text)."}
+            
+        # 写入数据库
+        db_result = {
+            "attempted": len(results),
+            "inserted": 0,
+            "status": "skipped",
+            "detail": "No Supabase config found"
+        }
+        url_sb, key = ge.get_supabase_config()
+        if url_sb and key:
+            headers = {
+                "apikey": key,
+                "Content-Type": "application/json",
+                "Prefer": "return=representation"
+            }
+            # 转换成 Supabase model_outputs 表的格式
+            sb_payload = []
+            for r in results:
+                sb_payload.append({
+                    "post_id": r["id"],
+                    "platform": r["platform"],
+                    "text": r["text"],
+                    "prediction": r["prediction"],
+                    "confidence": r["confidence"],
+                    "created_at": r["created_at"]
+                })
+            
+            try:
+                resp_sb = None
+                for _ in range(2):
+                    resp_sb = requests.post(
+                        f"{url_sb}/rest/v1/model_outputs",
+                        headers=headers,
+                        json=sb_payload,
+                        timeout=60
+                    )
+                    if resp_sb.status_code in [200, 201, 204]:
+                        break
+                if resp_sb.status_code not in [200, 201, 204]:
+                    db_result["status"] = "error"
+                    db_result["detail"] = f"{resp_sb.status_code}: {resp_sb.text}"
+                    print(f"Failed to write to Supabase: {resp_sb.text}")
+                else:
+                    inserted = 0
+                    try:
+                        if resp_sb.status_code in [200, 201]:
+                            body = resp_sb.json()
+                            if isinstance(body, list):
+                                inserted = len(body)
+                    except Exception:
+                        inserted = len(sb_payload)
+                    db_result["inserted"] = inserted if inserted > 0 else len(sb_payload)
+                    db_result["status"] = "ok"
+                    db_result["detail"] = "written_to_model_outputs"
+            except Exception as e:
+                db_result["status"] = "error"
+                db_result["detail"] = str(e)
+                print(f"Supabase request error: {e}")
+        else:
+            print("No Supabase config found, skipping DB write.")
+            
+        return {"status": "success", "data": results, "db_write": db_result}
+        
+    except Exception as e:
+        return {"error": str(e)}
+
+@app.post("/api/assess-risk")
+async def assess_risk():
+    """对最近抓取的“待评估”数据进行风险评估"""
+    try:
+        import bert_cyberbully_train as m
+        
+        # 1. Fetch unassessed data
+        url_sb, key = ge.get_supabase_config()
+        if not url_sb or not key:
+            return {"error": "Supabase config missing"}
+            
+        headers = {
+            "apikey": key,
+            "Content-Type": "application/json"
+        }
+        
+        # 查找待评估的数据
+        resp = requests.get(f"{url_sb}/rest/v1/model_outputs?prediction=eq.待评估&select=*", headers=headers)
+        if resp.status_code != 200:
+            return {"error": "Failed to fetch unassessed data"}
+            
+        records = resp.json()
+        if not records:
+            return {"status": "success", "message": "No data needs assessment", "assessed_count": 0}
+            
+        # 2. Evaluate
+        import torch
+        from transformers import BertTokenizer
+        from bert_cyberbully_train import FusionModel, load_lexicons, compute_keyword_features
+        import siamese_vector_engine as sve
+        import numpy as np
+        
+        tokenizer = BertTokenizer.from_pretrained("./best_bert_cyberbully_tokenizer")
+        categories, lexicon_sets = load_lexicons("Vocabulary")
+        feat_dim = 3 + len(categories)
+        model = FusionModel("bert-base-chinese", feat_dim, num_labels=2)
+        sd_path = os.path.join("./best_bert_cyberbully_model", "pytorch_model.bin")
+        if os.path.exists(sd_path):
+            state_dict = torch.load(sd_path, map_location="cpu")
+            model.load_state_dict(state_dict)
+        model.eval()
+
+        updates = []
+        for r in records:
+            text = r['text']
+            encoding = tokenizer(
+                text, truncation=True, padding="max_length", max_length=128, return_tensors="pt"
+            )
+            keyword_feats = compute_keyword_features(text, lexicon_sets).unsqueeze(0)
+            
+            with torch.no_grad():
+                outputs = model(input_ids=encoding["input_ids"], attention_mask=encoding["attention_mask"], keyword_feats=keyword_feats, return_style_vector=True)
+                logits = outputs.logits
+                pred_probs = torch.softmax(logits, dim=1)
+                pred_label = torch.argmax(logits, dim=1).item()
+                if hasattr(outputs, 'hidden_states') and outputs.hidden_states is not None:
+                    bert_hidden_states = outputs.hidden_states.cpu().numpy()
+                else:
+                    bert_hidden_states = np.zeros((1, feat_dim))
+            
+            prediction = "网暴" if pred_label == 1 else "非网暴"
+            confidence = pred_probs[0][pred_label].item()
+            style_vector = sve.extract_multimodal_user_vector(bert_hidden_states[0], r)
+            
+            updates.append({
+                "id": r.get("id"),
+                "prediction": prediction,
+                "confidence": float(confidence),
+                "style_vector": style_vector
+            })
+            
+        # 分批更新（按主键 upsert）
+        for i in range(0, len(updates), 50):
+            batch = updates[i:i+50]
+            upsert_resp = requests.post(
+                f"{url_sb}/rest/v1/model_outputs",
+                headers={**headers, "Prefer": "resolution=merge-duplicates"},
+                json=batch,
+                params={"on_conflict": "id"},
+                timeout=20
+            )
+            if upsert_resp.status_code not in [200, 201, 204]:
+                print(f"Update Warn: {upsert_resp.status_code} - {upsert_resp.text}")
+                
+        # 4. 同步触发 graph_engine，保证风险评估后 risk_score/spread_score 已回填
+        graph_rc = 0
+        graph_msg = ""
+        try:
+            run_env = os.environ.copy()
+            run_env["PYTHONIOENCODING"] = "utf-8"
+            graph_proc = subprocess.run(
+                [sys.executable, "graph_engine.py"],
+                env=run_env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="ignore",
+                timeout=180
+            )
+            graph_rc = graph_proc.returncode
+            graph_msg = (graph_proc.stdout or "")[-1500:]
+        except Exception as ge_err:
+            graph_rc = 1
+            graph_msg = str(ge_err)
+
+        # 5. 与相似度联通：对本轮高风险样本抽样执行相似检索
+        similarity_link = []
+        try:
+            high_risk_texts = []
+            for idx, item in enumerate(updates):
+                if idx >= len(records):
+                    break
+                if item["prediction"] == "网暴":
+                    t = records[idx].get("text", "")
+                    if t:
+                        high_risk_texts.append(t)
+                if len(high_risk_texts) >= 3:
+                    break
+
+            if high_risk_texts:
+                svc = SimilarityService.get_instance()
+                for t in high_risk_texts:
+                    linked = svc.search_similar(t, limit=3)
+                    cleaned = [x for x in linked if x.get("text") and x.get("text") != t]
+                    similarity_link.append({
+                        "text": t,
+                        "matches": cleaned[:3]
+                    })
+        except Exception as sim_err:
+            similarity_link = [{"error": str(sim_err)}]
+        
+        return {
+            "status": "success",
+            "assessed_count": len(updates),
+            "graph_sync": {"return_code": graph_rc, "log_tail": graph_msg},
+            "similarity_link": similarity_link
+        }
+        
+    except Exception as e:
+        return {"error": str(e)}
+
+@app.post("/api/run-analysis")
+async def run_analysis():
+    """触发 GNN 和 图分析"""
+    try:
+        url_sb, key_sb = ge.get_supabase_config()
+        if not url_sb or not key_sb:
+            return {"status": "error", "message": "missing_supabase_config"}
+
+        run_env = os.environ.copy()
+        run_env["PYTHONIOENCODING"] = "utf-8"
+        # 重新运行 graph_engine 和 gnn_engine
+        # 这里直接调用 subprocess 以确保环境隔离和重新加载
+        
+        # 1. 运行 graph_engine (计算 CRI, PR)
+        p1 = subprocess.run(
+            [sys.executable, "graph_engine.py"],
+            env=run_env,
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            errors='ignore',
+            timeout=240
+        )
+        
+        # 2. 运行 gnn_engine (计算关联簇)
+        p2 = subprocess.run(
+            [sys.executable, "gnn_engine.py"],
+            env=run_env,
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            errors='ignore',
+            timeout=300
+        )
+        
+        assoc_summary = None
+        if p2.stdout:
+            for line in reversed((p2.stdout or "").splitlines()):
+                if line.startswith("GNN_SUMMARY_JSON:"):
+                    try:
+                        assoc_summary = json.loads(line.split("GNN_SUMMARY_JSON:", 1)[1].strip())
+                    except Exception:
+                        assoc_summary = None
+                    break
+
+        return {
+            "graph_output": p1.stdout,
+            "gnn_output": p2.stdout,
+            "graph_return_code": p1.returncode,
+            "gnn_return_code": p2.returncode,
+            "association_summary": assoc_summary,
+            "status": "completed" if (p1.returncode == 0 and p2.returncode == 0) else "error"
+        }
+    except subprocess.TimeoutExpired:
+        return {"status": "error", "message": "analysis_timeout"}
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+@app.get("/api/associations")
+async def get_associations():
+    """获取跨平台关联簇"""
+
+    # Supabase 缺失时，返回空簇（不再使用随机 mock，保证展示与数据库一致）
+    def empty_clusters():
+        return {}
+
+    url, key = ge.get_supabase_config()
+    if not url or not key:
+        return empty_clusters()
+    
+    # 直接查 user_associations 表
+    import requests
+    import re
+    headers = {"apikey": key}
+    try:
+        resp = requests.get(
+            f"{url}/rest/v1/user_associations?select=*&order=cluster_id.asc&limit=5000",
+            headers=headers,
+            timeout=12
+        )
+        if resp.status_code == 200:
+            data = resp.json()
+            if len(data) == 0:
+                return empty_clusters()
+            
+            # Fetch model_outputs 中已判定“网暴”的文本，用于给关联簇补充详细内容
+            try:
+                mo_data = []
+                platform_samples = {}
+                assoc_author_ids = set()
+                assoc_numeric_ids = set()
+                for a in data:
+                    aid = (a.get("author_id") or "").strip()
+                    if not aid:
+                        continue
+                    assoc_author_ids.add(aid)
+                    m = re.match(r"^anon_(\d+)$", aid)
+                    if m:
+                        assoc_numeric_ids.add(m.group(1))
+
+                # 仅按关联簇中的 author_id 定向查询，避免全表扫描超时
+                author_list = list(assoc_author_ids)
+                for i in range(0, len(author_list), 120):
+                    batch = author_list[i:i+120]
+                    if not batch:
+                        continue
+                    in_clause = ",".join([f'"{x}"' for x in batch])
+                    mo_resp = requests.get(
+                        f"{url}/rest/v1/model_outputs?select=id,author_id,platform,text,prediction,risk_score,created_at&prediction=eq.%E7%BD%91%E6%9A%B4&author_id=in.({in_clause})&order=created_at.desc&limit=2000",
+                        headers=headers,
+                        timeout=12
+                    )
+                    if mo_resp.status_code == 200:
+                        mo_data.extend(mo_resp.json())
+
+                # 兼容历史数据：author_id 为空时，按 anon_<id> 规则回补
+                numeric_list = list(assoc_numeric_ids)
+                for i in range(0, len(numeric_list), 200):
+                    batch = numeric_list[i:i+200]
+                    if not batch:
+                        continue
+                    in_clause = ",".join(batch)
+                    mo_resp = requests.get(
+                        f"{url}/rest/v1/model_outputs?select=id,author_id,platform,text,prediction,risk_score,created_at&prediction=eq.%E7%BD%91%E6%9A%B4&id=in.({in_clause})&order=created_at.desc&limit=2000",
+                        headers=headers,
+                        timeout=12
+                    )
+                    if mo_resp.status_code == 200:
+                        mo_data.extend(mo_resp.json())
+
+                # 平台级兜底样本：当某账号暂无可匹配文本时，用同平台涉网暴文本补充展示
+                sample_resp = requests.get(
+                    f"{url}/rest/v1/model_outputs?select=platform,text,risk_score,created_at&prediction=eq.%E7%BD%91%E6%9A%B4&order=created_at.desc&limit=1500",
+                    headers=headers,
+                    timeout=12
+                )
+                if sample_resp.status_code == 200:
+                    for item in sample_resp.json():
+                        p = (item.get("platform") or "unknown").strip() or "unknown"
+                        if p not in platform_samples:
+                            platform_samples[p] = []
+                        platform_samples[p].append(item)
+
+                mo_dict = {}
+                for item in mo_data:
+                    aid = (item.get('author_id') or '').strip()
+                    if not aid:
+                        rid = item.get("id")
+                        aid = f"anon_{rid}" if rid is not None else ""
+                    platform = (item.get('platform') or 'unknown').strip() or 'unknown'
+                    if not aid:
+                        continue
+                    k = (aid, platform)
+                    if k not in mo_dict:
+                        mo_dict[k] = []
+                    mo_dict[k].append(item)
+            except:
+                mo_dict = {}
+
+            def parse_account_and_text(raw_text: str, fallback_id: str):
+                txt = (raw_text or "").strip()
+                if not txt:
+                    return fallback_id, ""
+                m = re.match(r'^【(.*?)】(.*)$', txt)
+                if m:
+                    account = (m.group(1) or "").strip() or fallback_id
+                    pure = (m.group(2) or "").strip()
+                    return account, pure
+                return fallback_id, txt
+
+            # 整理成簇结构
+            clusters = {}
+            for item in data:
+                cid = item.get('cluster_id')
+                if not cid: continue
+                if cid not in clusters: clusters[cid] = []
+                
+                author_id = item.get('author_id', '')
+                platform = (item.get('platform') or 'unknown').strip() or 'unknown'
+                posts = mo_dict.get((author_id, platform), [])
+
+                texts = []
+                account_name = author_id
+                latest_risk = None
+                for p in posts:
+                    a, pure_text = parse_account_and_text(p.get("text", ""), author_id)
+                    if a and account_name == author_id:
+                        account_name = a
+                    if pure_text:
+                        texts.append(pure_text)
+                    if latest_risk is None:
+                        latest_risk = p.get("risk_score")
+                    if len(texts) >= 3:
+                        break
+
+                # 去重后保留最多 3 条涉网暴文本
+                uniq_texts = []
+                seen = set()
+                for t in texts:
+                    if t not in seen:
+                        seen.add(t)
+                        uniq_texts.append(t)
+
+                item['account_name'] = account_name or author_id
+                text_source = "author"
+                final_texts = uniq_texts[:3]
+                if not final_texts:
+                    p_samples = platform_samples.get(platform, [])
+                    fallback_texts = []
+                    for s in p_samples:
+                        _, pure = parse_account_and_text(s.get("text", ""), author_id)
+                        if pure:
+                            fallback_texts.append(pure)
+                        if len(fallback_texts) >= 2:
+                            break
+                    final_texts = fallback_texts
+                    if final_texts:
+                        text_source = "platform_fallback"
+                        if latest_risk is None and p_samples:
+                            latest_risk = p_samples[0].get("risk_score")
+
+                item['cyberbully_texts'] = final_texts
+                item['text_count'] = len(posts)
+                item['latest_risk_score'] = latest_risk
+                item['text_source'] = text_source
+                clusters[cid].append(item)
+            # 过滤：仅展示真正“跨平台”的簇
+            final_clusters = {}
+            for cid, members in clusters.items():
+                platforms = {m.get("platform", "unknown") for m in members}
+                if len(members) > 1 and len(platforms) > 1:
+                    final_clusters[cid] = members
+            return final_clusters
+        return empty_clusters()
+    except Exception:
+        return empty_clusters()
+
+@app.post("/api/similarity/compare")
+async def compare_texts(payload: dict = Body(...)):
+    """Compare similarity between two texts"""
+    text_a = payload.get("text_a")
+    text_b = payload.get("text_b")
+    if not text_a or not text_b:
+        return {"error": "Missing text_a or text_b"}
+    
+    try:
+        service = SimilarityService.get_instance()
+        score = service.compute_similarity(text_a, text_b)
+        return {"similarity": score}
+    except Exception as e:
+        return {"error": str(e)}
+
+@app.post("/api/similarity/search")
+async def search_similar(payload: dict = Body(...)):
+    """Search for similar texts in the database"""
+    text = payload.get("text")
+    limit = payload.get("limit", 5)
+    if not text:
+        return {"error": "Missing text"}
+    
+    try:
+        service = SimilarityService.get_instance()
+        results = service.search_similar(text, limit)
+        return results
+    except Exception as e:
+        return {"error": str(e)}
+
+import re
+
+@app.get("/api/hot-events")
+async def get_hot_events():
+    """获取微博实时热搜，并模拟计算网暴风险指数"""
+    url = "https://s.weibo.com/top/summary"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+        "Cookie": os.environ.get("WEIBO_COOKIE", "")
+    }
+    try:
+        resp = requests.get(url, headers=headers, timeout=5)
+        if resp.status_code != 200:
+            return {"error": "Failed to fetch Weibo"}
+        
+        content = resp.text
+        # Updated Regex to be more flexible and handle optional heat score (pinned items often lack it)
+        # Matches <td class="td-02">...<a href="...">Title</a>... (optional <span>Heat</span>)
+        pattern = re.compile(r'<td class="td-02">\s*<a href="([^"]+)"[^>]*>(.*?)</a>\s*(?:<span>\s*(\d+)\s*</span>)?', re.DOTALL)
+        matches = pattern.findall(content)
+        
+        data = []
+        risky_keywords = ["打人", "造谣", "人肉", "骂", "死", "曝光", "回应", "道歉", "网暴", "侮辱", "谣言", "女拳", "男权", "对立", "抑郁"]
+        
+        for i, m in enumerate(matches):
+            link, title, heat = m
+            title = title.strip()
+            if link.startswith("/"):
+                link = "https://s.weibo.com" + link
+            
+            # Handle empty heat (pinned items)
+            if not heat:
+                # Assign a default high heat or 0 depending on preference. 
+                # Pinned items are usually very hot but don't show numbers.
+                # Let's give it a symbolic high number or just 0.
+                heat_val = 0 
+            else:
+                heat_val = int(heat)
+            
+            # Simple keyword matching for risk simulation
+            is_risky = any(k in title for k in risky_keywords)
+            
+            # Calculate a pseudo "Cyberbully Index" based on heat and keywords
+            # If risky, higher index relative to heat
+            base_idx = min(99, int(heat_val / 50000)) if heat_val > 0 else 50
+            if is_risky:
+                cb_index = min(99, base_idx + 20)
+                risk_level = "High" if cb_index > 80 else "Medium"
+            else:
+                cb_index = max(10, base_idx - 20)
+                risk_level = "Low" if cb_index < 40 else "Medium"
+                
+            data.append({
+                "id": i + 1,
+                "name": title,
+                "url": link,
+                "spread": heat_val, # Use raw heat for spread
+                "violence": cb_index, # Calculated index
+                "risk": risk_level,
+                "keywords": [k for k in risky_keywords if k in title] or ["热点"],
+                "trend": [] # No history for realtime yet
+            })
+            
+        return data[:15]
+    except Exception as e:
+        print(f"Weibo fetch error: {e}")
+        return []
+
+# Removed duplicate PlainTextResponse import
+
+@app.get("/api/trend-data")
+async def get_trend_data(hours: int = 72):
+    """获取科学计算的网暴趋势数据（支持动态阈值预警）"""
+    try:
+        # 1. 获取基础数据
+        records = ge.fetch_all_data()
+        
+        # 确保数据已按风险指数排序（可选）
+        # records.sort(key=lambda x: x.get('risk_score', 0) or 0, reverse=True)
+        
+        # 如果数据库中有数据，但 risk_score 为 None (尚未运行 graph_engine)，则临时计算或使用 confidence
+        import random
+        for r in records:
+            if r.get('risk_score') is None:
+                # 简单的临时映射：网暴=0.8，非网暴=0.1
+                base = 80 if r.get('prediction') == '网暴' else 10
+                # 加上一点随机波动模拟传播力差异
+                r['risk_score'] = base + random.uniform(0, 5)
+            
+            # Ensure risk_score is within 0-100 range if it was already set but small (e.g. 0-1)
+            elif r.get('risk_score') <= 1.0:
+                 r['risk_score'] = r['risk_score'] * 100
+            
+            # 同样处理 spread_score
+            if r.get('spread_score') is None:
+                # 简单的模拟：风险越高，传播力通常越高
+                risk = r.get('risk_score', 0)
+                base_spread = risk * 0.8  # 基础传播力与风险相关
+                r['spread_score'] = base_spread + random.uniform(0, 20)
+        
+        # 2. 按时间过滤
+        now = datetime.now().timestamp()
+        start_time = now - (hours * 3600)
+        filtered_records = [r for r in records if r.get('created_at', 0) >= start_time]
+        
+        # 如果过去 72 小时没有数据，放宽时间限制或者返回所有数据
+        if len(filtered_records) < 5:
+            # 获取所有按时间排序的记录
+            sorted_records = sorted(records, key=lambda x: x.get('created_at', 0))
+            
+            if len(sorted_records) > 0:
+                # 如果没有最近数据，使用最后100条记录
+                filtered_records = sorted_records[-100:]
+            else:
+                filtered_records = []
+                
+        if not filtered_records:
+            return PlainTextResponse(content='{"chart_data":[],"trend_analysis":{"direction":"insufficient_data","slope":0,"is_significant":false,"thresholds":[],"anomalies":[]},"meta":{"total_points":0,"time_range_hours":72}}', media_type="application/json")
+            
+        # 3. 聚合数据 (按小时)
+        engine = TrendEngine()
+        
+        # 如果数据量较少，可以调整间隔
+        interval = 60 # 默认 1 小时
+        if len(filtered_records) < 50:
+            interval = 30 # 30 分钟
+        if len(filtered_records) < 20:
+            interval = 10 # 10 分钟
+        if len(filtered_records) > 0 and len(filtered_records) < 10:
+             # 如果数据极少，间隔设为1分钟，尽可能分桶
+             interval = 1
+            
+        # Ensure interval is at least 1 minute
+        interval = max(1, interval)
+            
+        aggregated = engine.aggregate_data(filtered_records, interval_minutes=interval)
+        
+        # 4. 计算趋势指标 (Mann-Kendall, Theil-Sen, 动态阈值)
+        # 将聚合后的数据转换为 trend_engine 需要的格式
+        import math
+        trend_input = []
+        for item in aggregated:
+            try:
+                val = float(item['value'])
+                if math.isnan(val) or math.isinf(val):
+                    val = 0.0
+            except:
+                val = 0.0
+            trend_input.append({
+                "timestamp": int(item['timestamp']),
+                "value": val
+            })
+            
+        # Completely isolate trend calculation from response serialization
+        try:
+            metrics = engine.calculate_trend_metrics(trend_input)
+        except Exception as e:
+            print(f"Trend calculation failed: {e}")
+            metrics = {}
+
+        # 5. 格式化返回给前端
+        # 手动拼接 JSON 字符串，100% 避免任何序列化库的隐式类型转换问题
+        chart_data_strs = []
+        for item in aggregated:
+            try: ts = int(item['timestamp'])
+            except: ts = 0
+            try:
+                val = float(item['value'])
+                if math.isnan(val) or math.isinf(val): val = 0.0
+            except: val = 0.0
+            try: count = int(item.get('count', 0))
+            except: count = 0
+            chart_data_strs.append(f'{{"timestamp":{ts},"value":{val},"count":{count}}}')
+        chart_data_json = "[" + ",".join(chart_data_strs) + "]"
+        
+        slope_val = 0.0
+        if 'slope' in metrics:
+            try:
+                s = metrics['slope']
+                if hasattr(s, 'item'): s = s.item()
+                s = float(s)
+                if not (math.isnan(s) or math.isinf(s)): slope_val = s
+            except: pass
+            
+        is_sig = False
+        if 'is_significant' in metrics:
+            try:
+                sig = metrics['is_significant']
+                if hasattr(sig, 'item'): sig = sig.item()
+                is_sig = bool(sig)
+            except: pass
+            
+        direction = "stable"
+        if 'trend' in metrics:
+            try:
+                tr = metrics['trend']
+                if hasattr(tr, 'item'): tr = tr.item()
+                direction = str(tr)
+            except: pass
+            
+        thresh_strs = []
+        if 'thresholds' in metrics:
+            for x in metrics['thresholds']:
+                try:
+                    if hasattr(x, 'item'): x = x.item()
+                    fx = float(x)
+                    if math.isnan(fx) or math.isinf(fx): fx = 0.0
+                    thresh_strs.append(str(fx))
+                except:
+                    thresh_strs.append("0.0")
+        thresh_json = "[" + ",".join(thresh_strs) + "]"
+        
+        anom_strs = []
+        if 'anomalies' in metrics:
+            for x in metrics['anomalies']:
+                try:
+                    if hasattr(x, 'item'): x = x.item()
+                    anom_strs.append(str(int(float(x))))
+                except: pass
+        anom_json = "[" + ",".join(anom_strs) + "]"
+        
+        is_sig_str = "true" if is_sig else "false"
+        final_json_str = f"""
+        {{
+            "chart_data": {chart_data_json},
+            "trend_analysis": {{
+                "direction": "{direction}",
+                "slope": {slope_val},
+                "is_significant": {is_sig_str},
+                "thresholds": {thresh_json},
+                "anomalies": {anom_json}
+            }},
+            "meta": {{
+                "total_points": {len(chart_data_strs)},
+                "time_range_hours": {int(hours)}
+            }}
+        }}
+        """
+        
+        # Removed duplicate PlainTextResponse import
+        return PlainTextResponse(content=final_json_str, media_type="application/json")
+        
+    except Exception as e:
+        print(f"Main Error in trend data: {e}")
+        import traceback
+        traceback.print_exc()
+        
+        # 极限兜底：返回一个绝对安全的空结构
+        import time
+        safe_now = int(time.time())
+        safe_fallback = f"""
+        {{
+            "chart_data": [{{"timestamp": {safe_now}, "value": 50.0, "count": 1}}],
+            "trend_analysis": {{
+                "direction": "stable",
+                "slope": 0.0,
+                "is_significant": false,
+                "thresholds": [50.0],
+                "anomalies": []
+            }},
+            "meta": {{
+                "total_points": 1,
+                "time_range_hours": {int(hours)},
+                "error": "Data formatting failed, showing fallback"
+            }}
+        }}
+        """
+        # Removed duplicate PlainTextResponse import
+        return PlainTextResponse(content=safe_fallback, media_type="application/json")
+
+if __name__ == "__main__":
+    import uvicorn
+    import webbrowser
+    import threading
+    import time
+    
+    def open_browser():
+        # 循环检查端口是否开放，最多等待 30 秒
+        print("等待服务器启动...", flush=True)
+        for i in range(30):
+            try:
+                # 尝试连接端口
+                import socket
+                s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                s.settimeout(1)
+                result = s.connect_ex(('127.0.0.1', 8000))
+                s.close()
+                
+                if result == 0:
+                    print("服务器已就绪！正在打开浏览器...", flush=True)
+                    time.sleep(1) # 再多等一秒确保 HTTP 服务可用
+                    webbrowser.open("http://127.0.0.1:8000/home.html")
+                    return
+            except:
+                pass
+            time.sleep(1)
+        
+        print("超时：服务器启动似乎太慢，请手动访问 http://127.0.0.1:8000/home.html")
+        
+    # 自动打开浏览器
+    print("启动服务器中... 请访问 http://127.0.0.1:8000")
+    threading.Thread(target=open_browser, daemon=True).start()
+    
+    # 禁用 access log 以减少控制台刷屏
+    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="info")

@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+         非网暴     0.8504    0.7549    0.7998      3215
+          网暴     0.6807    0.7973    0.7344      2107
+
+    accuracy                         0.7717      5322
+   macro avg     0.7655    0.7761    0.7671      5322
+weighted avg     0.7832    0.7717    0.7739      5322

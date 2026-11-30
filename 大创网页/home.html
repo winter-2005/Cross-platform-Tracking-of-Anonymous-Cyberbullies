@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · 跨平台匿名网暴者身份识别监测总览</title>
+  <meta name="description" content="总览首页，展示语言虚假信息指数、平台分布、实时论坛消息和热门事件网暴指数排行榜。">
+  <style>
+    :root { --bg: #0f1223; --card: #151836; --text: #e7e9f7; --muted: #b9bfdf; --accent: #7c5cff; --accent-2: #24d3ee; --accent-3: #3b82f6; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444; }
+    html, body { height: 100%; }
+    body { margin: 0; background: radial-gradient(1200px 600px at 10% -20%, rgba(124,92,255,.25), transparent), radial-gradient(800px 400px at 90% -10%, rgba(36,211,238,.25), transparent), var(--bg); color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Arial, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif; }
+    a { color: var(--accent-2); text-decoration: none; }
+    header { position: sticky; top: 0; backdrop-filter: saturate(160%) blur(10px); background: linear-gradient(180deg, rgba(10,12,24,.9), rgba(10,12,24,.5)); border-bottom: 1px solid rgba(255,255,255,.08); z-index: 20; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 20px 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px rgba(124,92,255,.35); }
+    .title { font-weight: 700; font-size: 20px; letter-spacing: .2px; }
+    .subtitle { font-size: 13px; color: var(--muted); }
+    .toolbar { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav a { padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: var(--muted); font-size: 13px; background: rgba(0,0,0,.25); }
+    .nav a.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+    .nav a:hover { border-color: rgba(255,255,255,.3); color: var(--text); }
+    .btn-primary { appearance: none; border-radius: 999px; border: none; padding: 9px 16px; font-size: 14px; cursor: pointer; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 6px 18px rgba(124,92,255,.35); }
+    .btn-primary:active { transform: translateY(1px); box-shadow: 0 4px 12px rgba(124,92,255,.3); }
+    main { padding: 18px 20px 32px; }
+    .grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { grid-column: span 12; background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)); border-radius: 18px; border: 1px solid rgba(255,255,255,.12); padding: 18px 18px 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 28px rgba(0,0,0,.2); }
+    .card-header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    .card-title { font-size: 18px; font-weight: 600; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3)); -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% 200%; animation: moveGrad 18s ease infinite; }
+    .card-sub { font-size: 12px; color: var(--muted); }
+    .dashboard-combine { grid-column: span 8; display: grid; grid-template-columns: 1.4fr 1.6fr; background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)); border-radius: 20px; border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 12px 32px rgba(0,0,0,.3); overflow: hidden; }
+    .panel-left { padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .panel-right { background: #080a1a; padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+    .panel-right::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.1), rgba(255,255,255,.05)); }
+    .p-title { font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.5px; margin-bottom: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3)); -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% 200%; animation: moveGrad 18s ease infinite; }
+    .p-desc { font-size: 13px; color: var(--muted); line-height: 1.4; max-width: 240px; }
+    .p-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .capsule { font-size: 11px; padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3)); background-size: 200% 200%; animation: moveGrad 16s ease infinite; }
+    
+    .main-stat { display: flex; align-items: flex-end; gap: 16px; margin: 20px 0 16px; }
+    .stat-val { font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -1px; }
+    .stat-meta { display: flex; flex-direction: column; gap: 6px; padding-bottom: 6px; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .stat-pill.bad { background: rgba(239,68,68,.15); color: #fca5a5; border: 1px solid rgba(239,68,68,.3); }
+    .delta-row { font-size: 14px; font-weight: 600; color: var(--warn); display: flex; align-items: center; gap: 6px; margin-bottom: 24px; }
+
+    .sub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .sub-item { background: rgba(0,0,0,.2); border-radius: 12px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.06); display: flex; flex-direction: column; justify-content: space-between; height: 80px; }
+    .sub-item-title { font-size: 12px; color: var(--muted); line-height: 1.3; margin-bottom: auto; }
+    .sub-item-val { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+    .sub-tag { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,.1); font-weight: normal; vertical-align: middle; }
+    .sub-tag.bad { background: rgba(239,68,68,.2); color: #fca5a5; }
+    .sub-tag.warn { background: rgba(245,158,11,.2); color: #fdba74; }
+    .sub-tag.ok { background: rgba(34,197,94,.2); color: #86efac; }
+
+    .risk-huge { font-size: 28px; font-weight: 800; color: var(--bad); text-align: right; letter-spacing: -0.5px; }
+    .chart-desc { color: var(--bad); font-size: 13px; margin-top: 4px; }
+    .chart-area { flex: 1; display: flex; align-items: center; min-height: 100px; margin: 10px 0; }
+    .chart-footer { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); border-top: 1px solid rgba(255,255,255,.06); padding-top: 12px; }
+    .chart-footer strong { color: var(--text); font-weight: 600; margin-left: 4px; font-size: 13px; }
+
+    .platform-list { margin-top: 12px; display: flex; flex-direction: column; gap: 16px; }
+    .plat-item { display: flex; flex-direction: column; gap: 8px; }
+    .plat-header { display: flex; justify-content: space-between; align-items: center; }
+    .plat-left { display: flex; align-items: center; gap: 10px; }
+    .plat-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.2); flex-shrink: 0; }
+    .plat-meta { display: flex; flex-direction: column; line-height: 1.2; }
+    .plat-name { font-size: 14px; font-weight: 600; color: var(--text); }
+    .plat-en { font-size: 11px; color: var(--muted); }
+    .plat-pct { font-size: 18px; font-weight: 700; color: var(--text); font-family: monospace; letter-spacing: -0.5px; }
+    .plat-bar-bg { height: 8px; background: rgba(255,255,255,.06); border-radius: 4px; overflow: hidden; position: relative; }
+    .plat-bar-fill { height: 100%; border-radius: 4px; position: relative; transition: width 1s ease-out; }
+    .plat-bar-fill::after { content:''; position: absolute; top:0; left:0; bottom:0; width: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent); transform: translateX(-100%); animation: shimmer 2.5s infinite; }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    @keyframes moveGrad { 0%{ background-position: 0% 50% } 50%{ background-position: 100% 50% } 100%{ background-position: 0% 50% } }
+
+    @media (max-width: 900px) {
+      .dashboard-combine { grid-template-columns: 1fr; }
+      .panel-right::before { display: none; }
+      .panel-right { border-top: 1px solid rgba(255,255,255,.1); }
+    }
+
+    .events-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .events-table th, .events-table td { padding: 8px 8px; border-bottom: 1px solid rgba(255,255,255,.06); text-align: left; }
+    .events-table th { color: var(--muted); font-weight: 500; }
+    .rank-badge { width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; background: rgba(15,23,42,.9); border: 1px solid rgba(255,255,255,.14); }
+    .rank-1 { background: linear-gradient(135deg, #f97316, #facc15); color: #111827; border-color: transparent; }
+    .rank-2 { background: linear-gradient(135deg, #22c55e, #a3e635); color: #022c22; border-color: transparent; }
+    .rank-3 { background: linear-gradient(135deg, #0ea5e9, #38bdf8); color: #0f172a; border-color: transparent; }
+    .sparkline-wrap { height: 40px; border-radius: 12px; border: 1px solid rgba(148,163,184,.3); background: radial-gradient(circle at 0 0, rgba(148,163,184,.12), transparent); padding: 8px 10px; box-sizing: border-box; display: flex; align-items: center; }
+    .sparkline-grid { display: grid; grid-template-rows: repeat(3, 1fr); gap: 4px; }
+    .sparkline-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .sparkline-meta span strong { color: var(--text); margin-left: 2px; }
+    .ticker-card { grid-column: span 12; margin-top: 12px; }
+    .ticker-shell { 
+        border-radius: 16px; 
+        border: 1px solid rgba(124,92,255,.2); 
+        background: linear-gradient(90deg, rgba(15,23,42,.95), rgba(20,24,50,.95)); 
+        padding: 0; 
+        overflow: hidden; 
+        position: relative;
+        box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    }
+    .ticker-shell::before {
+        content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+        background: var(--accent);
+        box-shadow: 2px 0 12px var(--accent);
+        z-index: 2;
+    }
+    .ticker-head { 
+        display: flex; align-items: center; gap: 12px; 
+        padding: 12px 16px; 
+        border-bottom: 1px solid rgba(255,255,255,.06);
+        background: rgba(255,255,255,.02);
+    }
+    .ticker-label {
+        font-size: 12px; font-weight: 700; color: var(--accent-2); text-transform: uppercase; letter-spacing: 1px;
+        display: flex; align-items: center; gap: 8px;
+    }
+    .live-dot {
+        width: 8px; height: 8px; background: var(--bad); border-radius: 50%;
+        box-shadow: 0 0 8px var(--bad);
+        animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: .4; } 100% { opacity: 1; } }
+    
+    .ticker-content { position: relative; padding: 14px 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, black 40px, black calc(100% - 40px), transparent); }
+    .ticker-track { 
+        display: inline-flex; align-items: center; gap: 40px; 
+        white-space: nowrap; 
+        animation: ticker 40s linear infinite; 
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    .ticker-item { 
+        display: inline-flex; align-items: center; gap: 10px;
+        font-size: 13px; color: #e5e7eb; 
+        background: rgba(255,255,255,.04);
+        padding: 6px 16px 6px 6px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,.08);
+        transition: background .2s;
+        cursor: pointer;
+        text-decoration: none;
+    }
+    .ticker-item:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); }
+    
+    .ticker-icon {
+        width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        font-size: 12px; font-weight: 700; color: #fff;
+    }
+    
+    .ticker-footnote { padding: 3px 16px 8px; font-size: 11px; color: var(--muted); display: none; }
+    footer { max-width: 1120px; margin: 18px auto 40px; padding: 0 20px; font-size: 12px; color: var(--muted); }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @media (min-width: 900px) {
+      .card.span-6 { grid-column: span 6; }
+      .card.span-8 { grid-column: span 8; }
+      .card.span-4 { grid-column: span 4; }
+    }
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+      .events-layout { grid-template-columns: 1fr; }
+      .index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .platform-name { width: 80px; }
+    }
+    
+    /* New Events Dashboard Styles */
+    .events-layout { display: grid; grid-template-columns: 65% 35%; gap: 24px; margin-top: 16px; align-items: start; }
+    .events-table-wrap { max-height: 400px; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.1) transparent; }
+    .events-table-wrap::-webkit-scrollbar { width: 4px; }
+    .events-table-wrap::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 4px; }
+    
+    .events-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+    .events-table th { font-size: 12px; color: var(--muted); padding: 0 12px 8px; border: none; font-weight: 500; text-align: left; }
+    .events-table td { background: rgba(255,255,255,.03); border-top: 1px solid rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.05); padding: 12px 14px; font-size: 13px; transition: all .2s; cursor: pointer; vertical-align: middle; }
+    .events-table tr:hover td { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+    .events-table tr.active td { background: linear-gradient(90deg, rgba(124,92,255,.15), rgba(124,92,255,.05)); border-color: rgba(124,92,255,.3); }
+    .events-table tr td:first-child { border-radius: 10px 0 0 10px; border-left: 1px solid rgba(255,255,255,.05); position: relative; }
+    .events-table tr td:last-child { border-radius: 0 10px 10px 0; border-right: 1px solid rgba(255,255,255,.05); }
+    
+    .events-table tr.active td:first-child::before { content:''; position: absolute; left: 0; top: 10%; bottom: 10%; width: 3px; background: var(--accent); border-radius: 2px; box-shadow: 0 0 8px var(--accent); }
+    
+    .mini-bar { width: 100%; height: 4px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; margin-top: 6px; }
+    .mini-bar-fill { height: 100%; border-radius: 2px; }
+    
+    .event-detail-panel { background: rgba(0,0,0,.2); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 100px; box-shadow: 0 12px 32px rgba(0,0,0,.2); backdrop-filter: blur(10px); }
+    .detail-header { border-bottom: 1px solid rgba(255,255,255,.08); padding-bottom: 16px; }
+    .detail-label { font-size: 12px; color: var(--accent-2); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .detail-title { font-size: 18px; font-weight: 700; line-height: 1.4; color: #fff; }
+    
+    .detail-chart-box { height: 120px; width: 100%; background: linear-gradient(180deg, rgba(124,92,255,.08) 0%, transparent 100%); border-radius: 12px; border: 1px solid rgba(124,92,255,.15); position: relative; overflow: hidden; padding: 0; display: flex; align-items: flex-end; }
+    
+    .detail-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ds-card { background: rgba(255,255,255,.03); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.05); }
+    .ds-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .ds-val { font-size: 20px; font-weight: 700; color: var(--text); }
+    .ds-val.up { color: var(--bad); }
+    
+    .keyword-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .kw-tag { font-size: 11px; padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,.06); color: var(--muted); border: 1px solid rgba(255,255,255,.04); }
+    
+    @media (max-width: 1000px) {
+        .events-layout { grid-template-columns: 1fr; }
+        .event-detail-panel { position: static; margin-top: 20px; }
+    }
+    #bgfx { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    main { position: relative; z-index: 1; }
+    body::after { content:''; position: fixed; inset:0; pointer-events:none; background:
+      conic-gradient(from 90deg at 30% 20%, rgba(124,92,255,.10), rgba(36,211,238,.08), rgba(255,209,102,.06), rgba(6,214,160,.06), rgba(124,92,255,.10)),
+      radial-gradient(1000px 600px at 80% -20%, rgba(255,255,255,.04), transparent);
+      mix-blend-mode: screen; opacity:.45; filter: blur(28px) saturate(110%); animation: aurora 28s ease-in-out infinite alternate; }
+    @keyframes aurora { 0%{ transform: translateY(-8px) scale(1) rotate(0deg) } 50%{ transform: translateY(6px) scale(1.04) rotate(10deg) } 100%{ transform: translateY(-4px) scale(1) rotate(0deg) } }
+    @media (prefers-reduced-motion: reduce) { body::after { animation: none } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <div class="title">舆情与网暴风险总览</div>
+          <div class="subtitle">跨平台匿名网暴者身份识别项目的实时监控主页</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <nav class="nav">
+          <a href="/home.html" class="active">Home</a>
+          <a href="/index.html">功能页面</a>
+          <a href="/legal.html">法律咨询</a>
+        </nav>
+        <button class="btn-primary" onclick="location.href='/index.html#tools'">进入风险检测工具</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="dashboard-combine">
+        <div class="panel-left">
+          <div class="p-header">
+            <div>
+              <div class="p-title">网暴趋势与动态预警</div>
+              <div class="p-desc">综合全网多源数据与实时爬虫的科学趋势计算</div>
+            </div>
+            <div class="capsule">72 小时滚动窗口</div>
+          </div>
+          
+          <div class="main-stat">
+            <div class="stat-val" id="lang-index">--%</div>
+            <div class="stat-meta">
+              <div class="stat-label">当前态势</div>
+              <div class="stat-pill">计算中...</div>
+            </div>
+          </div>
+          <div class="delta-row">
+            <span>较昨日</span><span id="lang-delta">--</span>
+          </div>
+
+          <div class="sub-grid">
+            <div class="sub-item">
+              <div class="sub-item-title">实时网暴<br>风险指数</div>
+              <div class="sub-item-val" id="sub-risk">-- <span class="sub-tag">--</span></div>
+            </div>
+            <div class="sub-item">
+              <div class="sub-item-title">趋势斜率<br>(Theil-Sen)</div>
+              <div class="sub-item-val" id="sub-slope">-- <span class="sub-tag">--</span></div>
+            </div>
+            <div class="sub-item">
+              <div class="sub-item-title">异常波动<br>点位数量</div>
+              <div class="sub-item-val" id="sub-anom">-- <span class="sub-tag">--</span></div>
+            </div>
+            <div class="sub-item">
+              <div class="sub-item-title">趋势显著性<br>(Mann-Kendall)</div>
+              <div class="sub-item-val" id="sub-sig">-- <span class="sub-tag">--</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-right">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+               <div>
+                  <div class="p-title">72 小时情绪波动</div>
+                  <div class="chart-desc" id="trend-desc">分析中...</div>
+               </div>
+               <div class="risk-huge" id="risk-text">--</div>
+            </div>
+          </div>
+          
+          <div class="chart-area">
+            <svg id="main-trend" width="100%" height="100%" viewBox="0 0 120 40" preserveAspectRatio="none" style="overflow:visible"></svg>
+          </div>
+
+          <div class="chart-footer">
+            <span>峰值指数<strong id="trend-peak">89</strong></span>
+            <span>当前指数<strong id="trend-last">72</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-4">
+        <div class="card-header">
+          <div>
+            <div class="card-title">各平台负面内容分布</div>
+            <div class="card-sub">按近 24 小时抓取样本统计</div>
+          </div>
+        </div>
+        <div class="platform-list" id="platform-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">实时热门事件排行榜</div>
+            <div class="card-sub">按传播程度与网暴程度加权排序，可快速定位风险焦点</div>
+          </div>
+          <span class="pill">单个事件时间趋势线 · 网络网暴指数</span>
+        </div>
+        <div class="events-layout">
+          <div class="events-table-wrap">
+            <table class="events-table" id="events-table">
+              <thead>
+                <tr>
+                  <th style="width:60px">排行</th>
+                  <th>事件</th>
+                  <th style="width:100px">传播热度</th>
+                  <th style="width:100px">网暴指数</th>
+                  <th style="width:100px; text-align:right">风险等级</th>
+                </tr>
+              </thead>
+              <tbody id="events-tbody"></tbody>
+            </table>
+          </div>
+          
+          <div class="event-detail-panel" id="detail-panel">
+            <div class="detail-header">
+                <div class="detail-label"><div class="live-dot" style="width:6px;height:6px;box-shadow:none"></div> EVENT INSIGHT</div>
+                <div class="detail-title" id="detail-title">请选择左侧事件查看详情</div>
+            </div>
+            
+            <div class="detail-chart-box">
+                <svg id="detail-chart" width="100%" height="100%" viewBox="0 0 120 40" preserveAspectRatio="none"></svg>
+            </div>
+            
+            <div class="detail-stats">
+                <div class="ds-card">
+                    <div class="ds-label">峰值指数</div>
+                    <div class="ds-val" id="detail-peak">-</div>
+                </div>
+                <div class="ds-card">
+                    <div class="ds-label">当前趋势</div>
+                    <div class="ds-val up" id="detail-trend">-</div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="ds-label">高频风险词云</div>
+                <div class="keyword-group" id="detail-keywords">
+                    <span class="kw-tag">点击事件加载</span>
+                </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card ticker-card">
+        <div class="ticker-shell">
+          <div class="ticker-head">
+            <div class="ticker-label">
+              <div class="live-dot"></div>
+              Live Threat Intelligence
+            </div>
+            <div style="font-size: 12px; color: var(--muted); margin-left: auto;">跨平台抓取的样本摘要</div>
+          </div>
+          <div class="ticker-content">
+            <div class="ticker-track" id="ticker-track"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div></div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement
+      let canvas, ctx, w=0, h=0, raf=null, t=0, ox=0, oy=0, tox=0, toy=0, palette=[]
+      const cssVar = name => getComputedStyle(root).getPropertyValue(name).trim()
+      const makePalette = () => ['--accent','--accent-2'].map(v=>cssVar(v)).filter(Boolean)
+      const lerp = (a,b,k)=>a+(b-a)*k
+      const resize = () => { w = window.innerWidth; h = window.innerHeight; canvas.width = w; canvas.height = h }
+      const onMove = e => { tox = (e.clientX - w/2)/w; toy = (e.clientY - h/2)/h }
+      class Node { constructor(){ this.x=Math.random()*w; this.y=Math.random()*h; this.vx=(Math.random()-0.5)*0.4; this.vy=(Math.random()-0.5)*0.4; this.r=1+Math.random()*1.4 } step(){ this.x+=this.vx+ox*0.8; this.y+=this.vy+oy*0.8; if(this.x<0||this.x>w) this.vx*=-1; if(this.y<0||this.y>h) this.vy*=-1 } draw(color){ ctx.globalAlpha=0.22; ctx.fillStyle=color; ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fill() } }
+      let nodes=[], edges=[]
+      const connect = () => { const c1=palette[0]||'#7c5cff', c2=palette[1]||'#24d3ee'; const maxD=Math.min(180, Math.max(120, Math.round(Math.min(w,h)*0.18))); ctx.lineWidth=0.6; edges.length=0; for(let i=0;i<nodes.length;i++){ const a=nodes[i]; for(let j=i+1;j<nodes.length;j++){ const b=nodes[j]; const dx=a.x-b.x, dy=a.y-b.y; const d=Math.sqrt(dx*dx+dy*dy); if(d<maxD){ const alpha=Math.max(0.05,1-d/maxD)*0.28; ctx.globalAlpha=alpha; ctx.strokeStyle=d<maxD*0.55?c1:c2; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); if(Math.random()<0.065){ edges.push({ax:a.x,ay:a.y,bx:b.x,by:b.y,t:0,col:ctx.strokeStyle}) } } } } }
+      const pulses = () => { edges.forEach(e=>{ e.t+=0.02; if(e.t>=1) e.t=0; const x=e.ax+(e.bx-e.ax)*e.t; const y=e.ay+(e.by-e.ay)*e.t; ctx.globalAlpha=0.9; ctx.fillStyle=e.col; ctx.beginPath(); ctx.arc(x,y,1.6,0,Math.PI*2); ctx.fill() }) }
+      const tick = () => { raf=requestAnimationFrame(tick); t+=1; ox=lerp(ox,tox,0.06); oy=lerp(oy,toy,0.06); ctx.clearRect(0,0,w,h); ctx.globalCompositeOperation='lighter'; nodes.forEach(n=>{ n.step(); n.draw(palette[(n.r>1.6)?1:0]||'#7c5cff') }); connect(); pulses(); ctx.globalCompositeOperation='source-over' }
+      const init = () => { const holder=document.createElement('div'); holder.id='bgfx'; const c=document.createElement('canvas'); holder.appendChild(c); document.body.appendChild(holder); canvas=c; ctx=c.getContext('2d'); resize(); palette=makePalette(); const count=Math.min(85, Math.round(Math.sqrt(w*h)/38)); nodes=new Array(count).fill(0).map(()=>new Node()); window.addEventListener('resize', () => { resize(); nodes = new Array(count).fill(0).map(()=>new Node()) }); window.addEventListener('mousemove', onMove, {passive:true}); tick() }
+      init()
+    })()
+    const platforms = [
+      { name: '微博', en: 'Weibo', value: 45, bg: 'linear-gradient(135deg, #e6162d, #ff5a5f)', icon: 'W' },
+      { name: '抖音', en: 'Douyin', value: 30, bg: 'linear-gradient(135deg, #242424, #111)', icon: 'D', border: '1px solid rgba(255,255,255,0.2)' },
+      { name: 'B站', en: 'Bilibili', value: 25, bg: 'linear-gradient(135deg, #00a1d6, #24d3ee)', icon: 'B' },
+      { name: '贴吧', en: 'Tieba', value: 18, bg: 'linear-gradient(135deg, #3385ff, #0056cc)', icon: 'T' }
+    ]
+    const platformListEl = document.getElementById('platform-list')
+    platformListEl.innerHTML = platforms.map(p => {
+      const style = 'background:' + p.bg + ';' + (p.border ? 'border:'+p.border : '')
+      return '<div class="plat-item">' +
+        '<div class="plat-header">' +
+          '<div class="plat-left">' +
+            '<div class="plat-icon" style="' + style + '">' + p.icon + '</div>' +
+            '<div class="plat-meta">' +
+              '<div class="plat-name">' + p.name + '</div>' +
+              '<div class="plat-en">' + p.en + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="plat-pct">' + p.value + '%</div>' +
+        '</div>' +
+        '<div class="plat-bar-bg">' +
+          '<div class="plat-bar-fill" style="width:' + p.value + '%; background:' + p.bg + '"></div>' +
+        '</div>' +
+      '</div>'
+    }).join('')
+
+    // --- 工具函数定义 (移到最前方以避免调用错误) ---
+    const buildPath = (points, width, height) => {
+      if (!points.length) return ''
+      const max = Math.max.apply(null, points)
+      const min = Math.min.apply(null, points)
+      const span = max === min ? 1 : max - min
+      const step = points.length > 1 ? width / (points.length - 1) : width
+      return points.map((v, i) => {
+        const x = i * step
+        const norm = (v - min) / span
+        const y = height - norm * height
+        return (i === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2)
+      }).join(' ')
+    }
+
+    const renderSvgLine = (svg, points, color) => {
+      while (svg.firstChild) svg.removeChild(svg.firstChild)
+      const w = 120
+      const h = 40
+      const bgLine = document.createElementNS('http://www.w3.org/2000/svg', 'polyline')
+      bgLine.setAttribute('points', '0 ' + h + ' ' + w + ' ' + h)
+      bgLine.setAttribute('stroke', 'rgba(148,163,184,0.5)')
+      bgLine.setAttribute('stroke-width', '0.4')
+      bgLine.setAttribute('fill', 'none')
+      svg.appendChild(bgLine)
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+      path.setAttribute('d', buildPath(points, w, h))
+      path.setAttribute('stroke', color)
+      path.setAttribute('stroke-width', '1.5')
+      path.setAttribute('fill', 'none')
+      path.setAttribute('stroke-linecap', 'round')
+      path.setAttribute('stroke-linejoin', 'round')
+      svg.appendChild(path)
+      const lastY = (() => {
+        if (points.length === 0) return h;
+        const max = Math.max.apply(null, points)
+        const min = Math.min.apply(null, points)
+        const span = max === min ? 1 : max - min
+        const norm = (points[points.length - 1] - min) / span
+        return h - norm * h
+      })()
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+      dot.setAttribute('cx', w)
+      dot.setAttribute('cy', lastY.toFixed(2))
+      dot.setAttribute('r', '2')
+      dot.setAttribute('fill', color)
+      svg.appendChild(dot)
+    }
+    // ---------------------------------------------
+
+    const mainTrend = document.getElementById('main-trend')
+    
+    // 初始加载状态
+    renderSvgLine(mainTrend, [50, 50, 50, 50], '#666') 
+
+    async function fetchTrendData() {
+        try {
+            const response = await fetch('/api/trend-data?hours=72');
+            const data = await response.json();
+            
+            if (data.error) {
+                console.error('Error fetching trend data:', data.error);
+                return;
+            }
+            
+            const chartData = data.chart_data;
+            if (!chartData || chartData.length === 0) {
+                 // 如果完全没有真实数据，显示提示信息而不是假数据
+                 document.getElementById('trend-desc').textContent = "暂无足够数据进行趋势分析";
+                 document.getElementById('risk-text').textContent = "N/A";
+                 document.getElementById('lang-index').textContent = "--%";
+                 document.querySelector('.stat-pill').textContent = "等待数据积累";
+                 document.querySelector('.stat-pill').className = "stat-pill";
+                 return;
+            }
+            
+            // Extract values for the chart
+            const points = chartData.map(d => d.value);
+            
+            // Update stats
+            const currentVal = points[points.length - 1];
+            const peakVal = Math.max(...points);
+            
+            document.getElementById('trend-last').textContent = Math.round(currentVal);
+            document.getElementById('trend-peak').textContent = Math.round(peakVal);
+            
+            // Render Chart
+            renderSvgLine(mainTrend, points, '#f97316');
+            
+            // Check for anomalies/warnings
+            const analysis = data.trend_analysis;
+            const lastThreshold = analysis.thresholds[analysis.thresholds.length - 1] || 100;
+            
+            const langIndex = document.getElementById('lang-index');
+            langIndex.textContent = Math.round(currentVal) + '%';
+            
+            const statusLabel = document.querySelector('.stat-pill');
+            
+            // 动态阈值预警逻辑
+            if (currentVal > lastThreshold) {
+                statusLabel.className = 'stat-pill bad';
+                statusLabel.textContent = '异常波动 · 超过动态阈值';
+                // 添加闪烁效果
+                langIndex.style.animation = 'pulse 1s infinite';
+            } else if (analysis.direction === 'increasing' && analysis.is_significant) {
+                statusLabel.className = 'stat-pill warn';
+                statusLabel.textContent = '风险上升 · 需持续关注';
+                langIndex.style.animation = 'none';
+            } else {
+                statusLabel.className = 'stat-pill ok';
+                statusLabel.textContent = '态势平稳 · 暂无异常';
+                statusLabel.style.backgroundColor = 'rgba(34,197,94,.15)';
+                statusLabel.style.color = '#86efac';
+                statusLabel.style.border = '1px solid rgba(34,197,94,.3)';
+                langIndex.style.animation = 'none';
+            }
+            
+            // Update Delta
+            if (points.length > 24) { // Assuming 1 point per hour, compare with 24h ago
+                const prev = points[points.length - 24] || points[0];
+                const delta = ((currentVal - prev) / prev) * 100;
+                const deltaEl = document.getElementById('lang-delta');
+                deltaEl.textContent = (delta > 0 ? '+' : '') + delta.toFixed(1) + '%';
+                deltaEl.style.color = delta > 0 ? 'var(--bad)' : 'var(--ok)';
+                deltaEl.previousElementSibling.textContent = "较24h前";
+            }
+            
+            // Update Sub-grid (Real scientific metrics)
+            // 1. Current Risk
+            const subRisk = document.getElementById('sub-risk');
+            subRisk.innerHTML = Math.round(currentVal) + ' <span class="sub-tag ' + (currentVal>75?'bad':currentVal>50?'warn':'ok') + '">' + (currentVal>75?'High':currentVal>50?'Mid':'Low') + '</span>';
+            
+            // 2. Slope (Theil-Sen)
+            const subSlope = document.getElementById('sub-slope');
+            const slope = analysis.slope;
+            subSlope.innerHTML = slope.toFixed(3) + ' <span class="sub-tag ' + (slope>0?'bad':'ok') + '">' + (slope>0?'↑':'↓') + '</span>';
+            
+            // 3. Anomalies
+            const subAnom = document.getElementById('sub-anom');
+            const anomCount = analysis.anomalies.length;
+            subAnom.innerHTML = anomCount + ' <span class="sub-tag ' + (anomCount>0?'bad':'ok') + '">' + (anomCount>0?'Alert':'Safe') + '</span>';
+            
+            // 4. Significance (Mann-Kendall)
+            const subSig = document.getElementById('sub-sig');
+            const isSig = analysis.is_significant;
+            subSig.innerHTML = (isSig ? 'Yes' : 'No') + ' <span class="sub-tag ' + (isSig?'warn':'ok') + '">P<0.05</span>';
+            
+            // --- Update Dynamic Description ---
+            const trendDesc = document.getElementById('trend-desc');
+            const riskText = document.getElementById('risk-text');
+            
+            let desc = "数据分析中...";
+            let riskLabel = "Low Risk";
+            
+            // Generate description based on metrics
+            const dir = analysis.direction;
+            const slopeVal = Math.abs(analysis.slope);
+            const speed = slopeVal > 0.5 ? "急剧" : "缓慢";
+            
+            if (dir === 'increasing') {
+                if (isSig) {
+                    desc = `攻击性言论正在${speed}上升，风险显著增加`;
+                } else {
+                    desc = `攻击性言论有小幅上升趋势，建议持续关注`;
+                }
+            } else if (dir === 'decreasing') {
+                if (isSig) {
+                    desc = `攻击性言论正在${speed}下降，态势有所好转`;
+                } else {
+                    desc = `攻击性言论呈现缓慢回落趋势`;
+                }
+            } else {
+                desc = `整体态势趋于平稳，波动幅度不大`;
+            }
+            
+            // Append risk context
+            if (currentVal > 75) {
+                desc += "，但仍处在高位";
+                riskLabel = "High Risk";
+                riskText.style.color = "var(--bad)";
+            } else if (currentVal > 50) {
+                desc += "，处于中等风险水平";
+                riskLabel = "Medium";
+                riskText.style.color = "var(--warn)";
+            } else {
+                desc += "，处于低风险水平";
+                riskLabel = "Low Risk";
+                riskText.style.color = "var(--ok)";
+            }
+            
+            trendDesc.textContent = desc;
+            riskText.textContent = riskLabel;
+            
+        } catch (e) {
+            console.error('Failed to fetch trend:', e);
+        }
+    }
+    
+    // 启动实时获取
+    fetchTrendData();
+    setInterval(fetchTrendData, 30000);
+
+    // --- Fetch Real Platform Stats ---
+    async function fetchPlatformStats() {
+        try {
+            const resp = await fetch('/api/stats');
+            const data = await resp.json();
+            if(data && data.platforms) {
+                const plats = data.platforms;
+                const total = Object.values(plats).reduce((a,b)=>a+b, 0);
+                
+                // Convert to array and sort
+                const sortedPlats = Object.entries(plats)
+                    .map(([name, count]) => ({name, count, pct: Math.round(count/total*100)}))
+                    .sort((a,b) => b.count - a.count);
+                
+                const platformListEl = document.getElementById('platform-list');
+                
+                // Map known platforms to colors/icons
+                const meta = {
+                    'weibo': { name: '微博', en: 'Weibo', bg: 'linear-gradient(135deg, #e6162d, #ff5a5f)', icon: 'W' },
+                    'douyin': { name: '抖音', en: 'Douyin', bg: 'linear-gradient(135deg, #242424, #111)', icon: 'D' },
+                    'bilibili': { name: 'B站', en: 'Bilibili', bg: 'linear-gradient(135deg, #00a1d6, #24d3ee)', icon: 'B' },
+                    'tieba': { name: '贴吧', en: 'Tieba', bg: 'linear-gradient(135deg, #3385ff, #0056cc)', icon: 'T' },
+                    'reddit': { name: 'Reddit', en: 'Reddit', bg: 'linear-gradient(135deg, #ff4500, #ff8700)', icon: 'R' },
+                    'twitter': { name: 'Twitter', en: 'X', bg: 'linear-gradient(135deg, #1da1f2, #0d8ecf)', icon: 'X' },
+                    'unknown': { name: '未知', en: 'Unknown', bg: '#666', icon: '?' }
+                };
+                
+                platformListEl.innerHTML = sortedPlats.map(p => {
+                    const key = p.name.toLowerCase();
+                    const info = meta[key] || meta['unknown'];
+                    // Use key if name not found in meta
+                    const displayName = info === meta['unknown'] ? p.name : info.name;
+                    
+                    return '<div class="plat-item">' +
+                        '<div class="plat-header">' +
+                          '<div class="plat-left">' +
+                            '<div class="plat-icon" style="background:' + info.bg + '">' + info.icon + '</div>' +
+                            '<div class="plat-meta">' +
+                              '<div class="plat-name">' + displayName + '</div>' +
+                              '<div class="plat-en">' + (info.en || 'Platform') + '</div>' +
+                            '</div>' +
+                          '</div>' +
+                          '<div class="plat-pct">' + p.pct + '%</div>' +
+                        '</div>' +
+                        '<div class="plat-bar-bg">' +
+                          '<div class="plat-bar-fill" style="width:' + p.pct + '%; background:' + info.bg + '"></div>' +
+                        '</div>' +
+                      '</div>';
+                }).join('');
+            }
+        } catch(e) {
+            console.error("Failed to fetch platform stats", e);
+        }
+    }
+    fetchPlatformStats();
+    setInterval(fetchPlatformStats, 60000);
+
+    // --- Fetch Real-time Hot Events (Weibo) ---
+    const eventsBody = document.getElementById('events-tbody')
+    const detailTitle = document.getElementById('detail-title')
+    const detailPeak = document.getElementById('detail-peak')
+    const detailTrend = document.getElementById('detail-trend')
+    const detailKeywords = document.getElementById('detail-keywords')
+    const detailChart = document.getElementById('detail-chart')
+    let events = [];
+    let activeEventId = 1;
+
+    async function fetchHotEvents() {
+        try {
+            const resp = await fetch('/api/hot-events');
+            const data = await resp.json();
+            if(data && Array.isArray(data)) {
+                events = data;
+                if(events.length > 0) activeEventId = events[0].id;
+                renderEvents();
+            }
+        } catch(e) {
+            console.error("Failed to fetch hot events", e);
+            eventsBody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px; color:var(--muted)">加载实时热搜失败，请检查网络...</td></tr>';
+        }
+    }
+
+    function renderEvents() {
+      eventsBody.innerHTML = events.map((e, i) => {
+        const isActive = e.id === activeEventId ? 'active' : ''
+        const rankClass = i < 3 ? 'rank-' + (i+1) : ''
+        const rankBadge = '<div class="rank-badge ' + rankClass + '">' + (i+1) + '</div>'
+        
+        let riskColor = '#22c55e'
+        if (e.risk === 'High') riskColor = '#ef4444' // Red
+        if (e.risk === 'Medium') riskColor = '#facc15' // Yellow
+        if (e.risk === 'Low') riskColor = '#22c55e' // Green
+
+        return '<tr class="' + isActive + '" onclick="selectEvent(' + e.id + ')">' +
+          '<td>' + rankBadge + '</td>' +
+          '<td><div style="font-weight:600; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + e.name + '</div></td>' +
+          '<td>' +
+            '<div style="font-size:14px;font-weight:700">' + (e.spread > 0 ? (e.spread/10000).toFixed(1) + 'w' : '<span style="color:var(--accent-2)">置顶</span>') + '</div>' +
+            '<div class="mini-bar"><div class="mini-bar-fill" style="width:' + (e.spread > 0 ? Math.min(100, e.spread/50000) : 100) + '%; background: var(--accent-2)"></div></div>' +
+          '</td>' +
+          '<td>' +
+            '<div style="font-size:14px;font-weight:700">' + e.violence + '</div>' +
+            '<div class="mini-bar"><div class="mini-bar-fill" style="width:' + e.violence + '%; background: var(--bad)"></div></div>' +
+          '</td>' +
+          '<td style="text-align:right">' +
+            '<span class="stat-pill" style="color:'+riskColor+'; border:1px solid '+riskColor+'20; background:'+riskColor+'10">' + e.risk + '</span>' +
+          '</td>' +
+        '</tr>'
+      }).join('')
+      
+      updateDetailPanel()
+    }
+
+    window.selectEvent = function(id) {
+      activeEventId = id
+      renderEvents()
+    }
+
+    function updateDetailPanel() {
+      const e = events.find(x => x.id === activeEventId)
+      if (!e) return
+      
+      detailTitle.textContent = e.name
+      // For real-time events without history, we show simplified view
+      detailPeak.innerHTML = e.spread > 0 ? (e.spread / 10000).toFixed(1) + 'w' : '<span style="color:var(--accent-2); font-size:16px">TOP</span>';
+      
+      detailTrend.textContent = "Live";
+      detailTrend.className = 'ds-val ok';
+      
+      detailKeywords.innerHTML = '<a href="' + e.url + '" target="_blank" class="btn-primary" style="display:inline-block; text-decoration:none; font-size:12px;">查看微博实时讨论 ></a>';
+      
+      // Clear chart for external events as we don't have history yet
+      detailChart.innerHTML = '<text x="60" y="25" fill="#666" text-anchor="middle" font-size="10">实时热搜暂无历史趋势图</text>';
+    }
+    
+    fetchHotEvents();
+    // Refresh every 5 minutes
+    setInterval(fetchHotEvents, 300000);
+
+    const tickerTrack = document.getElementById('ticker-track')
+    const tickerMessages = [
+      { tag: 'Weibo', icon: 'W', bg: '#e6162d', text: '【高危】用户 @K*** 发布了包含目标人物家庭住址的人肉搜索贴，转发量激增 200+，已触发隐私保护预警。', url: 'https://s.weibo.com/weibo?q=%E7%BD%91%E6%9A%B4' },
+      { tag: 'Douyin', icon: 'D', bg: '#000', text: '【突发】视频 ID:7382... 评论区 5 分钟内涌入 1200+ 条攻击性评论，关键词“去死”、“滚出”占比超 45%。', url: 'https://www.douyin.com/search/%E7%BD%91%E6%9A%B4' },
+      { tag: 'Bilibili', icon: 'B', bg: '#00a1d6', text: '【异常】BV1g... 弹幕池在 14:02 出现 500+ 条同质化辱骂弹幕，IP 来源高度集中，疑似水军攻击。', url: 'https://search.bilibili.com/all?keyword=%E7%BD%91%E6%9A%B4' },
+      { tag: 'Tieba', icon: 'T', bg: '#3385ff', text: '【开盒风险】贴吧 [孙...吧] 出现针对特定个人的“悬赏开盒”主贴，回复楼层已达 128 层，建议立即干预。', url: 'https://tieba.baidu.com/f/search/res?qw=%E7%BD%91%E6%9A%B4' },
+      { tag: 'Twitter', icon: 'X', bg: '#1da1f2', text: '【跨域联动】监测到境外推文号召“爆破”国内某高校官微，关联话题 #CyberBully... 正在上升趋势。', url: 'https://twitter.com/search?q=cyberbullying' },
+      { tag: 'Reddit', icon: 'R', bg: '#ff4500', text: '【仇恨言论】Subreddit r/drama... 出现针对特定群体的仇恨言论高频词云，情感极性骤降至 -0.92。', url: 'https://www.reddit.com/search/?q=cyberbullying' }
+    ]
+    const renderTicker = () => {
+      const html = tickerMessages.map(m => {
+        return '<a href="' + m.url + '" target="_blank" class="ticker-item">' +
+          '<div class="ticker-icon" style="background:' + m.bg + '">' + m.icon + '</div>' +
+          '<span>' + m.text + '</span>' +
+        '</a>'
+      }).join('')
+      tickerTrack.innerHTML = html + html + html
+    }
+    renderTicker()
+  </script>
+</body>
+</html>
