@@ -40,7 +40,7 @@ def supabase_write(rows, table="model_outputs", platform="demo"):
     
     # --- 去重逻辑开始 ---
     # 1. 提取本次待写入的所有 post_id
-    incoming_ids = [r.get("id") for r in rows if "id" in r]
+    incoming_ids = [r.get("post_id") or r.get("id") for r in rows if (r.get("post_id") or r.get("id"))]
     existing_ids = set()
     
     if incoming_ids:
@@ -74,29 +74,33 @@ def supabase_write(rows, table="model_outputs", platform="demo"):
     
     skipped_count = 0
     for r in rows:
-        if "id" in r and r["id"] in existing_ids:
+        rid = r.get("post_id") or r.get("id")
+        if rid in existing_ids:
             skipped_count += 1
             continue
-            
+
         item = {
             "text": r["text"],
             "prediction": r["prediction"],
             "confidence": r["confidence"],
             "platform": platform,
-            "created_at": int(r.get("created_at", ts) or ts)
+            # 原生时间；拿不到就是 0，绝不用入库时刻冒充
+            "created_at": int(r.get("created_at") or 0),
         }
-        # 如果有 ID 信息，存入 payload
-        if "id" in r:
-            item["post_id"] = r["id"]  # 对应 Supabase 的 post_id 列
-        # author_id 对齐关联簇链路，缺失时回退为可追踪匿名ID
-        if "author_id" in r and r.get("author_id"):
-            item["author_id"] = str(r.get("author_id"))
-        elif "id" in r and r.get("id"):
-            item["author_id"] = f"anon_{r.get('id')}"
+        if rid:
+            item["post_id"] = rid
+        # 只写解析出来的真实作者；缺失就留空，不编 anon_xxx
+        if r.get("author_uid"):
+            item["author_id"] = str(r["author_uid"])
+        for k in ("native_id", "author_name", "board", "url", "ip_location"):
+            if r.get(k):
+                item[k] = r[k]
+        if r.get("media_count"):
+            item["media_count"] = int(r.get("media_count") or 0)
         if "parent_id" in r:
-            item["parent_id"] = r["parent_id"] # 对应 Supabase 的 parent_id 列
+            item["parent_id"] = r["parent_id"]
         if "style_vector" in r:
-            item["style_vector"] = r["style_vector"] # 对应 Supabase 的 style_vector 列
+            item["style_vector"] = r["style_vector"]
             
         payload.append(item)
         

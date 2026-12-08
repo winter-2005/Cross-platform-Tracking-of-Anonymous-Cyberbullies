@@ -96,18 +96,31 @@ def get_mock_data():
         }
     ]
 
+def _allow_mock():
+    """是否允许用 6 条假数据兜底。默认禁止，评估/演示必须走真数据。"""
+    return os.environ.get("ALLOW_MOCK", "false").lower() in ("1", "true", "yes")
+
+
 def fetch_all_data():
     url, key = get_supabase_config()
-    if not url or not key: return get_mock_data()
-    # Fetch newest records so our mock data is included
+    if not url or not key:
+        if _allow_mock():
+            return get_mock_data()
+        raise RuntimeError("Supabase 未配置；如需假数据请显式设置 ALLOW_MOCK=true")
     api = f"{url}/rest/v1/model_outputs?select=*&order=id.desc&limit=1000"
     headers = {"apikey": key}
     try:
-        resp = requests.get(api, headers=headers, timeout=3)
+        resp = requests.get(api, headers=headers, timeout=5)
         data = resp.json() if resp.status_code == 200 else []
-        return data if len(data) > 0 else get_mock_data()
-    except: 
+    except Exception as e:
+        if _allow_mock():
+            return get_mock_data()
+        raise RuntimeError(f"读取 Supabase 失败：{e}") from e
+    if data:
+        return data
+    if _allow_mock():
         return get_mock_data()
+    raise RuntimeError("model_outputs 返回 0 条；如需假数据请显式设置 ALLOW_MOCK=true")
 
 def load_lexicons_with_weights(dir_path="Vocabulary"):
     """

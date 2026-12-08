@@ -1,8 +1,15 @@
 import utils_crawler as uc
 import time
+import re
 import requests
 import json
+import normalizer
 from scrapling import StealthyFetcher, Fetcher
+
+def _tid_from_link(link):
+    """从 /p/<tid> 里取贴吧帖子原生 ID。"""
+    m = re.search(r"/p/(\d+)", link or "")
+    return m.group(1) if m else ""
 
 def fetch_weibo_scrapling(keyword="网络暴力", limit=20):
     """
@@ -32,30 +39,34 @@ def fetch_weibo_scrapling(keyword="网络暴力", limit=20):
             content = text_elems[0].text.strip()
             if not content: continue
             
-            # 提取作者
+            # 提取作者昵称（不是 uid，只做展示）
             nick_elems = card.css('.m-text-cut') or card.css('.screen-name')
-            author = nick_elems[0].text.strip() if nick_elems else "未知用户"
-            
-            # 尝试提取 ID (从 HTML 属性或链接中)
-            # 移动端 HTML 结构较复杂，这里生成一个基于内容的哈希 ID 作为临时替代
-            # 或者尝试解析 m.weibo.cn/detail/ID
-            w_id = str(hash(content + author))
-            
+            author = nick_elems[0].text.strip() if nick_elems else ""
+
+            # 原生 ID：优先从 /detail/<mid> 链接取；取不到就留空，由 normalizer 标记不稳定
+            mid = ""
+            for a in card.css('a[href*="/detail/"]'):
+                m = re.search(r"/detail/(\d+)", a.attrib.get("href", ""))
+                if m:
+                    mid = m.group(1)
+                    break
+
             data.append({
-                "id": w_id,
+                "native_id": mid,
                 "parent_id": None,
                 "text": content,
-                "author_id": author,
+                "author_uid": "",          # 列表页拿不到数字 uid，不编造
+                "author_name": author,
                 "platform": "weibo",
-                "timestamp": int(time.time()), # 实时抓取，暂用当前时间
-                "interactions": {}, # 移动端列表页点赞数提取较复杂，暂留空
+                "created_at": "",          # 列表页无可靠时间，留空
+                "interactions": {},
                 "type": "post"
             })
             
     except Exception as e:
         print(f"微博 Scrapling 抓取失败: {e}")
         
-    return data
+    return normalizer.normalize_all(data)
 
 def fetch_tieba_scrapling(kw="python", limit=20, cookie_str=None):
     """
@@ -161,19 +172,19 @@ def fetch_tieba_scrapling(kw="python", limit=20, cookie_str=None):
                     if "广告" in title or len(title) < 2:
                         continue
 
-                    t_id = str(hash(title + (link or "")))
+                    t_id = _tid_from_link(link)
                     
                     data.append({
-                        "id": t_id,
+                        "native_id": t_id,
                         "parent_id": None,
                         "text": title,
-                        "author_id": "tieba_mobile_user",
+                        "author_uid": "",
                         "platform": "tieba",
-                        "timestamp": int(time.time()),
+                        "created_at": "",
                         "interactions": {},
                         "type": "post"
                     })
-                return data
+                return normalizer.normalize_all(data)
         
         if resp.status == 403:
              print("[Warn] 贴吧浏览器模式返回 403，尝试纯 HTTP 请求模式...")
@@ -291,16 +302,16 @@ def fetch_tieba_scrapling(kw="python", limit=20, cookie_str=None):
                              t_id = link_path.split('/')[-1]
                               
                              data.append({
-                                "id": t_id,
+                                "native_id": t_id,
                                 "parent_id": None,
                                 "text": title,
-                                "author_id": "tieba_http_user",
+                                "author_uid": "",
                                 "platform": "tieba",
-                                "timestamp": int(time.time()),
+                                "created_at": "",
                                 "interactions": {},
                                 "type": "post"
                              })
-                         return data
+                         return normalizer.normalize_all(data)
                  
                  print(f"[Debug] HTTP 模式找到 {len(threads)} 个帖子")
                  
@@ -310,19 +321,19 @@ def fetch_tieba_scrapling(kw="python", limit=20, cookie_str=None):
                      link = thread.attrib.get('href')
                      if link and not link.startswith('http'):
                          link = "https://tieba.baidu.com" + link
-                     t_id = str(hash(title + (link or "")))
+                     t_id = _tid_from_link(link)
                      
                      data.append({
-                        "id": t_id,
+                        "native_id": t_id,
                         "parent_id": None,
                         "text": title,
-                        "author_id": "tieba_http_user",
+                        "author_uid": "",
                         "platform": "tieba",
-                        "timestamp": int(time.time()),
+                        "created_at": "",
                         "interactions": {},
                         "type": "post"
                      })
-                 return data
+                 return normalizer.normalize_all(data)
 
              print("[Error] 贴吧所有尝试均返回 403，Cookie 可能失效或 IP 被封")
              return []
@@ -339,7 +350,7 @@ def fetch_tieba_scrapling(kw="python", limit=20, cookie_str=None):
             
             if not title: continue
             
-            t_id = link.split('/')[-1] if link else str(hash(title))
+            t_id = _tid_from_link(link)
             
             if link and not link.startswith('http'):
                 link = "https://tieba.baidu.com" + link
@@ -348,12 +359,12 @@ def fetch_tieba_scrapling(kw="python", limit=20, cookie_str=None):
             # 为保证速度，暂时只抓标题
             
             data.append({
-                "id": t_id,
+                "native_id": t_id,
                 "parent_id": None,
                 "text": title,
-                "author_id": "tieba_user", # 列表页作者提取较繁琐，暂略
+                "author_uid": "",  # 列表页拿不到 uid，不编造
                 "platform": "tieba",
-                "timestamp": int(time.time()),
+                "created_at": "",
                 "interactions": {},
                 "type": "post"
             })
@@ -361,7 +372,7 @@ def fetch_tieba_scrapling(kw="python", limit=20, cookie_str=None):
     except Exception as e:
         print(f"贴吧 Scrapling 抓取失败: {e}")
         
-    return data
+    return normalizer.normalize_all(data)
 
 def fetch_v2ex_real(limit=20):
     """
@@ -394,13 +405,15 @@ def fetch_v2ex_real(limit=20):
             else:
                 full_text = title
                 
+            _v2_user = topic.get("member", {}).get("username", "") or ""
             data.append({
-                "id": str(t_id),
+                "native_id": str(t_id),
                 "parent_id": None,
                 "text": full_text,
-                "author_id": topic.get("member", {}).get("username", "v2ex_user"),
+                "author_uid": _v2_user,        # V2EX 用户名即稳定标识
+                "author_name": _v2_user,
                 "platform": "v2ex",
-                "timestamp": topic.get("created", int(time.time())),
+                "created_at": topic.get("created", 0),
                 "interactions": {"replies": topic.get("replies", 0)},
                 "type": "topic"
             })
@@ -419,13 +432,15 @@ def fetch_v2ex_real(limit=20):
                         r_content = rep.get("content", "")
                         if not r_content: continue
                         
+                        _v2_rep = rep.get("member", {}).get("username", "") or ""
                         data.append({
-                            "id": str(rep.get("id")),
+                            "native_id": str(rep.get("id")),
                             "parent_id": str(t_id),
                             "text": f"[回复] {r_content[:500]}",
-                            "author_id": rep.get("member", {}).get("username", "anon"),
+                            "author_uid": _v2_rep,
+                            "author_name": _v2_rep,
                             "platform": "v2ex",
-                            "timestamp": rep.get("created", int(time.time())),
+                            "created_at": rep.get("created", 0),
                             "interactions": {},
                             "type": "reply"
                         })
@@ -433,7 +448,7 @@ def fetch_v2ex_real(limit=20):
     except Exception as e:
         print(f"V2EX 抓取失败: {e}")
         
-    return data
+    return normalizer.normalize_all(data)
 
 def fetch_reddit_public(subreddit="all", limit=25):
     """
@@ -476,16 +491,17 @@ def fetch_reddit_public(subreddit="all", limit=25):
                         full_text = f"{title}\n{selftext}"
                     
                     data.append({
-                        "id": post_id,
+                        "native_id": d.get("name") or post_id,
                         "parent_id": None,
                         "text": full_text,
-                        "author_id": d.get("author"),
+                        "author_uid": d.get("author_fullname") or d.get("author") or "",
+                        "author_name": d.get("author") or "",
                         "platform": "reddit",
-                        "timestamp": d.get("created_utc", 0),
+                        "created_at": d.get("created_utc", 0),
                         "interactions": {"upvotes": d.get("ups", 0), "replies": d.get("num_comments", 0)},
                         "type": "post"
                     })
-                return data
+                return normalizer.normalize_all(data)
             except Exception as e:
                 print(f"[Warn] requests JSON 解析失败: {e}")
     except Exception as e:
@@ -559,12 +575,13 @@ def fetch_reddit_public(subreddit="all", limit=25):
                 full_text = f"{title}\n{selftext}"
             
             data.append({
-                "id": post_id,
+                "native_id": d.get("name") or post_id,
                 "parent_id": None,
                 "text": full_text,
-                "author_id": d.get("author"),
+                "author_uid": d.get("author_fullname") or d.get("author") or "",
+                "author_name": d.get("author") or "",
                 "platform": "reddit",
-                "timestamp": d.get("created_utc", 0),
+                "created_at": d.get("created_utc", 0),
                 "interactions": {"upvotes": d.get("ups", 0), "replies": d.get("num_comments", 0)},
                 "type": "post"
             })
@@ -572,4 +589,4 @@ def fetch_reddit_public(subreddit="all", limit=25):
     except Exception as e:
         print(f"Reddit Scrapling 抓取失败: {e}")
         
-    return data
+    return normalizer.normalize_all(data)
