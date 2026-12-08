@@ -28,6 +28,18 @@ _SUPABASE_JSON = os.path.join(_ROOT, "supabase_config.json")
 _loaded = False
 _env_values = {}
 
+# 官方免费名单（2026-12 价格页）：只有这两个模型输入/输出/缓存全免费
+FREE_MODELS = {"glm-4.7-flash", "glm-4.6v-flash"}
+
+
+def assert_free_model(name):
+    """非白名单模型直接拒绝，避免误用付费接口。"""
+    if name not in FREE_MODELS:
+        raise RuntimeError(
+            "拒绝调用非免费模型：%s（免费白名单：%s）" % (name, ", ".join(sorted(FREE_MODELS)))
+        )
+
+
 DEFAULTS = {
     "GLM_BASE_URL": "https://open.bigmodel.cn/api/paas/v4",
     "GLM_MODEL_TEXT": "glm-4.7-flash",

@@ -63,15 +63,14 @@ R5 涉警涉法攻击性表达：对执法、司法事件的侮辱、编造细�
 - evidence 必须是原文逐字片段，不能改写；
 - 无法判断时 labels=[]、confidence<=0.3。"""
 
-# 批量时把 4-flash 放前面：晚高峰 4.7 常 1305，重试成本高；4-flash 稳定且标注质量够用
+# 只用官方免费模型（GLM-4.7-Flash）。1305 时等待重试，不降级到付费模型。
 MODELS = [
-    ("glm-4-flash-250414", 600),
-    ("glm-4.5-flash", 1600),
-    ("glm-4.7-flash", 600),
+    ("glm-4.7-flash", 800),
 ]
 
 
 def _post(system, user, model, max_tokens):
+    config.assert_free_model(model)   # 防止误调付费模型
     url = config.get_glm_base_url() + "/chat/completions"
     payload = {
         "model": model,
