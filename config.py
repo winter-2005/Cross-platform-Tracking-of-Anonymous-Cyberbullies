@@ -18,6 +18,8 @@
 
 import os
 import json
+import socket
+import urllib.parse
 
 _ROOT = os.path.dirname(os.path.abspath(__file__))
 _ENV_PATH = os.path.join(_ROOT, ".env")
@@ -58,6 +60,65 @@ def _parse_env(path):
     return data
 
 
+def _proxy_alive(proxy_url, timeout=0.3):
+    """快速判断代理端口是否真的在监听。"""
+    try:
+        u = urllib.parse.urlparse(proxy_url if "://" in proxy_url else "http://" + proxy_url)
+        host = u.hostname
+        port = u.port or (443 if u.scheme == "https" else 80)
+        if not host:
+            return False
+        s = socket.create_connection((host, port), timeout=timeout)
+        s.close()
+        return True
+    except OSError:
+        return False
+
+
+def drop_dead_proxy():
+    """环境里如果注入了一个已失效的代理端口，就把它清掉。
+
+    背景：某些运行环境会临时注入 HTTP_PROXY/HTTPS_PROXY（端口每次不同，进程退出即失效）。
+    残留下来会让所有 requests 请求报 ProxyError，而实际上直连是通的。
+    这里只在“端口没在监听”时才清，活着的代理（如 Clash 7890）保持不动。
+    """
+    checked = set()
+    for scheme in ("http", "https"):
+        for name in (scheme.upper() + "_PROXY", scheme + "_proxy"):
+            val = os.environ.get(name)
+            if not val or val in checked:
+                continue
+            checked.add(val)
+            if not _proxy_alive(val):
+                for k in ("HTTP_PROXY", "http_proxy", "HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy"):
+                    os.environ.pop(k, None)
+                return True
+    return False
+
+
+def _ensure_no_proxy():
+    """把这些域名加进 NO_PROXY：它们要么直连更快，要么必须直连（风控看 IP）。
+
+    代理端口是运行环境临时注入的，会随进程消失；加进 NO_PROXY 后，
+    即使代理挂了，这些请求也不会被拖死。
+    """
+    domains = [
+        "supabase.co",
+        "bigmodel.cn",
+        "weibo.com", "weibo.cn",
+        "baidu.com", "hupu.com", "newsmth.net",
+    ]
+    cur = os.environ.get("NO_PROXY") or os.environ.get("no_proxy") or ""
+    parts = [p.strip() for p in cur.split(",") if p.strip()]
+    lowered = {p.lower() for p in parts}
+    for d in domains:
+        if d.lower() not in lowered:
+            parts.append(d)
+    value = ",".join(parts)
+    os.environ["NO_PROXY"] = value
+    os.environ["no_proxy"] = value
+
+
 def load(force=False):
     """读取 .env 并写入 os.environ。幂等，可重复调用。"""
     global _loaded, _env_values
@@ -67,6 +128,8 @@ def load(force=False):
     for k, v in _env_values.items():
         if v != "":
             os.environ[k] = v
+    drop_dead_proxy()
+    _ensure_no_proxy()
     _loaded = True
     return _env_values
 

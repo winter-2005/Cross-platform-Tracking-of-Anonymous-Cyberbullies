@@ -84,6 +84,15 @@ REDDIT_PROXY=
 
 旧版用的 `set_cookies.bat` 已不需要：它是把 Cookie 塞进环境变量再启动，现在统一走 `.env`，两者同时存在也不会冲突（`.env` 优先）。
 
+### 网络代理
+
+`config.py` 启动时会做两件事，避免被残留代理拖死：
+
+- **清理失效代理**：如果 `HTTP(S)_PROXY` 指向一个没有在监听的端口，直接清掉；
+- **域名直连名单**：把 `supabase.co`、`bigmodel.cn`、微博/贴吧/虎扑/水木加入 `NO_PROXY`，这些请求永不经过代理。
+
+需要出境的只有 Reddit，用 `.env` 里的 `REDDIT_PROXY` 单独指定，Clash 保持**规则模式**（不要全局，也不要开 TUN）。
+
 ## 数据库表
 
 | 表 | 用途 |
