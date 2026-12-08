@@ -1,3 +1,4 @@
+import config  # 统一读取 .env，勿删
 import torch
 import numpy as np
 from transformers import BertTokenizer, BertModel

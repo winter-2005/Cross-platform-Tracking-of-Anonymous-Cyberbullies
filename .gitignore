@@ -2,6 +2,8 @@
 supabase_config.json
 .env
 .env.*
+# 模板例外：只含占位符，允许进仓库
+!.env.example
 set_cookies.bat
 .local/
 

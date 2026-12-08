@@ -1,3 +1,4 @@
+import config  # 统一读取 .env，勿删
 import sys
 import io
 

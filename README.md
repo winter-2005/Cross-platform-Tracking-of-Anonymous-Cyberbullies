@@ -45,7 +45,16 @@ generate_*charts.py       论文与 PPT 用图表生成
 
 ## 配置说明
 
-`supabase_config.json`（已在 `.gitignore` 中排除）：
+配置分两个文件，**各管一摊，不重复**：
+
+| 文件 | 放什么 | 是否进仓库 |
+|---|---|---|
+| `supabase_config.json` | Supabase 的 URL 与密钥 | 否（已 gitignore） |
+| `.env` | 平台 Cookie、智谱 API Key、代理、模型名 | 否（已 gitignore） |
+
+统一由 `config.py` 读取，**不要在别的脚本里另写一套**。取值优先级：`.env` → `supabase_config.json` → 系统环境变量（`.env` 最高，防止旧环境变量把新配置盖掉）。
+
+`supabase_config.json`：
 
 ```json
 {
@@ -57,14 +66,23 @@ generate_*charts.py       论文与 PPT 用图表生成
 
 - `SUPABASE_SECRET_KEY`：服务端密钥，等价于旧版 `service_role`，会绕过 RLS，**只能放在后端**。
 - `SUPABASE_PUBLISHABLE_KEY`：可公开密钥，受 RLS 限制，前端直连时才需要。
-- 代码的取值优先级：`SUPABASE_SECRET_KEY` → `SUPABASE_SERVICE_ROLE_KEY` → `SUPABASE_PUBLISHABLE_KEY` → `SUPABASE_ANON_KEY`，环境变量优先于配置文件。
 
-需要登录态才能采集的平台，通过环境变量提供会话：
+`.env`（复制 `.env.example` 得到，模板里只有占位符）：
 
-```bat
-set "TIEBA_COOKIE=..."
-set "WEIBO_COOKIE=..."
+```ini
+WEIBO_COOKIE=
+TIEBA_COOKIE=
+GLM_API_KEY=
+GLM_MODEL_TEXT=glm-4.7-flash
+GLM_MODEL_VISION=glm-4.6v-flash
+REDDIT_PROXY=
 ```
+
+- 填法：等号后面直接粘贴，不加引号、前后不留空格；
+- 文本与视觉两个模型**共用同一把 `GLM_API_KEY`**，不用申请两个；
+- 填完运行 `python check_config.py` 自检，只显示前缀，不会泄露完整值。
+
+旧版用的 `set_cookies.bat` 已不需要：它是把 Cookie 塞进环境变量再启动，现在统一走 `.env`，两者同时存在也不会冲突（`.env` 优先）。
 
 ## 数据库表
 

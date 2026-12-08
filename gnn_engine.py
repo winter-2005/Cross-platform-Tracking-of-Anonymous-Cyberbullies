@@ -1,3 +1,4 @@
+import config  # 统一读取 .env，勿删
 import torch
 print("Imported torch", flush=True)
 import torch.nn as nn

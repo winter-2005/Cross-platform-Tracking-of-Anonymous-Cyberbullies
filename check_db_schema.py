@@ -1,18 +1,11 @@
+import config  # 统一读取 .env，勿删
 import requests
 import os
 import json
 
 def get_supabase_config():
-    url = os.environ.get("SUPABASE_URL", "").rstrip("/")
-    key = (os.environ.get("SUPABASE_SECRET_KEY") or os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_PUBLISHABLE_KEY") or os.environ.get("SUPABASE_ANON_KEY"))
-    if not url or not key:
-        cfg_path = os.path.join(os.getcwd(), "supabase_config.json")
-        if os.path.exists(cfg_path):
-            with open(cfg_path, "r", encoding="utf-8") as f:
-                cfg = json.load(f)
-                url = cfg.get("SUPABASE_URL", "").rstrip("/")
-                key = (cfg.get("SUPABASE_SECRET_KEY") or cfg.get("SUPABASE_SERVICE_ROLE_KEY") or cfg.get("SUPABASE_PUBLISHABLE_KEY") or cfg.get("SUPABASE_ANON_KEY"))
-    return url, key
+    # 统一由 config.py 读取：.env 优先，其次 supabase_config.json
+    return config.get_supabase()
 
 url, key = get_supabase_config()
 if not url or not key:
