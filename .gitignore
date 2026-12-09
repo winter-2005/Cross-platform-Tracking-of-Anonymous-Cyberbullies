@@ -8,6 +8,8 @@ set_cookies.bat
 .local/
 
 # ===== 模型权重（走 GitHub Releases，见 README）=====
+models/
+models
 best_bert_cyberbully_model/
 best_bert_cyberbully_model*.zip
 
