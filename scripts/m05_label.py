@@ -82,6 +82,9 @@ def _post(system, user, model, max_tokens):
         "temperature": 0.1,
         "max_tokens": max_tokens,
     }
+    # 4.7 默认会"思考"，结构化分类不需要，关掉能快好几倍
+    if model.startswith("glm-4.7"):
+        payload["thinking"] = {"type": "disabled"}
     headers = {"Authorization": "Bearer " + config.get_glm_key(), "Content-Type": "application/json"}
     r = requests.post(url, headers=headers, json=payload, timeout=60)
     if r.status_code == 200:
