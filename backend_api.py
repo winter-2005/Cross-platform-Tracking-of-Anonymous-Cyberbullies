@@ -170,6 +170,33 @@ def collect_live(payload: dict = Body(...)):
     return JSONResponse(out)
 
 
+@app.post("/api/image")
+def analyze_image(payload: dict = Body(...)):
+    """图片理解：base64 传入，返回文字/描述/有害线索。"""
+    raw = payload.get("image") or ""
+    if not raw:
+        return JSONResponse({"error": "缺少 image（base64）"}, status_code=400)
+    if "," in raw[:64]:
+        raw = raw.split(",", 1)[1]
+    import base64 as _b64
+    import tempfile
+    from image_understand import analyze
+    try:
+        data = _b64.b64decode(raw)
+    except Exception:
+        return JSONResponse({"error": "base64 解码失败"}, status_code=400)
+    fd, path = tempfile.mkstemp(suffix=".png")
+    with os.fdopen(fd, "wb") as f:
+        f.write(data)
+    try:
+        res = analyze(path, retries=1, wait=0)
+    finally:
+        os.unlink(path)
+    if not res.get("ok"):
+        return JSONResponse({"error": res.get("error", "视觉模型不可用")}, status_code=503)
+    return JSONResponse(res)
+
+
 @app.get("/api/funnel")
 async def get_funnel():
     path = "大创网页/data/funnel.json"
