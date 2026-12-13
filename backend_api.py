@@ -70,7 +70,41 @@ async def read_home():
 async def read_legal():
     return FileResponse("大创网页/legal.html")
 
+
+@app.get("/analysis.html")
+async def read_analysis():
+    return FileResponse("大创网页/analysis.html")
+
+
 # --- API Endpoints ---
+
+@app.get("/api/risk")
+async def get_risk():
+    """风险榜：来自实跑结果（导出脚本生成），不做实时重算。"""
+    path = "大创网页/data/risk.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "risk.json 未生成，先跑 scripts/export_web_data.py"}, status_code=404)
+    with open(path, encoding="utf-8") as f:
+        return JSONResponse(json.load(f))
+
+
+@app.get("/api/graph")
+async def get_graph():
+    """账号共现网络：节点、边、社区规模。"""
+    path = "大创网页/data/graph.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "graph.json 未生成，先跑 scripts/export_web_data.py"}, status_code=404)
+    with open(path, encoding="utf-8") as f:
+        return JSONResponse(json.load(f))
+
+
+@app.get("/api/funnel")
+async def get_funnel():
+    path = "大创网页/data/funnel.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "funnel.json 未生成"}, status_code=404)
+    with open(path, encoding="utf-8") as f:
+        return JSONResponse(json.load(f))
 
 @app.get("/api/stats")
 async def get_stats():

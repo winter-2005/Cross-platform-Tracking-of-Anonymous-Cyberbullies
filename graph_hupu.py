@@ -82,6 +82,7 @@ def main():
 
     result = {
         "nodes": G.number_of_nodes(), "edges": G.number_of_edges(),
+        "community_count": len(comms),
         "communities": [len(c) for c in sorted(comms, key=len, reverse=True)[:10]],
         "top": top_nodes,
     }
