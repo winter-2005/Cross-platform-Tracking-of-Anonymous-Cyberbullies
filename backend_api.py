@@ -2,6 +2,7 @@ import config  # 统一读取 .env，勿删
 import sys
 import os
 import json
+import time
 import asyncio
 import requests
 import warnings
@@ -53,6 +54,7 @@ async def startup_event():
 
 # 静态文件服务
 app.mount("/static", StaticFiles(directory="大创网页"), name="static")
+app.mount("/data", StaticFiles(directory="大创网页/data"), name="data")
 
 @app.get("/")
 async def read_index():
@@ -96,6 +98,76 @@ async def get_graph():
         return JSONResponse({"error": "graph.json 未生成，先跑 scripts/export_web_data.py"}, status_code=404)
     with open(path, encoding="utf-8") as f:
         return JSONResponse(json.load(f))
+
+
+_RECALL = {"model": None}
+
+
+def get_recall():
+    """懒加载本地召回模型，避免启动即占 1.5G 显存。"""
+    if _RECALL["model"] is None:
+        from recall import RecallGuard
+        _RECALL["model"] = RecallGuard()
+    return _RECALL["model"]
+
+
+@app.post("/api/collect")
+def collect_live(payload: dict = Body(...)):
+    """现场采集：采一个板块的若干帖子，跑召回，返回候选。
+
+    只采公开页面文本，不登录、不写库；结果同时落 .workbuddy/m01/live_*.json。
+    """
+    board = (payload.get("board") or "bxj").strip()
+    threads = max(1, min(int(payload.get("threads") or 2), 6))
+
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
+    from hupu_collect import list_threads, parse_thread
+
+    tids = list_threads(board)[:threads]
+    if not tids:
+        return JSONResponse({"error": f"板块 {board} 未取到帖子"}, status_code=502)
+
+    rows = []
+    for tid in tids:
+        rows.extend(parse_thread(tid, board))
+        time.sleep(1.0)
+
+    if not rows:
+        return JSONResponse({"error": "未采到内容"}, status_code=502)
+
+    g = get_recall()
+    preds = g.predict_batch([r["text"] for r in rows], batch_size=16)
+    cands = []
+    for r, p in zip(rows, preds):
+        if p["candidate"]:
+            cands.append({
+                "board": board, "tid": r["tid"], "floor": r["floor"],
+                "author": r.get("author_name") or "",
+                "time": r.get("created_at") or "",
+                "text": r["text"][:200],
+                "categories": p["categories"],
+                "safety": p["safety"],
+            })
+
+    # 同一段话可能在引用/多楼层里重复出现，按前 60 字去重
+    seen, uniq = set(), []
+    for c in cands:
+        k = c["text"][:60]
+        if k in seen:
+            continue
+        seen.add(k)
+        uniq.append(c)
+    cands = uniq
+
+    out = {
+        "board": board, "threads": len(tids), "collected": len(rows),
+        "candidates": len(cands), "rate": round(len(cands) / len(rows), 3),
+        "top": cands[:20],
+    }
+    os.makedirs(".workbuddy/m01", exist_ok=True)
+    with open(f".workbuddy/m01/live_{int(time.time())}.json", "w", encoding="utf-8") as f:
+        json.dump({"summary": out, "rows": rows}, f, ensure_ascii=False)
+    return JSONResponse(out)
 
 
 @app.get("/api/funnel")

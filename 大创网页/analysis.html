@@ -108,6 +108,28 @@
     <div class="panel"><div id="graph"></div></div>
   </section>
 
+  <section>
+    <div class="sec-head"><h2>现场采集</h2><span>只采公开页面，不登录、不写库</span></div>
+    <div class="panel" style="padding:14px 16px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <select id="board" style="background:#151836;color:#e7e9f7;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 10px">
+          <option value="bxj">步行街主干道</option>
+          <option value="yingshi">影视区</option>
+          <option value="all-nba">篮球场</option>
+          <option value="all-soccer">足球场</option>
+        </select>
+        <select id="threads" style="background:#151836;color:#e7e9f7;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 10px">
+          <option value="1">1 个帖子</option>
+          <option value="2" selected>2 个帖子</option>
+          <option value="3">3 个帖子</option>
+        </select>
+        <button id="go" style="background:linear-gradient(135deg,#7c5cff,#24d3ee);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:13px;cursor:pointer">开始采集</button>
+        <span id="stat" style="color:#b9bfdf;font-size:12.5px">未运行</span>
+      </div>
+      <div id="live" style="margin-top:12px"></div>
+    </div>
+  </section>
+
   <div class="note">
     <b>口径与限制（必须一并说明）</b><br>
     1. 风险分 CRI = 100 × SI × (0.6 + 0.4 × KD)：SI 由类别与强度决定，KD 由同帖回复热度归一而来；没有传播数据的条目 KD=0。<br>
@@ -198,6 +220,34 @@ g.setOption({
   }]
 });
 window.addEventListener('resize',()=>{f.resize();g.resize();});
+
+
+// 现场采集
+const go=document.getElementById('go'), stat=document.getElementById('stat'), live=document.getElementById('live');
+if(location.protocol==='file:'){
+  stat.textContent='静态打开时不可用，请通过后端访问（uvicorn）';
+  go.disabled=true; go.style.opacity=.5;
+}
+go?.addEventListener('click',async()=>{
+  const board=document.getElementById('board').value, threads=document.getElementById('threads').value;
+  go.disabled=true; stat.textContent='采集中…'; live.innerHTML='';
+  const t0=performance.now();
+  try{
+    const r=await fetch('/api/collect',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({board,threads:Number(threads)})});
+    const d=await r.json();
+    if(!r.ok||d.error){ stat.textContent='失败：'+(d.error||r.status); return; }
+    const sec=((performance.now()-t0)/1000).toFixed(1);
+    stat.textContent=`采到 ${d.collected} 条 / 候选 ${d.candidates}（${(d.rate*100).toFixed(1)}%） / ${sec}s`;
+    live.innerHTML = d.top.map(x=>`
+      <div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+        <span class="tag">${x.categories.join(' / ')||'—'}</span>
+        <span class="txt">${(x.text||'').replace(/[<>&]/g,'')}</span>
+        <span style="color:#6b7390;font-size:11.5px;margin-left:8px">${x.board} · ${x.time||''}</span>
+      </div>`).join('') || '<div class="txt">本次未发现候选。</div>';
+  }catch(e){ stat.textContent='请求失败：'+e.message; }
+  finally{ go.disabled=false; }
+});
 
 function escapeHtml(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 </script>
