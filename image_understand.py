@@ -75,7 +75,16 @@ def analyze(path, retries=8, wait=45):
             if not m:
                 return {"ok": True, "raw": content, "parsed": None, "path": path}
             try:
-                return {"ok": True, "parsed": json.loads(m.group(0)), "path": path}
+                parsed = json.loads(m.group(0))
+                # 校验：线索必须能在 OCR 文本里找到对应片段，否则丢弃
+                text = re.sub(r"\s+", "", parsed.get("text") or "")
+                kept = []
+                for c in parsed.get("cues") or []:
+                    q = re.sub(r"\s+", "", (c.get("quote") if isinstance(c, dict) else "") or "")
+                    if len(q) >= 4 and q in text:
+                        kept.append(c)
+                parsed["cues"] = kept
+                return {"ok": True, "parsed": parsed, "path": path}
             except json.JSONDecodeError:
                 return {"ok": True, "raw": content, "parsed": None, "path": path}
         last = r.text[:120]
