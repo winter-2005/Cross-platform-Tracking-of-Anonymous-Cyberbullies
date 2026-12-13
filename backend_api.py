@@ -796,25 +796,15 @@ async def get_trend_data(hours: int = 72):
         # 确保数据已按风险指数排序（可选）
         # records.sort(key=lambda x: x.get('risk_score', 0) or 0, reverse=True)
         
-        # 如果数据库中有数据，但 risk_score 为 None (尚未运行 graph_engine)，则临时计算或使用 confidence
-        import random
+        # risk_score 没算过就是 0，不编随机数（旧实现加 random.uniform，属伪造数据）
         for r in records:
             if r.get('risk_score') is None:
-                # 简单的临时映射：网暴=0.8，非网暴=0.1
-                base = 80 if r.get('prediction') == '网暴' else 10
-                # 加上一点随机波动模拟传播力差异
-                r['risk_score'] = base + random.uniform(0, 5)
-            
-            # Ensure risk_score is within 0-100 range if it was already set but small (e.g. 0-1)
+                r['risk_score'] = 0.0
             elif r.get('risk_score') <= 1.0:
-                 r['risk_score'] = r['risk_score'] * 100
-            
-            # 同样处理 spread_score
+                r['risk_score'] = round(r['risk_score'] * 100, 1)
+
             if r.get('spread_score') is None:
-                # 简单的模拟：风险越高，传播力通常越高
-                risk = r.get('risk_score', 0)
-                base_spread = risk * 0.8  # 基础传播力与风险相关
-                r['spread_score'] = base_spread + random.uniform(0, 20)
+                r['spread_score'] = 0.0
         
         # 2. 按时间过滤
         now = datetime.now().timestamp()
