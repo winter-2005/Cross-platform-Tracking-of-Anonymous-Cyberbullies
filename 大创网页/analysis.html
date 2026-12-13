@@ -53,7 +53,7 @@
   .filters button.on { color:#fff; background:linear-gradient(135deg,var(--accent),var(--accent-2)); border-color:transparent; }
   .note { margin-top:30px; border:1px dashed rgba(255,255,255,.16); border-radius:14px; padding:16px 18px; color:var(--muted); font-size:13px; line-height:1.75; }
   .note b { color:var(--text); }
-  @media (max-width: 860px) { .kpis { grid-template-columns:repeat(2,1fr); } #graph { height:400px; } }
+  @media (max-width: 860px) { .kpis { grid-template-columns:repeat(2,1fr); } #graph { height:400px; } .dual { grid-template-columns:1fr !important; } }
 </style>
 </head>
 <body>
@@ -106,6 +106,21 @@
   <section>
     <div class="sec-head"><h2>账号共现网络</h2><span>1260 个账号 / 11893 条边，下图显示权重前 60（按社区着色）</span></div>
     <div class="panel"><div id="graph"></div></div>
+    <div id="acct" class="panel" style="padding:14px 16px;margin-top:10px;display:none"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>预警与待核</h2><span>预警只基于已人工核验的样本</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="dual">
+      <div class="panel" style="padding:14px 16px">
+        <div style="font-size:13px;color:#b9bfdf;margin-bottom:8px">已核预警 <span id="al-n" style="color:#7ee2a8"></span></div>
+        <div id="alerts"></div>
+      </div>
+      <div class="panel" style="padding:14px 16px">
+        <div style="font-size:13px;color:#b9bfdf;margin-bottom:8px">待核队列 <span id="qu-n" style="color:#ffc670"></span></div>
+        <div id="queue"></div>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -221,6 +236,47 @@ g.setOption({
 });
 window.addEventListener('resize',()=>{f.resize();g.resize();});
 
+
+
+// 预警与待核
+const AL={红:'lv-高',橙:'lv-中',黄:'lv-低'};
+document.getElementById('al-n').textContent = `(${D.alerts.length})`;
+document.getElementById('qu-n').textContent = `(${D.queue.length})`;
+document.getElementById('alerts').innerHTML = D.alerts.map(a=>`
+  <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+    <span class="chip ${AL[a.level]||'lv-低'}">${a.level}</span>
+    <b style="font-size:13px">${a.name}</b>
+    <span class="txt" style="font-size:12px"> · 命中${a.hit_count} · 最高${a.max_cri} · ${Object.keys(a.boards||{}).join('/')}</span>
+    <div class="txt" style="font-size:12px;margin-top:3px">${(a.sample||'').slice(0,52)}…</div>
+  </div>`).join('') || '<div class="txt">暂无已核预警</div>';
+document.getElementById('queue').innerHTML = D.queue.map(q=>`
+  <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+    <span class="chip lv-中">待核</span>
+    <b style="font-size:13px">${q.name}</b>
+    <span class="txt" style="font-size:12px"> · ${q.count} 条 · 最高 ${q.max_cri}</span>
+    <div class="txt" style="font-size:12px;margin-top:3px">${(q.sample||'').slice(0,52)}…</div>
+  </div>`).join('') || '<div class="txt">队列为空</div>';
+
+// 点击图谱节点看画像
+const acct=document.getElementById('acct');
+const PMAP={}; (D.profiles||[]).forEach(p=>PMAP[p.uid]=p);
+g.on('click', p=>{
+  if(p.dataType!=='node') return;
+  const u=p.data.id, x=PMAP[u];
+  if(!x){ acct.style.display='block'; acct.innerHTML='<div class="txt">该账号发帖数不足 2 条，未生成画像。</div>'; return; }
+  acct.style.display='block';
+  acct.innerHTML=`
+    <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:baseline">
+      <div><b style="font-size:15px">${x.name}</b><span class="txt" style="font-size:12px"> · UID ${x.uid}</span></div>
+      <div class="txt" style="font-size:12.5px">发帖 ${x.posts} · 涉及帖子 ${x.threads} · 邻居 ${x.neighbors}</div>
+      <div class="txt" style="font-size:12.5px">活跃时段 ${x.peak_hour===null?'—':x.peak_hour+' 时'} · 平均长度 ${x.avg_len}</div>
+      <div class="txt" style="font-size:12.5px">已核命中 ${x.verified_count} / 判定 ${x.hit_count}</div>
+    </div>
+    <div style="margin-top:8px" class="txt">
+      板块：${Object.entries(x.boards).map(([k,v])=>k+' '+v).join(' · ')}<br>
+      高频词：${(x.top_words||[]).join(' / ')||'—'}
+    </div>`;
+});
 
 // 现场采集
 const go=document.getElementById('go'), stat=document.getElementById('stat'), live=document.getElementById('live');

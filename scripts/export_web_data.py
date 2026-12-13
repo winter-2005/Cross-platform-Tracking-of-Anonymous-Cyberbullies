@@ -119,6 +119,9 @@ def export_bundle():
         "risk": json.load(open(f"{OUT_DIR}/risk.json", encoding="utf-8")),
         "graph": json.load(open(f"{OUT_DIR}/graph.json", encoding="utf-8")),
         "funnel": json.load(open(f"{OUT_DIR}/funnel.json", encoding="utf-8")),
+        "alerts": json.load(open(".workbuddy/m01/alerts.json", encoding="utf-8")),
+        "queue": json.load(open(".workbuddy/m01/queue.json", encoding="utf-8")),
+        "profiles": json.load(open(".workbuddy/m01/profiles.json", encoding="utf-8")),
     }
     with open(f"{OUT_DIR}/bundle.js", "w", encoding="utf-8") as f:
         f.write("window.DATA=" + json.dumps(data, ensure_ascii=False) + ";")
