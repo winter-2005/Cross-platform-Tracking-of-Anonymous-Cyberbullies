@@ -2,7 +2,9 @@
 
 面向社交媒体公开内容的网络暴力治理工具，尝试解决三个问题：**变体黑话识别不准、跨平台马甲追不到、舆情拐点预警滞后**。
 
-系统以抗指纹采集为数据入口，用「BERT + 敏感词库」融合模型做内容判别，用异质图上的 PageRank 量化传播影响力，再用 GraphSAGE 把不同平台的账号聚成关联簇，最后用非参数趋势检验做动态阈值预警。
+系统以公开页面采集为入口，采用**三层判定**：本地召回模型先筛候选，大模型再按「作者角色 + R1–R5 行为类别」两步判定，最后人工核验高风险样本；风险度由危害与传播热度合成，账号关系用共现网络与画像呈现。
+
+> 早期版本用自训 BERT 直接判定「是否网暴」。实测发现它训练的是「群体歧视」标签空间，在真实语料上误报率约 60%（见「数据与模型」）。现将其降为对照基线，判定改由召回 + 大模型完成。
 
 > 本项目为大学生创新创业训练计划项目成果，配套一篇中文期刊论文与一项软件著作权。代码按研究与教学用途开源。
 
@@ -10,38 +12,60 @@
 
 | 模块 | 做法 |
 |---|---|
-| 数据采集 | Scrapling `StealthyFetcher` 抗指纹采集，动态渲染 + 多策略降级 |
-| 内容检测 | BERT 语义特征 + 敏感词库词法特征 + 用户行为序列 → `FusionModel` 特征级联 |
-| 风险量化 | `CRI =（SI×0.4 + Norm(KD)×0.6）×(1 + PR×100)`，PR 由异质图 PageRank 得出 |
-| 跨平台关联 | 高维向量余弦相似度 + GraphSAGE 聚类，Siamese 三元组损失优化同源判定 |
-| 趋势预警 | Theil-Sen 稳健斜率 + Mann-Kendall 非参数检验 + 滑动窗口动态阈值 |
-| 可视化 | 态势总览、功能页（抓取/评估/相似度/关联簇）、法律检索三个页面 |
+| 数据采集 | 虎扑板块/帖子/回复抓取（含作者 UID、时间、属地）；也可在页面现场采集 |
+| 召回层 | 本地 `Qwen3Guard-Gen-0.6B` 判断「值不值得细看」，不判类别 |
+| 内容判定 | 大模型两步：先判作者角色（施害/转述/谴责/讨论/无关），仅施害者再判 R1–R5 |
+| 风险量化 | `CRI = 100 × SI × (0.6 + 0.4 × KD)`，SI 由类别与强度决定，KD 由同帖热度归一 |
+| 账号网络 | 同帖共现图：度数、k-core、中介中心性、Louvain 社区、账号画像 |
+| 预警 | 只对**已人工核验**的样本分级（红/橙/黄），未核进「待核队列」 |
+| 图片理解 | 表情包/长截图 → OCR + 描述 + 有害线索（线索须能引用原文） |
+| 可视化 | 研判台：KPI、双漏斗、风险榜、账号网络、预警/待核、现场采集、图片研判 |
+| 报告 | 一键导出 docx 研判报告（数字全部读实跑结果） |
 
 ## 目录结构
 
 ```
 backend_api.py            FastAPI 服务与全部 API
-run_system.bat            一键启动后端 + 后台巡逻
-run_patrol.py             后台自动巡逻（定时采集与研判）
-大创网页/                  前端页面：home / index / legal
-adapters.py               各平台采集适配器（微博 / 贴吧 / Reddit / V2EX 等）
-graph_engine.py           异质图构建、CRI 与传播影响力计算
-gnn_engine.py             GraphSAGE 聚类与关联簇落库
-trend_engine.py           趋势计算与动态阈值预警
-similarity_service.py     语义相似度检索
-siamese_vector_engine.py  孪生网络同源判定
-bert_cyberbully_train.py  融合模型训练与评估
-generate_*charts.py       论文与 PPT 用图表生成
+start.py / start.bat      一键启动：起服务 + 打开研判台
+demo.py                   一键演示流水线（采集→召回→判定→风险→预警）
+recall.py                 本地召回层（Qwen3Guard）
+risk.py                   CRI 风险度
+account_profile.py        账号画像与预警分级
+graph_hupu.py             虎扑账号共现网络
+image_understand.py       图片理解（OCR + 线索）
+scripts/make_report.py     研判报告导出
+大创网页/                  前端：home / index / analysis（研判台）/ legal
+adapters.py               各平台采集适配器
+graph_engine.py           异质图构建、CRI 与传播影响力
+bert_cyberbully_train.py  BERT 基线（已退役，保留作对照）
+scripts/                  采样、标注、比对、导出等研究脚本
 ```
 
 ## 快速开始
 
-1. **Python 3.10–3.12**（PyTorch 对 3.13 的支持仍不完整，建议 3.11）
-2. 安装依赖：`pip install -r requirements.txt`
-3. 配置数据库：复制 `supabase_config.example.json` 为 `supabase_config.json`，填入项目 URL 与密钥
-4. 准备模型：从 [Releases](../../releases) 下载 `best_bert_cyberbully_model.zip`，解压到项目根目录，得到 `best_bert_cyberbully_model/`
-5. 准备词库：`Vocabulary/` 下的敏感词表未随仓库分发，需自行准备（每行一个词，按类别分文件）
-6. 启动：双击 `run_system.bat`，浏览器访问 `http://127.0.0.1:8000/home.html`
+1. **Python 3.10–3.12**（建议 3.11），`pip install -r requirements.txt`；
+2. 复制 `.env.example` 为 `.env`，填 `GLM_API_KEY`；数据库填 `supabase_config.json`；
+3. 准备召回模型（约 1.5GB，二选一）：
+
+   ```bash
+   # HuggingFace 镜像
+   HF_ENDPOINT=https://hf-mirror.com python -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3Guard-Gen-0.6B', cache_dir='models/hf')"
+   ```
+
+   或从 ModelScope 下载 `Qwen/Qwen3Guard-Gen-0.6B` 放到 `models/hf/`；
+4. 生成前端数据：`python scripts/export_web_data.py`；
+5. 启动：双击 `start.bat`（或 `python start.py`），浏览器打开研判台。
+
+自检：`python check_config.py` 检查 Key 与 Cookie，只显示前缀。
+
+### 演示流程（约 1 分钟）
+
+```bash
+python demo.py --fast                    # 采集 + 召回，约 10 秒
+python demo.py --board yingshi           # 带判定，约 1–3 分钟（受免费接口限流影响）
+```
+
+或直接在研判台点「开始采集」与「图片研判」。
 
 ## 配置说明
 
@@ -97,16 +121,30 @@ REDDIT_PROXY=
 
 | 表 | 用途 |
 |---|---|
-| `model_outputs` | 采集到的内容、模型判别结果、`style_vector`、CRI 与传播分值 |
-| `user_associations` | 跨平台关联簇（cluster_id / author_id / platform / confidence） |
+| `model_outputs` | 原始内容与字段（平台、native_id、作者、时间、属地） |
+| `recall_labels` | 召回层输出（safety、类别、是否涉政、是否候选） |
+| `content_labels` | 大模型判定结果（角色 A–E、R1–R5、强度、证据） |
+| `user_associations` | 跨平台关联簇（历史表，当前未启用） |
 
-建表与补列脚本见 `add_columns.sql`。
+建表与补列脚本见 `add_columns.sql` 与 `supabase/migrations/`（若有）。
 
 ## 数据与模型
 
-- **训练数据**：ToxiCN 中文网络暴力数据集（<https://github.com/DUT-lujunyu/ToxiCN>）。因许可与体积原因未随仓库分发，请按上游说明获取；预处理脚本见 `yuchuli.py`。
-- **模型权重**：体积约 390 MB，通过 Releases 分发，不进入 git 历史。
-- **敏感词库**：涉及内容安全，不随仓库分发。
+- **召回模型**：`Qwen3Guard-Gen-0.6B`，Apache 2.0，本地推理，仅用于筛候选。模型文件约 1.5GB，已 `gitignore`，需自行下载（见快速开始）。
+- **判定模型**：智谱 `glm-4.7-flash`（免费），只允许免费模型，`config.assert_free_model()` 会对非白名单模型直接报错。
+- **视觉模型**：`glm-4.6v-flash`（免费），用于图片 OCR 与线索判断。
+- **BERT 基线**：训练数据为 ToxiCN（<https://github.com/DUT-lujunyu/ToxiCN>），权重约 390MB，通过 Releases 分发。实测在真实语料上误报率约 60%，且标签空间只覆盖群体歧视，**已不参与判定**，保留用于对照与回归测试。
+- **敏感词库**：涉及内容安全，不随仓库分发；新链路不依赖词库。
+
+## 常见问题
+
+| 现象 | 处理 |
+|---|---|
+| 返回 `1305 访问量过大` | 免费模型限流，脚本会自动退避重试；急用可换时段 |
+| 找不到 Qwen3Guard 模型 | 设环境变量 `QWEN_GUARD_DIR` 指向模型目录，或放到 `models/hf/` |
+| 端口被占用 | `python start.py --port 8011` |
+| 研判台数据为空 | 先跑 `python scripts/export_web_data.py` |
+| 图片/判定一直转圈 | 免费接口排队，最长可能 1–2 分钟；失败会显示原因 |
 
 ## 免责声明
 
