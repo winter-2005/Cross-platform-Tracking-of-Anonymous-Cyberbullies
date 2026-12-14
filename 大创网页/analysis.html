@@ -73,6 +73,9 @@
 </header>
 
 <main>
+  <div id="offline" style="display:none;margin:0 0 16px;padding:12px 14px;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.1);border-radius:12px;color:#ffc670;font-size:13px">
+    后端未连接：页面里的“现场采集”“图片研判”不可用。运行 <b>start.bat</b>（或 <b>python start.py</b>）后刷新即可。
+  </div>
   <p class="lead">
     这一页展示的是<b>真实跑出来的数据</b>：虎扑 8 个板块 1846 条回复，经本地召回层筛出 133 条候选，
     再由模型判定出 18 条命中，其中 6 条已人工确认。下面的风险分、关系网络都由这些记录直接算得，没有随机数。
@@ -250,6 +253,10 @@ g.setOption({
 });
 window.addEventListener('resize',()=>{f.resize();g.resize();});
 
+fetch('/api/funnel').then(r=>{ if(!r.ok) throw 0; }).catch(()=>{
+  document.getElementById('offline').style.display='block';
+});
+
 
 
 
@@ -278,7 +285,7 @@ file?.addEventListener('change',async()=>{
         <div class="txt" style="max-height:160px;overflow:auto;white-space:pre-wrap;margin-top:6px;font-size:12px">${(p.text||'').replace(/[<>&]/g,'')}</div>
       </details>
       <div class="txt" style="font-size:11.5px;margin-top:6px;opacity:.7">耗时 ${sec}s</div>`;
-  }catch(e){ res.innerHTML=`<div class="txt">请求失败：${e.message}</div>`; }
+  }catch(e){ res.innerHTML='<div class="txt">后端未连接：请先运行 <code>start.bat</code>（或 python start.py），再刷新本页。</div>'; }
 });
 
 // 预警与待核
@@ -344,7 +351,7 @@ go?.addEventListener('click',async()=>{
         <span class="txt">${(x.text||'').replace(/[<>&]/g,'')}</span>
         <span style="color:#6b7390;font-size:11.5px;margin-left:8px">${x.board} · ${x.time||''}</span>
       </div>`).join('') || '<div class="txt">本次未发现候选。</div>';
-  }catch(e){ stat.textContent='请求失败：'+e.message; }
+  }catch(e){ stat.textContent='后端未连接：请先运行 start.bat 启动服务，再刷新本页'; }
   finally{ go.disabled=false; }
 });
 
