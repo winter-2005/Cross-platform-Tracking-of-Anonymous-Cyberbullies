@@ -1,7 +1,7 @@
-"""每小时快照：重新采集少量帖子，记录各话题回复数，供趋势计算。
+"""每小时快照（固定话题集）：保证相邻快照可比。
 
-与 snapshot_engine.py 的区别：那个只读已有文件（不会变），这个会真的重新抓，
-所以两次快照之间的差值才有意义。
+第一次运行选定 5 个帖子并写入 snapshot_topics.json；以后每次都采同一批，
+这样两次快照的计数差才是真实增量（而不是"换了几个帖子"）。
 
 用法：
     python snapshot_job.py --once
@@ -18,27 +18,46 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 OUT = ".workbuddy/m05/snapshots.jsonl"
+TOPICS = ".workbuddy/m05/snapshot_topics.json"
 BOARDS = [("bxj", 3), ("yingshi", 2)]
 
 
-def run_once():
-    from hupu_collect import list_threads, parse_thread
-    per_topic, total = {}, 0
+def pick_topics():
+    from hupu_collect import list_threads
+    picked = {}
     for board, n in BOARDS:
         try:
             tids = list_threads(board)[:n]
-        except Exception as e:
-            print(f"  {board} 列表失败 {type(e).__name__}")
-            continue
+        except Exception:
+            tids = []
         for tid in tids:
-            try:
-                rows = parse_thread(tid, board)
-            except Exception:
-                rows = []
-            if rows:
-                per_topic[tid] = len(rows)
-                total += len(rows)
-            time.sleep(1.0)
+            picked[tid] = board
+        time.sleep(1.0)
+    return picked
+
+
+def run_once():
+    from hupu_collect import parse_thread
+
+    if os.path.exists(TOPICS):
+        topics = json.load(open(TOPICS, encoding="utf-8"))
+    else:
+        topics = pick_topics()
+        if topics:
+            os.makedirs(os.path.dirname(TOPICS), exist_ok=True)
+            json.dump(topics, open(TOPICS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            print(f"  已固定话题集：{len(topics)} 个帖子")
+
+    per_topic, total = {}, 0
+    for tid, board in topics.items():
+        try:
+            rows = parse_thread(tid, board)
+        except Exception:
+            rows = []
+        if rows:
+            per_topic[tid] = len(rows)
+            total += len(rows)
+        time.sleep(1.0)
 
     if not per_topic:
         print("  未采到任何帖子，跳过本次快照")
@@ -50,6 +69,11 @@ def run_once():
     with open(OUT, "a", encoding="utf-8") as f:
         f.write(json.dumps(snap, ensure_ascii=False) + "\n")
     print(f"  快照 {snap['ts']} | 帖子 {len(per_topic)} | 回复 {total}")
+    try:
+        import trend_live
+        trend_live.main()
+    except Exception as e:
+        print("  趋势更新失败", type(e).__name__, str(e)[:60])
     return snap
 
 

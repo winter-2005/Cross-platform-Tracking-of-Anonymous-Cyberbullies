@@ -10,14 +10,32 @@ DIR = ".workbuddy/m07/events"
 OUT = ".workbuddy/m07/events_summary.json"
 
 
+MAP = {
+    "韦德儿子被逮捕": ("韦德", "韦德儿子"),
+    "詹姆斯肘击": ("詹姆斯", "詹姆斯 肘击"),
+    "曼城球迷": ("曼城", "曼城 球迷"),
+}
+
+
+def expected(name):
+    kw, q = MAP.get(name, ("", ""))
+    h = sum(1 for r in json.load(open(".workbuddy/m01/hupu_recall.json", encoding="utf-8"))
+            if r.get("candidate") and kw in (r.get("title") or ""))
+    w = sum(1 for r in json.load(open(".workbuddy/m01/weibo_raw.json", encoding="utf-8"))
+            if r.get("candidate") and r.get("query") == q)
+    return {"hupu": h, "weibo": w}
+
+
 def summarize(name, platforms):
     out = {"event": name, "platforms": {}}
+    exp = expected(name)
     for side, items in platforms.items():
         roles = collections.Counter((i.get("role") or "失败") for i in items)
         cats = collections.Counter(c for i in items for c in (i.get("labels") or []))
         hits = [i for i in items if i.get("labels")]
         out["platforms"][side] = {
-            "candidates": len(items), "hits": len(hits),
+            "candidates": len(items), "expected": exp.get(side, len(items)),
+            "hits": len(hits),
             "roles": dict(roles), "labels": dict(cats),
             "examples": [{"labels": i["labels"], "text": i["text"][:80]} for i in hits[:3]],
         }

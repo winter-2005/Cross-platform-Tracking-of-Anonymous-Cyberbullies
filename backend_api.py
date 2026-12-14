@@ -245,6 +245,14 @@ def get_event_wade():
     return JSONResponse(json.load(open(path, encoding="utf-8")))
 
 
+@app.get("/api/trend")
+def get_trend():
+    path = ".workbuddy/m05/trend.json"
+    if not os.path.exists(path):
+        return JSONResponse({"ready": False, "note": "先跑 python trend_live.py"})
+    return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
 @app.get("/api/snapshot/status")
 def snapshot_status():
     path = ".workbuddy/m05/snapshots.jsonl"
