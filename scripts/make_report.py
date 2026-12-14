@@ -65,6 +65,9 @@ def table(doc, headers, rows, widths=None):
 
 def main():
     risk = json.load(open(RISK, encoding="utf-8"))
+    weibo = json.load(open(".workbuddy/m01/weibo_raw.json", encoding="utf-8"))
+    events = json.load(open(".workbuddy/m07/events_summary.json", encoding="utf-8"))["events"]
+    metrics = json.load(open(".workbuddy/m08/metrics_v1.json", encoding="utf-8"))
     graph = json.load(open(GRAPH, encoding="utf-8"))
     labels = list(csv.DictReader(open(LABELS, encoding="utf-8-sig")))
 
@@ -164,6 +167,29 @@ def main():
     para(doc, "按加权度排序的核心账号（账号名已脱敏）：")
     table(doc, ["账号", "发帖数", "度数", "k-core", "中介中心性"], top_rows)
 
+    h(doc, "3.5 微博样本与跨平台对照")
+    n_w = len(weibo)
+    a_w = len({x.get("author_uid") for x in weibo if x.get("author_uid")})
+    c_w = sum(1 for x in weibo if x.get("candidate"))
+    para(doc, f"同期用登录会话采集微博公开内容 {n_w} 条，作者 {a_w} 人，召回候选 {c_w} 条"
+              f"（{c_w / max(1, n_w) * 100:.1f}%）。微博候选率低于虎扑，且多为新闻转述。")
+    rows = []
+    for e in events:
+        hp, wb = e["platforms"].get("hupu", {}), e["platforms"].get("weibo", {})
+        rows.append([e["event"], f"{hp.get('candidates', 0)}/{hp.get('expected', hp.get('candidates', 0))}+{hp.get('hits', 0)}",
+                     f"{wb.get('candidates', 0)}/{wb.get('expected', wb.get('candidates', 0))}+{wb.get('hits', 0)}"])
+    table(doc, ["事件", "虎扑（已标/候选+命中）", "微博（已标/候选+命中）"], rows)
+    para(doc, "同一事件在两个平台的表达姿态不同：虎扑评论区直接辱骂与群体贬低更多，微博以转述与讨论为主。"
+              "该差异只作观察，不推断因果；样本量小，事件覆盖有限。")
+
+    h(doc, "3.6 指标冻结（v1）")
+    b, q = metrics["bert"], metrics["qwen3guard_recall"]
+    table(doc, ["模型", "阳性", "精确率", "召回", "F1", "误报率"],
+          [["自训 BERT", b["positive"], b["precision"], b["recall"], b["f1"], b["fpr"]],
+           ["Qwen3Guard 召回", q["positive"], q["precision"], q["recall"], q["f1"], q["fpr"]]])
+    para(doc, "金标 60 条中正例仅 2 条，精确率与召回的置信区间很宽；可复用的结论是 BERT 误报率不可接受、"
+              "召回层把误报压到 8.6%。该版本已冻结并记录数据指纹，后续调整阈值须另立 v2。")
+
     h(doc, "四、典型样本")
     for r in verified[:4]:
         p = doc.add_paragraph(style="List Bullet")
@@ -188,8 +214,9 @@ def main():
 
     h(doc, "六、下一步")
     para(doc,
-         "一是把采集扩展到微博与贴吧，补足跨平台样本；二是用已核样本校准召回阈值，降低候选量；"
-         "三是把关系网络接入传播路径计算，替换当前的近似指标；四是将本报告流程固化为系统内的一键导出。")
+         "微博已接入并采到 243 条；贴吧列表可达但正文需 App，暂只做话题发现；"
+         "下一步是补完曼城事件的标注、用已核样本校准召回阈值、把传播路径接入 CRI，"
+         "并在累积多次快照后启用真实趋势与动态预警。")
 
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, f"跨平台网暴监测_研判报告_{date.today().strftime('%Y%m%d')}.docx")
