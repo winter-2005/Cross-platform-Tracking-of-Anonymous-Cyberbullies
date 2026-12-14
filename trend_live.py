@@ -11,16 +11,22 @@ SNAP = ".workbuddy/m05/snapshots.jsonl"
 OUT = ".workbuddy/m05/trend.json"
 
 
+def canonical():
+    try:
+        return set(json.load(open(".workbuddy/m05/snapshot_topics.json", encoding="utf-8")))
+    except Exception:
+        return set()
+
+
 def comparable(snaps):
-    """筛出同一批话题的快照（键集合一致），按时间排序。"""
-    groups = {}
+    """允许个别帖子临时为空：只要话题都在固定集合内且不少于 3 个，就可比较。"""
+    canon = canonical()
+    seq = []
     for s in snaps:
-        key = tuple(sorted((s.get("topics") or {}).keys()))
-        if len(key) < 3 or len(key) > 8:
-            continue
-        groups.setdefault(key, []).append(s)
-    best = max(groups.values(), key=len) if groups else []
-    return sorted(best, key=lambda x: x["ts"])
+        keys = set((s.get("topics") or {}).keys())
+        if keys and (not canon or keys <= canon) and len(keys) >= 3:
+            seq.append(s)
+    return sorted(seq, key=lambda x: x["ts"])
 
 
 def main():
@@ -35,23 +41,41 @@ def main():
                   open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return
 
-    a, b = seq[-2], seq[-1]
+    # 取"最近一条"与"至少 45 分钟前的一小时级快照"，避免重启产生的密集快照把趋势切碎
+    from datetime import datetime
+    b = seq[-1]
+    tb = datetime.strptime(b["ts"], "%Y-%m-%d %H:%M:%S")
+    a = None
+    for cand in reversed(seq[:-1]):
+        ta = datetime.strptime(cand["ts"], "%Y-%m-%d %H:%M:%S")
+        if (tb - ta).total_seconds() >= 45 * 60:
+            a = cand
+            break
+    if a is None:
+        print("还没有间隔 ≥45 分钟的两条快照，暂不出趋势")
+        return
+    common = set(a["topics"]) & set(b["topics"])
     delta, risers = {}, []
-    for tid, n in b["topics"].items():
-        d = n - a["topics"].get(tid, 0)
+    for tid in common:
+        d = b["topics"][tid] - a["topics"][tid]
         delta[tid] = d
         if d > 0:
-            risers.append({"tid": tid, "delta": d, "now": n})
+            risers.append({"tid": tid, "delta": d, "now": b["topics"][tid]})
     risers.sort(key=lambda x: -x["delta"])
+    fallers = [{"tid": tid, "delta": d, "now": b["topics"][tid]}
+               for tid, d in delta.items() if d < 0]
+    fallers.sort(key=lambda x: x["delta"])
 
     out = {
         "ready": True,
         "from": a["ts"], "to": b["ts"],
-        "total_delta": b["total"] - a["total"],
+        "coverage": len(common),
+        "total_delta": sum(delta.values()),
         "topics": delta,
         "risers": risers,
+        "fallers": fallers,
         "points": [{"ts": s["ts"], "total": s["total"]} for s in seq[-12:]],
-        "note": "同范围快照间的真实增量；不包含未重复采集的话题",
+        "note": "只统计两次快照都采到的话题；个别帖子为空时不计入，避免负增量误导",
     }
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"对比 {a['ts']} → {b['ts']}：总量 {out['total_delta']:+d}")

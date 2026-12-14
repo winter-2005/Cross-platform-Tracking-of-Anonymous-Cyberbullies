@@ -18,8 +18,14 @@ def main():
         print("没有快照")
         return
     snaps = [json.loads(l) for l in open(SNAP, encoding="utf-8") if l.strip()]
-    # 只取固定话题集（5 个键）的快照
-    seq = [s for s in snaps if len(s.get("topics") or {}) == 5]
+    # 固定话题集：允许个别帖子临时为空
+    try:
+        canon = set(json.load(open(".workbuddy/m05/snapshot_topics.json", encoding="utf-8")))
+    except Exception:
+        canon = set()
+    # 外推要求"完整话题集"的快照；缺帖会让总量忽高忽低
+    seq = [s for s in snaps
+           if canon and set((s.get("topics") or {}).keys()) == canon]
     seq.sort(key=lambda s: s["ts"])
 
     from datetime import datetime

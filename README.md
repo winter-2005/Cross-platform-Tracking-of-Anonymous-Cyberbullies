@@ -67,6 +67,26 @@ python demo.py --board yingshi           # 带判定，约 1–3 分钟（受免
 
 或直接在研判台点「开始采集」与「图片研判」。
 
+### 微博采集（需要一次人工登录）
+
+```bash
+python browser_session_auto.py     # 弹浏览器，登录微博/过贴吧验证，自动保存会话
+python probe_platforms.py          # 两个 PASS 才开始采
+python weibo_collect.py --pages 2  # 默认按 4 个事件关键词采集
+```
+
+贴吧正文目前需 App，列表可达；采集脚本只用于话题发现。
+
+### 断网演示
+
+研判台只依赖本地 `data/bundle.js` 与 `data/echarts.min.js`，断网可正常渲染：
+
+```bash
+python offline_check.py            # 检查外链 + 断网渲染，应输出两个 PASS
+```
+
+注意：`home.html` 旧版仍会请求后端接口，**断网请直接用 `analysis.html`（研判台）**。
+
 ## 配置说明
 
 配置分两个文件，**各管一摊，不重复**：

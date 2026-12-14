@@ -245,6 +245,28 @@ def get_event_wade():
     return JSONResponse(json.load(open(path, encoding="utf-8")))
 
 
+@app.get("/api/health")
+def health():
+    """演示前一页看清：数据量、快照、冻结指标版本。"""
+    def cnt(path):
+        try:
+            return len(json.load(open(path, encoding="utf-8")))
+        except Exception:
+            return 0
+    return JSONResponse({
+        "hupu_items": cnt(".workbuddy/m01/hupu_raw.json"),
+        "weibo_items": cnt(".workbuddy/m01/weibo_raw.json"),
+        "risk_rows": cnt("大创网页/data/risk.json"),
+        "metrics_version": "v1",
+        "snapshot": _SNAP,
+        "data_files": {
+            "recall": os.path.exists(".workbuddy/m01/hupu_recall.json"),
+            "labels": os.path.exists(".workbuddy/m01/hupu_labels_all.csv"),
+            "cross": os.path.exists(".workbuddy/m07/cross.json"),
+        },
+    })
+
+
 @app.get("/api/account-candidates")
 def account_candidates():
     path = ".workbuddy/m07/account_candidates.json"
