@@ -198,6 +198,16 @@ def analyze_image(payload: dict = Body(...)):
     return JSONResponse(res)
 
 
+@app.get("/api/topics")
+def get_topics():
+    """话题热度榜、专业指数与升温预警（由 topic_engine.py 生成）。"""
+    path = ".workbuddy/m05/topics.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "topics.json 未生成，先跑 python topic_engine.py"}, status_code=404)
+    with open(path, encoding="utf-8") as f:
+        return JSONResponse(json.load(f))
+
+
 @app.get("/api/funnel")
 async def get_funnel():
     path = "大创网页/data/funnel.json"

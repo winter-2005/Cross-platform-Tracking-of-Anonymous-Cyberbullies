@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>总览 · 跨平台匿名网暴监测</title>
+<link rel="stylesheet" href="./assets/base.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div>
+        <div class="brand-name">跨平台匿名网暴监测</div>
+        <div class="brand-sub">Observer / 值班总览</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav" aria-label="主导航"></nav>
+  </div>
+</header>
+
+<div class="watch">
+  <div class="shell">
+    <span><span class="dot" aria-hidden="true"></span>采集在线</span>
+    <span class="sep" aria-hidden="true"></span>
+    <span>数据批次 2026-12-13</span>
+    <span class="sep" aria-hidden="true"></span>
+    <span>召回 Qwen3Guard-0.6B · 判定 GLM-4.7-Flash</span>
+    <span class="grow" id="w-count">—</span>
+  </div>
+</div>
+
+<main class="shell">
+
+  <section class="page-head">
+    <div class="eyebrow">Daily brief</div>
+    <h1 id="headline">—</h1>
+    <p class="lead" id="lead">—</p>
+    <div class="head-meta">
+      <span>数据批次 <b>虎扑 8 板块 / 64 帖</b></span>
+      <span>最后采集 <b>2026-12-13 23:20</b></span>
+      <span>口径 <b>R1–R5 行为分类</b></span>
+    </div>
+  </section>
+
+  <section class="kpis" aria-label="关键指标">
+    <div class="kpi"><div class="k">采集内容</div><div class="v" id="k1">—</div><div class="d">条回复，含作者与时间</div></div>
+    <div class="kpi"><div class="k">召回候选</div><div class="v" id="k2">—</div><div class="d">本地模型筛出，<em id="k2r">—</em></div></div>
+    <div class="kpi"><div class="k">行为命中</div><div class="v" id="k3">—</div><div class="d">R1–R5，模型判定</div></div>
+    <div class="kpi"><div class="k">已核预警</div><div class="v" id="k4">—</div><div class="d">人工确认后才计</div></div>
+  </section>
+
+  <div class="grid">
+    <div>
+      <section class="section">
+        <div class="sec-head">
+          <span class="sec-num">01</span><h2>命中内容的类别分布</h2>
+          <span class="sec-note">按条计，一条可属多类</span>
+        </div>
+        <div class="dist" id="dist"></div>
+        <p class="dist-cap" id="dist-cap">—</p>
+      </section>
+
+      <section class="section">
+        <div class="sec-head">
+          <span class="sec-num">02</span><h2>风险最高的内容</h2>
+          <span class="sec-note">CRI 0–100 · 研判台可看证据</span>
+        </div>
+        <table class="list">
+          <thead>
+            <tr><th class="n" style="width:56px">CRI</th><th style="width:86px">类别</th><th>内容</th><th style="width:74px">板块</th><th style="width:56px">核验</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <aside class="rail">
+      <div class="rail-block">
+        <h3>筛选漏斗</h3>
+        <div class="funnel" id="funnel"></div>
+      </div>
+      <div class="rail-block">
+        <h3>账号网络</h3>
+        <div class="kv"><span>账号节点</span><b id="g-n">—</b></div>
+        <div class="kv"><span>共现边</span><b id="g-e">—</b></div>
+        <div class="kv"><span>社区数</span><b id="g-c">—</b></div>
+        <div class="kv"><span>画像覆盖</span><b id="g-p">—</b></div>
+      </div>
+      <div class="rail-block">
+        <h3>口径</h3>
+        <p class="note">
+          风险分 CRI = 100 × SI × (0.6 + 0.4 × KD)。SI 由类别与强度决定，KD 由同帖回复热度归一。
+          没有标签的内容记 0，不用热度冒充风险。<br><br>
+          预警只对已人工核验的样本分级；模型判定但未核的进入待核队列，不计入预警数。
+        </p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="shell">
+    <span>数据来源：虎扑社区公开页面，账号已脱敏</span>
+    <span class="grow">仅用于研究与教学 · 不构成对任何账号的定性</span>
+  </div>
+</footer>
+
+<script src="./data/bundle.js"></script>
+<script src="./assets/nav.js"></script>
+<script>
+const D = window.DATA;
+const risk = (D.risk || []).slice();
+const fu = D.funnel.hupu;
+const verified = risk.filter(r => r.verified).length;
+const alerts = (D.alerts || []).length;
+
+const fmt = n => Number(n).toLocaleString("en-US");
+const pct = (a, b) => (b ? (a / b * 100).toFixed(1) + "%" : "—");
+
+document.getElementById("headline").textContent =
+  `今日需看 ${risk.length} 条命中，其中 ${verified} 条已核`;
+document.getElementById("lead").textContent =
+  `从 ${fmt(fu["采集"])} 条公开回复中筛出 ${fu["候选"]} 条候选，行为判定命中 ${risk.length} 条；` +
+  `人工确认 ${verified} 条，${alerts} 条进入预警。`;
+document.getElementById("w-count").textContent = `${fmt(fu["采集"])} 条 / 8 板块`;
+
+document.getElementById("k1").textContent = fmt(fu["采集"]);
+document.getElementById("k2").textContent = fu["候选"];
+document.getElementById("k2r").textContent = pct(fu["候选"], fu["采集"]);
+document.getElementById("k3").textContent = risk.length;
+document.getElementById("k4").textContent = alerts;
+
+const META = {
+  R1: "人身攻击与隐私侵害",
+  R2: "威胁与组织化煽动",
+  R3: "造谣与不实信息",
+  R4: "群体对立与歧视",
+  R5: "涉警涉法攻击性表达",
+};
+const counts = {};
+risk.forEach(r => (r.labels || []).forEach(l => counts[l] = (counts[l] || 0) + 1));
+const max = Math.max(1, ...Object.values(counts));
+document.getElementById("dist").innerHTML = Object.keys(META).map(k => {
+  const n = counts[k] || 0;
+  const hot = k === "R2" ? " hot" : "";
+  return `<div class="dist-row${hot}">
+    <span class="c">${k}</span>
+    <span class="bar"><i style="width:${(n / max * 100).toFixed(0)}%"></i></span>
+    <span class="n">${n}</span>
+  </div>`;
+}).join("");
+document.getElementById("dist-cap").textContent =
+  `模型判定合计 ${risk.reduce((s, r) => s + (r.labels || []).length, 0)} 个类别标签；` +
+  `R3 为 0 是本批候选里未出现可信样本，不等于没有造谣。`;
+
+const topRows = risk.slice().sort((a, b) => b.cri - a.cri).slice(0, 10);
+document.getElementById("rows").innerHTML = topRows.map(r => `
+  <tr>
+    <td class="n cri">${r.cri.toFixed(1)}</td>
+    <td><span class="tag">${(r.labels || []).join("/")}</span></td>
+    <td><span class="txt">${(r.text || "").slice(0, 76)}${(r.text || "").length > 76 ? "…" : ""}</span>
+        ${r.evidence ? `<span class="meta">证据：${r.evidence.slice(0, 34)}</span>` : ""}</td>
+    <td class="meta">${r.board || "—"}</td>
+    <td class="meta ${r.verified ? "verified" : "pending"}">${r.verified ? "已核" : "待核"}</td>
+  </tr>`).join("");
+
+document.getElementById("funnel").innerHTML = [
+  ["采集", fu["采集"]],
+  ["候选", fu["候选"]],
+  ["已标", fu["已标注"]],
+  ["命中", fu["命中"]],
+].map(([k, v], i, arr) =>
+  `<div class="fstep${i === arr.length - 1 ? " last" : ""}"><span class="l">${k}</span><span class="v">${fmt(v)}</span></div>`
+).join("");
+
+const gs = D.graphStats || {};
+document.getElementById("g-n").textContent = gs.nodes ? fmt(gs.nodes) : "—";
+document.getElementById("g-e").textContent = gs.edges ? fmt(gs.edges) : "—";
+document.getElementById("g-c").textContent = gs.communities ? fmt(gs.communities) : "—";
+document.getElementById("g-p").textContent = gs.profiles ? fmt(gs.profiles) : "—";
+</script>
+</body>
+</html>
