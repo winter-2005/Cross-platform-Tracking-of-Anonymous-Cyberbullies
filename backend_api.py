@@ -55,6 +55,7 @@ async def startup_event():
 # 静态文件服务
 app.mount("/static", StaticFiles(directory="大创网页"), name="static")
 app.mount("/data", StaticFiles(directory="大创网页/data"), name="data")
+app.mount("/assets", StaticFiles(directory="大创网页/assets"), name="assets")
 
 @app.get("/")
 async def read_index():

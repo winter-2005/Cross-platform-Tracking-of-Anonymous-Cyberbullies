@@ -123,6 +123,15 @@ def export_bundle():
         "queue": json.load(open(".workbuddy/m01/queue.json", encoding="utf-8")),
         "profiles": json.load(open(".workbuddy/m01/profiles.json", encoding="utf-8")),
     }
+    try:
+        g = json.load(open(".workbuddy/m01/graph_hupu.json", encoding="utf-8"))
+        data["graphStats"] = {
+            "nodes": g.get("nodes"), "edges": g.get("edges"),
+            "communities": g.get("community_count"),
+            "profiles": len(data["profiles"]),
+        }
+    except Exception:
+        pass
     with open(f"{OUT_DIR}/bundle.js", "w", encoding="utf-8") as f:
         f.write("window.DATA=" + json.dumps(data, ensure_ascii=False) + ";")
     print("bundle ok", os.path.getsize(f"{OUT_DIR}/bundle.js") // 1024, "KB")
