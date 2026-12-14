@@ -245,6 +245,22 @@ def get_event_wade():
     return JSONResponse(json.load(open(path, encoding="utf-8")))
 
 
+@app.get("/api/account-candidates")
+def account_candidates():
+    path = ".workbuddy/m07/account_candidates.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "先跑 python account_match.py"}, status_code=404)
+    return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
+@app.get("/api/forecast")
+def get_forecast():
+    path = ".workbuddy/m05/forecast.json"
+    if not os.path.exists(path):
+        return JSONResponse({"ready": False, "note": "先跑 python forecast.py"})
+    return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
 @app.get("/api/trend")
 def get_trend():
     path = ".workbuddy/m05/trend.json"
