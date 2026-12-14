@@ -122,6 +122,10 @@ def export_bundle():
         "alerts": json.load(open(".workbuddy/m01/alerts.json", encoding="utf-8")),
         "queue": json.load(open(".workbuddy/m01/queue.json", encoding="utf-8")),
         "profiles": json.load(open(".workbuddy/m01/profiles.json", encoding="utf-8")),
+        "topics": json.load(open(".workbuddy/m05/topics.json", encoding="utf-8")),
+        "trend": json.load(open(".workbuddy/m05/trend.json", encoding="utf-8")),
+        "clusters": json.load(open(".workbuddy/m01/cluster_explain.json", encoding="utf-8")),
+        "events": json.load(open(".workbuddy/m07/events_summary.json", encoding="utf-8")),
     }
     try:
         g = json.load(open(".workbuddy/m01/graph_hupu.json", encoding="utf-8"))
