@@ -198,6 +198,14 @@ def analyze_image(payload: dict = Body(...)):
     return JSONResponse(res)
 
 
+@app.get("/api/event_wade")
+def get_event_wade():
+    path = ".workbuddy/m07/event_card.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "event_card.json 未生成"}, status_code=404)
+    return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
 @app.get("/api/metrics")
 def get_metrics():
     path = ".workbuddy/m08/metrics_v1.json"
