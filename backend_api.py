@@ -34,6 +34,45 @@ except ImportError:
 
 app = FastAPI()
 
+# ---- 每小时快照（临时任务，到点自动停）----
+import threading
+from datetime import datetime as _dt
+
+_SNAP = {"enabled": False, "until": "", "count": 0, "last": None, "started_at": ""}
+
+
+def _snapshot_loop():
+    from snapshot_job import run_once
+    while _SNAP["enabled"]:
+        if _SNAP["until"]:
+            try:
+                until = _dt.strptime(_SNAP["until"], "%Y-%m-%d %H:%M")
+                if _dt.now() > until:
+                    _SNAP["enabled"] = False
+                    print(f"[snapshot] 到达截止时间 {_SNAP['until']}，停止定时任务")
+                    return
+            except ValueError:
+                pass
+        try:
+            _SNAP["last"] = run_once()
+            _SNAP["count"] += 1
+        except Exception as e:
+            print("[snapshot] 失败", type(e).__name__, str(e)[:80])
+        for _ in range(3600):
+            if not _SNAP["enabled"]:
+                return
+            time.sleep(1)
+
+
+@app.on_event("startup")
+def _start_snapshot():
+    if os.getenv("SNAPSHOT_SCHEDULE", "0") != "1":
+        return
+    _SNAP.update(enabled=True, until=os.getenv("SNAPSHOT_UNTIL", ""),
+                 started_at=_dt.now().strftime("%Y-%m-%d %H:%M"))
+    threading.Thread(target=_snapshot_loop, daemon=True).start()
+    print(f"[snapshot] 定时任务已启动，截止 {_SNAP['until'] or '未设置'}")
+
 # Add CORS Middleware to allow requests from frontend (e.g. Live Server on port 5500)
 app.add_middleware(
     CORSMiddleware,
@@ -204,6 +243,26 @@ def get_event_wade():
     if not os.path.exists(path):
         return JSONResponse({"error": "event_card.json 未生成"}, status_code=404)
     return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
+@app.get("/api/snapshot/status")
+def snapshot_status():
+    path = ".workbuddy/m05/snapshots.jsonl"
+    tail = []
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            tail = [json.loads(l) for l in f if l.strip()][-5:]
+    return JSONResponse({"scheduler": _SNAP, "snapshots": tail})
+
+
+@app.post("/api/snapshot/run")
+def snapshot_run_now():
+    from snapshot_job import run_once
+    s = run_once()
+    if not s:
+        return JSONResponse({"error": "本次未采到内容"}, status_code=502)
+    _SNAP["last"] = s
+    return JSONResponse({"ok": True, "snapshot": s})
 
 
 @app.get("/api/metrics")
