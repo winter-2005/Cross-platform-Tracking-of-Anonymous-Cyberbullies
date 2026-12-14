@@ -67,6 +67,23 @@ python demo.py --board yingshi           # 带判定，约 1–3 分钟（受免
 
 或直接在研判台点「开始采集」与「图片研判」。
 
+### 5 分钟演示路径
+
+1. `python start.py`，打开 `http://127.0.0.1:8000/analysis.html`
+2. 看 KPI 与风险榜（数据已预抓，断网也能显示）
+3. 点「开始采集」→ 选影视区 1 帖 → 约 10 秒出候选
+4. 选一张截图拖进「图片研判」→ 查看描述/OCR/线索
+5. 若后端在线：`curl -s localhost:8000/api/health` 展示数据量与指标版本
+6. 需要报告：`python scripts/make_report.py` → `报告/*.docx`
+
+演示前自检：
+
+```bash
+python probe_platforms.py   # 采集平台
+python offline_check.py     # 断网渲染
+curl -s localhost:8000/api/health
+```
+
 ### 微博采集（需要一次人工登录）
 
 ```bash
