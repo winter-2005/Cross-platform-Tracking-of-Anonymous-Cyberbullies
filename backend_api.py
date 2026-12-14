@@ -198,6 +198,22 @@ def analyze_image(payload: dict = Body(...)):
     return JSONResponse(res)
 
 
+@app.get("/api/groups")
+def get_groups():
+    path = ".workbuddy/m01/groups.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "groups.json 未生成，先跑 python groups.py"}, status_code=404)
+    return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
+@app.get("/api/style")
+def get_style():
+    path = ".workbuddy/m06/style.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "style.json 未生成，先跑 python style_fingerprint.py"}, status_code=404)
+    return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
 @app.get("/api/topics")
 def get_topics():
     """话题热度榜、专业指数与升温预警（由 topic_engine.py 生成）。"""
