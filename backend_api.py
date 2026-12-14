@@ -245,6 +245,14 @@ def get_event_wade():
     return JSONResponse(json.load(open(path, encoding="utf-8")))
 
 
+@app.get("/api/clusters")
+def get_clusters():
+    path = ".workbuddy/m01/cluster_explain.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "先跑 python cluster_explain.py"}, status_code=404)
+    return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
 @app.get("/api/health")
 def health():
     """演示前一页看清：数据量、快照、冻结指标版本。"""

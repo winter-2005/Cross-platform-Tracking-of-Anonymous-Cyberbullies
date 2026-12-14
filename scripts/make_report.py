@@ -190,6 +190,16 @@ def main():
     para(doc, "金标 60 条中正例仅 2 条，精确率与召回的置信区间很宽；可复用的结论是 BERT 误报率不可接受、"
               "召回层把误报压到 8.6%。该版本已冻结并记录数据指纹，后续调整阈值须另立 v2。")
 
+    h(doc, "3.7 协同群体（结构解释）")
+    try:
+        cl = json.load(open(".workbuddy/m01/cluster_explain.json", encoding="utf-8"))["clusters"]
+        rows = [[c["cluster"], c["size"], c["posts"], c["hits"], c["desc"][:40]] for c in cl[:5]]
+        table(doc, ["簇", "人数", "涉及帖", "簇内命中", "说明"], rows)
+        para(doc, "上述分组由同帖共现关系计算，只说明账号在结构上聚集，不代表现实中存在组织或团伙；"
+                  "簇内命中数同样需要人工复核。")
+    except Exception:
+        para(doc, "簇解释数据未生成，运行 python cluster_explain.py 后重新出报告。")
+
     h(doc, "四、典型样本")
     for r in verified[:4]:
         p = doc.add_paragraph(style="List Bullet")
