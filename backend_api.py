@@ -245,6 +245,14 @@ def get_event_wade():
     return JSONResponse(json.load(open(path, encoding="utf-8")))
 
 
+@app.get("/api/language")
+def get_language():
+    path = ".workbuddy/m09/language.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "先跑 python language_style.py"}, status_code=404)
+    return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
 @app.get("/api/clusters")
 def get_clusters():
     path = ".workbuddy/m01/cluster_explain.json"
