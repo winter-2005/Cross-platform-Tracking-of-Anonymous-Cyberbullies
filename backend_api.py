@@ -198,6 +198,14 @@ def analyze_image(payload: dict = Body(...)):
     return JSONResponse(res)
 
 
+@app.get("/api/cross")
+def get_cross():
+    path = ".workbuddy/m07/cross.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "cross.json 未生成，先跑 python cross_platform.py"}, status_code=404)
+    return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
 @app.get("/api/groups")
 def get_groups():
     path = ".workbuddy/m01/groups.json"

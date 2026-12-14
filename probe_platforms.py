@@ -3,6 +3,7 @@
 用法：python probe_platforms.py
 不打印 Cookie 内容，只给状态与失败原因。
 """
+import json
 import re
 import requests
 import config
@@ -11,8 +12,17 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
                     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
 
 
+def state_cookie(site):
+    try:
+        st = json.load(open(".workbuddy/browser_state.json", encoding="utf-8"))
+        ck = {c["name"]: c["value"] for c in st.get("cookies", []) if site in c["domain"]}
+        return "; ".join(f"{k}={v}" for k, v in ck.items())
+    except Exception:
+        return ""
+
+
 def probe_weibo():
-    ck = config.get("WEIBO_COOKIE") or ""
+    ck = state_cookie("weibo") or config.get("WEIBO_COOKIE") or ""
     if not ck:
         return False, "未配置 WEIBO_COOKIE"
     h = {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) "
@@ -29,7 +39,27 @@ def probe_weibo():
 
 
 def probe_tieba():
-    ck = config.get("TIEBA_COOKIE") or ""
+    # 贴吧对 requests/curl 的 TLS 指纹有风控，优先用浏览器会话验证真实可达性
+    import os
+    if os.path.exists(".workbuddy/browser_state.json"):
+        try:
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as p:
+                b = p.chromium.launch(headless=True)
+                ctx = b.new_context(storage_state=".workbuddy/browser_state.json", locale="zh-CN")
+                pg = ctx.new_page()
+                pg.goto("https://tieba.baidu.com/f?kw=%E7%94%B5%E5%BD%B1",
+                        wait_until="domcontentloaded", timeout=30000)
+                pg.wait_for_timeout(1500)
+                n = pg.eval_on_selector_all("a[href*='/p/']", "e=>e.length")
+                title = pg.title()
+                b.close()
+            if n >= 5:
+                return True, f"浏览器会话可达，{n} 个帖子链接，标题「{title[:20]}」"
+            return False, f"浏览器打开但无帖子链接（{title[:20]}）"
+        except Exception as e:
+            return False, f"浏览器验证失败 {type(e).__name__}"
+    ck = state_cookie("tieba") or config.get("TIEBA_COOKIE") or ""
     if not ck:
         return False, "未配置 TIEBA_COOKIE"
     h = {**UA, "Cookie": ck, "Referer": "https://tieba.baidu.com/"}
