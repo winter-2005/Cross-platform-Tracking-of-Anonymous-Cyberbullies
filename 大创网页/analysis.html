@@ -143,6 +143,7 @@
               <div id="imgprev"></div>
               <div id="imgres" style="flex:1;min-width:220px"></div>
             </div>
+            <div class="mini" id="asset-stat" style="margin-top:8px"></div>
           </div>
         </section>
 
@@ -351,6 +352,16 @@ go?.addEventListener('click',async()=>{
   finally{ go.disabled=false; }
 });
 
+
+// 媒体资产队列状态（image_queue.py 写入）
+if (location.protocol !== 'file:') {
+  fetch('/api/image/assets').then(r => r.ok ? r.json() : null).then(d => {
+    const el = document.getElementById('asset-stat');
+    if (!el || !d) return;
+    const st = Object.entries(d.status || {}).map(([k, v]) => k + ' ' + v).join(' / ') || '空';
+    el.textContent = `媒体资产库：${d.total} 张（${st}）` + (d.recent && d.recent.length ? ` · 最近：${d.recent[d.recent.length - 1].file}` : ' · 运行 image_queue.py 批量入库');
+  }).catch(() => {});
+}
 function escapeHtml(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 </script>
 </body>

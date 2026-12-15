@@ -227,6 +227,23 @@ def collect_live(payload: dict = Body(...)):
     return JSONResponse(out)
 
 
+@app.get("/api/image/assets")
+def image_assets():
+    path = ".workbuddy/m04/media_assets.json"
+    if not os.path.exists(path):
+        return JSONResponse({"total": 0, "status": {}, "recent": []})
+    data = json.load(open(path, encoding="utf-8"))
+    from collections import Counter
+    c = Counter(v.get("status") for v in data.values())
+    recent = []
+    for k, v in list(data.items())[-12:]:
+        p = (v.get("result") or {}).get("parsed") or {}
+        recent.append({"asset_id": k, "file": os.path.basename(v.get("path", "")),
+                       "status": v.get("status"), "desc": (p.get("desc") or "")[:120],
+                       "error": v.get("error", "")[:120], "updated_at": v.get("updated_at", "")})
+    return JSONResponse({"total": len(data), "status": dict(c), "recent": recent})
+
+
 @app.post("/api/image")
 def analyze_image(payload: dict = Body(...)):
     """图片理解：base64 传入，返回文字/描述/有害线索。"""

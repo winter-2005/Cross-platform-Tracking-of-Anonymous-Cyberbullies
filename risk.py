@@ -49,8 +49,9 @@ def level_of(cri):
 
 
 def topic_risk(cris, hi=0.0):
+    """话题风险 = 0.5×max(CRI) + 0.3×P90(CRI) + 0.2×HI；无命中条目时前两项为 0。"""
     if not cris:
-        return 0.0
+        return round(0.2 * hi, 1)
     s = sorted(cris)
     p90 = s[max(0, int(len(s) * 0.9) - 1)]
     return round(0.5 * max(cris) + 0.3 * p90 + 0.2 * hi, 1)
