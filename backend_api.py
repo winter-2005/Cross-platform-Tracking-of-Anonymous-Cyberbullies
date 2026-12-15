@@ -335,6 +335,42 @@ def generate_report():
     return JSONResponse({"ok": True, "reports": _report_files(), "log": (r.stdout or "")[-200:]})
 
 
+_WEB_FILES = {
+    "risk": "大创网页/data/risk.json", "graph": "大创网页/data/graph.json",
+    "funnel": "大创网页/data/funnel.json",
+    "alerts": ".workbuddy/m01/alerts.json", "queue": ".workbuddy/m01/queue.json",
+    "profiles": ".workbuddy/m01/profiles.json", "topics": ".workbuddy/m05/topics.json",
+    "trend": ".workbuddy/m05/trend.json", "clusters": ".workbuddy/m01/cluster_explain.json",
+    "events": ".workbuddy/m07/events_summary.json", "groups": ".workbuddy/m01/groups.json",
+    "language": ".workbuddy/m09/language.json", "metrics": ".workbuddy/m08/metrics_v1.json",
+    "forecast": ".workbuddy/m05/forecast.json",
+    "account_candidates": ".workbuddy/m07/account_candidates.json",
+    "political": ".workbuddy/m08/political.json", "location": ".workbuddy/m09/loc_evidence.json",
+}
+
+
+@app.get("/api/webdata")
+def webdata():
+    """前端实时数据：各页面在线优先读它，离线回退到 data/bundle.js。"""
+    out = {}
+    for k, path in _WEB_FILES.items():
+        try:
+            out[k] = json.load(open(path, encoding="utf-8"))
+        except Exception:
+            out[k] = None
+    try:
+        g = json.load(open(".workbuddy/m01/graph_hupu.json", encoding="utf-8"))
+        out["graphStats"] = {
+            "nodes": g.get("nodes"), "edges": g.get("edges"),
+            "communities": g.get("community_count"),
+            "profiles": len(out.get("profiles") or []),
+        }
+    except Exception:
+        out["graphStats"] = None
+    out["reports"] = _report_files()
+    return JSONResponse(out)
+
+
 @app.get("/api/location")
 def get_location():
     path = ".workbuddy/m09/loc_evidence.json"

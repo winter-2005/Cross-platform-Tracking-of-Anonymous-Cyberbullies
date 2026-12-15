@@ -91,9 +91,12 @@
   </div>
 </div>
 
+<script src="./assets/data_loader.js"></script>
 <script src="./data/bundle.js"></script>
 <script>
-const D = window.DATA || {};
+(async () => {
+
+const D = await loadData();
 const P = D.political || {};
 const S = P.sources || {};
 const M = P.metrics || {};
@@ -173,6 +176,8 @@ document.getElementById("w-list").innerHTML = watch.length ? watch.map(v => `
   </div>`).join("") : '<div class="mut">暂无观察样本</div>';
 
 function esc(s) { return String(s == null ? "" : s).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c])); }
+
+})();
 </script>
 </body>
 </html>

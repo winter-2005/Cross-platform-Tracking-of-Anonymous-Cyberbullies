@@ -171,9 +171,12 @@
 </div>
 
 <script src="./data/echarts.min.js"></script>
+<script src="./assets/data_loader.js"></script>
 <script src="./data/bundle.js"></script>
 <script>
-const D = window.DATA;
+(async () => {
+
+const D = await loadData();
 const risk = D.risk, graph = D.graph, funnel = D.funnel;
 
 // KPI
@@ -363,6 +366,8 @@ if (location.protocol !== 'file:') {
   }).catch(() => {});
 }
 function escapeHtml(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+})();
 </script>
 </body>
 </html>

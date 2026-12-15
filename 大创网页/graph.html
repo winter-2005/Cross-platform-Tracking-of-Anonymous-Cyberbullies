@@ -169,10 +169,13 @@
   </div>
 </div>
 
+<script src="./assets/data_loader.js"></script>
 <script src="./data/bundle.js"></script>
 <script src="./data/echarts.min.js"></script>
 <script>
-const D = window.DATA || {};
+(async () => {
+
+const D = await loadData();
 const fmt = n => Number(n || 0).toLocaleString("en-US");
 const G = D.graph || { nodes: [], links: [], categories: [] };
 const gs = D.graphStats || {};
@@ -425,6 +428,8 @@ document.getElementById("lang").innerHTML = `
   <div class="lang-grid">${langStats.map(([k, v, d]) =>
     `<div class="c"><div class="n">${v}</div><div class="l">${k} · ${d}</div></div>`).join("")}</div>
   <div class="mini" style="margin-top:10px;line-height:1.7">统计维度：繁简倾向、拉丁字符占比、每帖表情数、平均句长、疑问率、方言词命中。仅描述用词习惯，不用于推断籍贯或身份。</div>`;
+
+})();
 </script>
 </body>
 </html>

@@ -129,10 +129,13 @@
   </div>
 </div>
 
+<script src="./assets/data_loader.js"></script>
 <script src="./data/bundle.js"></script>
 <script src="./data/echarts.min.js"></script>
 <script>
-const D = window.DATA || {};
+(async () => {
+
+const D = await loadData();
 const fmt = n => Number(n || 0).toLocaleString("en-US");
 const fu = (D.funnel && D.funnel.hupu) || {};
 const risk = D.risk || [];
@@ -303,6 +306,8 @@ document.getElementById("events").innerHTML = events.length ? events.map(e => {
     <span class="p">虎扑 ${h.hits || 0}/${h.candidates || 0}</span>
     <span class="p">微博 ${w.hits || 0}/${w.candidates || 0}</span></div>`;
 }).join("") : '<div class="mut">暂无对照数据</div>';
+
+})();
 </script>
 </body>
 </html>

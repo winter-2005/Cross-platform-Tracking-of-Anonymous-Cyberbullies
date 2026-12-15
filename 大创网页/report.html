@@ -115,9 +115,12 @@
   </div>
 </div>
 
+<script src="./assets/data_loader.js"></script>
 <script src="./data/bundle.js"></script>
 <script>
-const D = window.DATA || {};
+(async () => {
+
+const D = await loadData();
 const reports = D.reports || [];
 const metrics = D.metrics || {};
 const events = (D.events && D.events.events) || [];
@@ -199,6 +202,8 @@ document.getElementById("evts").innerHTML = events.length ? events.map(e => {
     <span class="h">${f(wb)}</span>
   </div>`;
 }).join("") : '<div class="mut">暂无事件对照数据</div>';
+
+})();
 </script>
 </body>
 </html>
