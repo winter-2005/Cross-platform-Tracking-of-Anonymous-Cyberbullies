@@ -92,11 +92,12 @@ def export_graph(top_n=60):
         for i, c in enumerate(nx.algorithms.community.louvain_communities(G, weight="weight", seed=42)):
             for u in c:
                 comm[u] = i
+    order = sorted(keep, key=lambda u: (-weight[u], u))
     nodes = [{
         "id": u, "name": "用户" + u[-4:], "posts": posts[u], "value": weight[u],
         "symbolSize": max(9, min(26, 7 + weight[u] ** 0.45 * 1.6)),
         "category": comm.get(u, 0),
-    } for u in keep]
+    } for u in order]
     links = [{"source": a, "target": b, "value": w}
              for (a, b), w in edges.items() if a in keep and b in keep]
     cats = sorted({n["category"] for n in nodes})
