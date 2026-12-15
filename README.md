@@ -19,7 +19,7 @@
 | 账号网络 | 同帖共现图：度数、k-core、中介中心性、Louvain 社区、账号画像 |
 | 预警 | 只对**已人工核验**的样本分级（红/橙/黄），未核进「待核队列」 |
 | 图片理解 | 表情包/长截图 → OCR + 描述 + 有害线索（线索须能引用原文） |
-| 可视化 | 研判台：KPI、双漏斗、风险榜、账号网络、预警/待核、现场采集、图片研判 |
+| 可视化 | 六页：总览 / 研判台 / 涉政频道 / 图谱（含时间轴回放）/ 报告 / 法条检索，统一侧栏导航 |
 | 报告 | 一键导出 docx 研判报告（数字全部读实跑结果） |
 
 ## 目录结构
@@ -34,7 +34,7 @@ account_profile.py        账号画像与预警分级
 graph_hupu.py             虎扑账号共现网络
 image_understand.py       图片理解（OCR + 线索）
 scripts/make_report.py     研判报告导出
-大创网页/                  前端：home / index / analysis（研判台）/ legal
+大创网页/                  前端：home 总览 / analysis 研判台 / political 涉政 / graph 图谱 / report 报告 / legal 法条
 adapters.py               各平台采集适配器
 graph_engine.py           异质图构建、CRI 与传播影响力
 bert_cyberbully_train.py  BERT 基线（已退役，保留作对照）
@@ -54,7 +54,7 @@ scripts/                  采样、标注、比对、导出等研究脚本
 
    或从 ModelScope 下载 `Qwen/Qwen3Guard-Gen-0.6B` 放到 `models/hf/`；
 4. 生成前端数据：`python scripts/export_web_data.py`；
-5. 启动：双击 `start.bat`（或 `python start.py`），浏览器打开研判台。
+5. 启动：双击 `start.bat`（或 `python start.py`），浏览器打开总览；侧栏可切到研判台/涉政频道/图谱/报告。
 
 自检：`python check_config.py` 检查 Key 与 Cookie，只显示前缀。
 
@@ -69,9 +69,9 @@ python demo.py --board yingshi           # 带判定，约 1–3 分钟（受免
 
 ### 5 分钟演示路径
 
-1. `python start.py`，打开 `http://127.0.0.1:8000/analysis.html`
+1. `python start.py`，自动打开 `http://127.0.0.1:8000/home.html`（总览）
 2. 看 KPI 与风险榜（数据已预抓，断网也能显示）
-3. 点「开始采集」→ 选影视区 1 帖 → 约 10 秒出候选
+3. 进「研判台」点「开始采集」→ 选影视区 1 帖 → 约 10 秒出候选
 4. 选一张截图拖进「图片研判」→ 查看描述/OCR/线索
 5. 若后端在线：`curl -s localhost:8000/api/health` 展示数据量与指标版本
 6. 需要报告：`python scripts/make_report.py` → `报告/*.docx`
@@ -102,7 +102,7 @@ python weibo_collect.py --pages 2  # 默认按 4 个事件关键词采集
 python offline_check.py            # 检查外链 + 断网渲染，应输出两个 PASS
 ```
 
-注意：`home.html` 旧版仍会请求后端接口，**断网请直接用 `analysis.html`（研判台）**。
+六个页面都只读本地 `data/bundle.js` 与 `echarts.min.js`，断网可渲染；只有现场采集与图片研判需要后端。
 
 ## 配置说明
 

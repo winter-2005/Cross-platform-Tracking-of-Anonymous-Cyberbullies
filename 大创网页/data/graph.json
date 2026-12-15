@@ -6,7 +6,8 @@
    "posts": 12,
    "value": 109,
    "symbolSize": 20.211797444685416,
-   "category": 1
+   "category": 1,
+   "step": 1
   },
   {
    "id": "176027366054843",
@@ -14,7 +15,8 @@
    "posts": 5,
    "value": 87,
    "symbolSize": 18.937232326450363,
-   "category": 2
+   "category": 2,
+   "step": 12
   },
   {
    "id": "52501701678707",
@@ -22,7 +24,8 @@
    "posts": 5,
    "value": 86,
    "symbolSize": 18.875291684921685,
-   "category": 4
+   "category": 4,
+   "step": 12
   },
   {
    "id": "103388303055668",
@@ -30,7 +33,8 @@
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 2
+   "category": 2,
+   "step": 12
   },
   {
    "id": "105402052851469",
@@ -38,7 +42,8 @@
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 2
+   "category": 2,
+   "step": 11
   },
   {
    "id": "113400267972364",
@@ -46,7 +51,8 @@
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 2
+   "category": 2,
+   "step": 12
   },
   {
    "id": "19961417474588",
@@ -54,7 +60,8 @@
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 2
+   "category": 2,
+   "step": 11
   },
   {
    "id": "222385565357635",
@@ -62,7 +69,8 @@
    "posts": 3,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 2
+   "category": 2,
+   "step": 13
   },
   {
    "id": "258796999337945",
@@ -70,7 +78,8 @@
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 2
+   "category": 2,
+   "step": 12
   },
   {
    "id": "104825346299921",
@@ -78,7 +87,8 @@
    "posts": 2,
    "value": 57,
    "symbolSize": 16.868784548081784,
-   "category": 2
+   "category": 2,
+   "step": 12
   },
   {
    "id": "173237934121278",
@@ -86,7 +96,8 @@
    "posts": 3,
    "value": 54,
    "symbolSize": 16.631571979161265,
-   "category": 2
+   "category": 2,
+   "step": 9
   },
   {
    "id": "135989362083025",
@@ -94,7 +105,8 @@
    "posts": 2,
    "value": 52,
    "symbolSize": 16.46937874490575,
-   "category": 1
+   "category": 1,
+   "step": 3
   },
   {
    "id": "149776038850800",
@@ -102,7 +114,8 @@
    "posts": 4,
    "value": 50,
    "symbolSize": 16.30371685076448,
-   "category": 4
+   "category": 4,
+   "step": 11
   },
   {
    "id": "14720556820566",
@@ -110,7 +123,8 @@
    "posts": 2,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 3
+   "category": 3,
+   "step": 8
   },
   {
    "id": "229153196356480",
@@ -118,7 +132,8 @@
    "posts": 2,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 3
+   "category": 3,
+   "step": 8
   },
   {
    "id": "120687505148305",
@@ -126,7 +141,8 @@
    "posts": 4,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 4
+   "category": 4,
+   "step": 11
   },
   {
    "id": "150401451951404",
@@ -134,7 +150,8 @@
    "posts": 8,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 4
+   "category": 4,
+   "step": 7
   },
   {
    "id": "64068691909361",
@@ -142,7 +159,8 @@
    "posts": 2,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 2
+   "category": 2,
+   "step": 10
   },
   {
    "id": "109243699678658",
@@ -150,7 +168,8 @@
    "posts": 2,
    "value": 43,
    "symbolSize": 15.693222345537931,
-   "category": 1
+   "category": 1,
+   "step": 3
   },
   {
    "id": "152084212203614",
@@ -158,7 +177,8 @@
    "posts": 3,
    "value": 42,
    "symbolSize": 15.601657846011857,
-   "category": 3
+   "category": 3,
+   "step": 12
   },
   {
    "id": "167732088458076",
@@ -166,7 +186,8 @@
    "posts": 4,
    "value": 42,
    "symbolSize": 15.601657846011857,
-   "category": 3
+   "category": 3,
+   "step": 9
   },
   {
    "id": "50802281575610",
@@ -174,7 +195,8 @@
    "posts": 4,
    "value": 41,
    "symbolSize": 15.50888625581146,
-   "category": 4
+   "category": 4,
+   "step": 7
   },
   {
    "id": "58603478692340",
@@ -182,7 +204,8 @@
    "posts": 3,
    "value": 41,
    "symbolSize": 15.50888625581146,
-   "category": 3
+   "category": 3,
+   "step": 10
   },
   {
    "id": "203895222473773",
@@ -190,7 +213,8 @@
    "posts": 2,
    "value": 36,
    "symbolSize": 15.025204499948194,
-   "category": 4
+   "category": 4,
+   "step": 12
   },
   {
    "id": "51854123476106",
@@ -198,7 +222,8 @@
    "posts": 2,
    "value": 35,
    "symbolSize": 14.924111951694112,
-   "category": 3
+   "category": 3,
+   "step": 8
   },
   {
    "id": "80174499202860",
@@ -206,7 +231,8 @@
    "posts": 2,
    "value": 32,
    "symbolSize": 14.610925536017415,
-   "category": 2
+   "category": 2,
+   "step": 6
   },
   {
    "id": "100593930408380",
@@ -214,7 +240,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1
+   "category": 1,
+   "step": 3
   },
   {
    "id": "101170763816218",
@@ -222,7 +249,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1
+   "category": 1,
+   "step": 3
   },
   {
    "id": "102979578684955",
@@ -230,7 +258,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1
+   "category": 1,
+   "step": 3
   },
   {
    "id": "109366219769256",
@@ -238,7 +267,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1
+   "category": 1,
+   "step": 4
   },
   {
    "id": "111421103343573",
@@ -246,7 +276,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 1
   },
   {
    "id": "113128783015359",
@@ -254,7 +285,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "119572896255338",
@@ -262,7 +294,8 @@
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "141931978350251",
@@ -270,7 +303,8 @@
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "147714985697322",
@@ -278,7 +312,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "148534466137617",
@@ -286,7 +321,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "158808821737632",
@@ -294,7 +330,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 2
   },
   {
    "id": "16220141172731",
@@ -302,7 +339,8 @@
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "162482868884645",
@@ -310,7 +348,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "169416215275245",
@@ -318,7 +357,8 @@
    "posts": 3,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "17320261037542",
@@ -326,7 +366,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "17463045527646",
@@ -334,7 +375,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "176307204169672",
@@ -342,7 +384,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "177298679380536",
@@ -350,7 +393,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "183746191944141",
@@ -358,7 +402,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "184437831918919",
@@ -366,7 +411,8 @@
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "185057848603653",
@@ -374,7 +420,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "186398520339807",
@@ -382,7 +429,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "191016717547856",
@@ -390,7 +438,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "193551650162935",
@@ -398,7 +447,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "202241946420080",
@@ -406,7 +456,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 1
   },
   {
    "id": "202479872119285",
@@ -414,7 +465,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "208306596068038",
@@ -422,7 +474,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 1
   },
   {
    "id": "210065258995833",
@@ -430,7 +483,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "213608749125677",
@@ -438,7 +492,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 1
   },
   {
    "id": "218091124469343",
@@ -446,7 +501,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "230473525633938",
@@ -454,7 +510,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "241154980080838",
@@ -462,7 +519,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "243541115082460",
@@ -470,7 +528,8 @@
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 0
   },
   {
    "id": "247348773863561",
@@ -478,2429 +537,2914 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0
+   "category": 0,
+   "step": 2
   }
  ],
  "links": [
   {
    "source": "111421103343573",
    "target": "113128783015359",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "119572896255338",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "141931978350251",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "147714985697322",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "148534466137617",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "158808821737632",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "111421103343573",
    "target": "16220141172731",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "162482868884645",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "169416215275245",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "17320261037542",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "17463045527646",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "176307204169672",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "111421103343573",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "113128783015359",
    "target": "119572896255338",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "141931978350251",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "147714985697322",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "148534466137617",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "158808821737632",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "113128783015359",
    "target": "16220141172731",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "162482868884645",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "169416215275245",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "17320261037542",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "17463045527646",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "176307204169672",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "113128783015359",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "113128783015359",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "113128783015359",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "113128783015359",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "119572896255338",
    "target": "141931978350251",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "147714985697322",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "148534466137617",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "158808821737632",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "119572896255338",
    "target": "16220141172731",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "162482868884645",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "169416215275245",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "17320261037542",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "17463045527646",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "176307204169672",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "119572896255338",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "119572896255338",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "119572896255338",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "119572896255338",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "141931978350251",
    "target": "147714985697322",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "148534466137617",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "158808821737632",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "141931978350251",
    "target": "16220141172731",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "162482868884645",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "169416215275245",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "17320261037542",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "17463045527646",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "176307204169672",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "141931978350251",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "141931978350251",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "141931978350251",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "141931978350251",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "147714985697322",
    "target": "148534466137617",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "158808821737632",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "147714985697322",
    "target": "16220141172731",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "162482868884645",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "169416215275245",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "17320261037542",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "17463045527646",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "176307204169672",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "147714985697322",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "147714985697322",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "147714985697322",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "147714985697322",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "148534466137617",
    "target": "158808821737632",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "148534466137617",
    "target": "16220141172731",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "162482868884645",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "169416215275245",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "17320261037542",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "17463045527646",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "176307204169672",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "148534466137617",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "148534466137617",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "148534466137617",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "148534466137617",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "16220141172731",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "162482868884645",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "169416215275245",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "17320261037542",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "17463045527646",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "176307204169672",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "158808821737632",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "16220141172731",
    "target": "162482868884645",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "169416215275245",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "17320261037542",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "17463045527646",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "176307204169672",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "16220141172731",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "16220141172731",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "16220141172731",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "16220141172731",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "162482868884645",
    "target": "169416215275245",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "17320261037542",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "17463045527646",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "176307204169672",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "162482868884645",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "162482868884645",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "162482868884645",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "162482868884645",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "169416215275245",
    "target": "17320261037542",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "17463045527646",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "176307204169672",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "169416215275245",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "169416215275245",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "169416215275245",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "169416215275245",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "17320261037542",
    "target": "17463045527646",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "176307204169672",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "17320261037542",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "17320261037542",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "17320261037542",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17320261037542",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "17463045527646",
    "target": "176307204169672",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "17463045527646",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "17463045527646",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "17463045527646",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "17463045527646",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "176307204169672",
    "target": "177298679380536",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "176307204169672",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "176307204169672",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "176307204169672",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "176307204169672",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "177298679380536",
    "target": "183746191944141",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "177298679380536",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "177298679380536",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "177298679380536",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "177298679380536",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "177298679380536",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "177298679380536",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "177298679380536",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "177298679380536",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "177298679380536",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "177298679380536",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "177298679380536",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "177298679380536",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "177298679380536",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "177298679380536",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "177298679380536",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "183746191944141",
    "target": "184437831918919",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "183746191944141",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "183746191944141",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "183746191944141",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "183746191944141",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "183746191944141",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "183746191944141",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "183746191944141",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "183746191944141",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "183746191944141",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "183746191944141",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "183746191944141",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "183746191944141",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "183746191944141",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "183746191944141",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "184437831918919",
    "target": "185057848603653",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "184437831918919",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "184437831918919",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "184437831918919",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "184437831918919",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "184437831918919",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "184437831918919",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "184437831918919",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "184437831918919",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "184437831918919",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "184437831918919",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "184437831918919",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "184437831918919",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "184437831918919",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "185057848603653",
    "target": "186398520339807",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "185057848603653",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "185057848603653",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "185057848603653",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "185057848603653",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "185057848603653",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "185057848603653",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "185057848603653",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "185057848603653",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "185057848603653",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "185057848603653",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "185057848603653",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "185057848603653",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "186398520339807",
    "target": "191016717547856",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "186398520339807",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "186398520339807",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "186398520339807",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "186398520339807",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "186398520339807",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "186398520339807",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "186398520339807",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "186398520339807",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "186398520339807",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "186398520339807",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "186398520339807",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "191016717547856",
    "target": "193551650162935",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "191016717547856",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "191016717547856",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "191016717547856",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "191016717547856",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "191016717547856",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "191016717547856",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "191016717547856",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "191016717547856",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "191016717547856",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "191016717547856",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "193551650162935",
    "target": "202241946420080",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "193551650162935",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "193551650162935",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "193551650162935",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "193551650162935",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "193551650162935",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "193551650162935",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "193551650162935",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "193551650162935",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "193551650162935",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "202241946420080",
    "target": "202479872119285",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "202241946420080",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "202241946420080",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "202241946420080",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "202241946420080",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "202241946420080",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "202241946420080",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "202241946420080",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "202241946420080",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "202479872119285",
    "target": "208306596068038",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "202479872119285",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "202479872119285",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "202479872119285",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "202479872119285",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "202479872119285",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "202479872119285",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "202479872119285",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "208306596068038",
    "target": "210065258995833",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "208306596068038",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "208306596068038",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "208306596068038",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "208306596068038",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "208306596068038",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "208306596068038",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "210065258995833",
    "target": "213608749125677",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "210065258995833",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "210065258995833",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "210065258995833",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "210065258995833",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "210065258995833",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "213608749125677",
    "target": "218091124469343",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "213608749125677",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "213608749125677",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "213608749125677",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 1
   },
   {
    "source": "213608749125677",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "218091124469343",
    "target": "230473525633938",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "218091124469343",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "218091124469343",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "218091124469343",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "230473525633938",
    "target": "241154980080838",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "230473525633938",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "230473525633938",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "241154980080838",
    "target": "243541115082460",
-   "value": 1
+   "value": 1,
+   "step": 0
   },
   {
    "source": "241154980080838",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "243541115082460",
    "target": "247348773863561",
-   "value": 1
+   "value": 1,
+   "step": 2
   },
   {
    "source": "135989362083025",
    "target": "79730222460518",
-   "value": 1
+   "value": 1,
+   "step": 5
   },
   {
    "source": "100593930408380",
    "target": "101170763816218",
-   "value": 1
+   "value": 1,
+   "step": 3
   },
   {
    "source": "100593930408380",
    "target": "102979578684955",
-   "value": 1
+   "value": 1,
+   "step": 3
   },
   {
    "source": "100593930408380",
    "target": "109243699678658",
-   "value": 1
+   "value": 1,
+   "step": 3
   },
   {
    "source": "100593930408380",
    "target": "109366219769256",
-   "value": 1
+   "value": 1,
+   "step": 4
   },
   {
    "source": "100593930408380",
    "target": "135989362083025",
-   "value": 1
+   "value": 1,
+   "step": 3
   },
   {
    "source": "101170763816218",
    "target": "102979578684955",
-   "value": 1
+   "value": 1,
+   "step": 3
   },
   {
    "source": "101170763816218",
    "target": "109243699678658",
-   "value": 1
+   "value": 1,
+   "step": 3
   },
   {
    "source": "101170763816218",
    "target": "109366219769256",
-   "value": 1
+   "value": 1,
+   "step": 4
   },
   {
    "source": "101170763816218",
    "target": "135989362083025",
-   "value": 1
+   "value": 1,
+   "step": 3
   },
   {
    "source": "102979578684955",
    "target": "109243699678658",
-   "value": 1
+   "value": 1,
+   "step": 3
   },
   {
    "source": "102979578684955",
    "target": "109366219769256",
-   "value": 1
+   "value": 1,
+   "step": 4
   },
   {
    "source": "102979578684955",
    "target": "135989362083025",
-   "value": 1
+   "value": 1,
+   "step": 3
   },
   {
    "source": "109243699678658",
    "target": "109366219769256",
-   "value": 1
+   "value": 1,
+   "step": 4
   },
   {
    "source": "109243699678658",
    "target": "135989362083025",
-   "value": 1
+   "value": 1,
+   "step": 3
   },
   {
    "source": "109366219769256",
    "target": "135989362083025",
-   "value": 1
+   "value": 1,
+   "step": 4
   },
   {
    "source": "64068691909361",
    "target": "80174499202860",
-   "value": 1
+   "value": 1,
+   "step": 13
   },
   {
    "source": "104825346299921",
    "target": "64068691909361",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "105402052851469",
    "target": "19961417474588",
-   "value": 1
+   "value": 1,
+   "step": 11
   },
   {
    "source": "173237934121278",
    "target": "176027366054843",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "173237934121278",
    "target": "222385565357635",
-   "value": 1
+   "value": 1,
+   "step": 13
   },
   {
    "source": "173237934121278",
    "target": "258796999337945",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "176027366054843",
    "target": "222385565357635",
-   "value": 1
+   "value": 1,
+   "step": 13
   },
   {
    "source": "176027366054843",
    "target": "258796999337945",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "222385565357635",
    "target": "258796999337945",
-   "value": 2
+   "value": 2,
+   "step": 13
   },
   {
    "source": "104825346299921",
    "target": "176027366054843",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "104825346299921",
    "target": "19961417474588",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "176027366054843",
    "target": "19961417474588",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "103388303055668",
    "target": "105402052851469",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "103388303055668",
    "target": "113400267972364",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "105402052851469",
    "target": "113400267972364",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "14720556820566",
    "target": "229153196356480",
-   "value": 2
+   "value": 2,
+   "step": 8
   },
   {
    "source": "167732088458076",
    "target": "58603478692340",
-   "value": 1
+   "value": 1,
+   "step": 10
   },
   {
    "source": "51854123476106",
    "target": "58603478692340",
-   "value": 1
+   "value": 1,
+   "step": 10
   },
   {
    "source": "152084212203614",
    "target": "167732088458076",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "14720556820566",
    "target": "51854123476106",
-   "value": 1
+   "value": 1,
+   "step": 8
   },
   {
    "source": "229153196356480",
    "target": "51854123476106",
-   "value": 1
+   "value": 1,
+   "step": 8
   },
   {
    "source": "120687505148305",
    "target": "149776038850800",
-   "value": 1
+   "value": 1,
+   "step": 11
   },
   {
    "source": "120687505148305",
    "target": "50802281575610",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "120687505148305",
    "target": "52501701678707",
-   "value": 2
+   "value": 2,
+   "step": 12
   },
   {
    "source": "149776038850800",
    "target": "50802281575610",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "149776038850800",
    "target": "52501701678707",
-   "value": 2
+   "value": 2,
+   "step": 12
   },
   {
    "source": "50802281575610",
    "target": "52501701678707",
-   "value": 2
+   "value": 2,
+   "step": 12
   },
   {
    "source": "120687505148305",
    "target": "203895222473773",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "203895222473773",
    "target": "52501701678707",
-   "value": 2
+   "value": 2,
+   "step": 12
   },
   {
    "source": "150401451951404",
    "target": "203895222473773",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "150401451951404",
    "target": "50802281575610",
-   "value": 1
+   "value": 1,
+   "step": 11
   },
   {
    "source": "150401451951404",
    "target": "52501701678707",
-   "value": 1
+   "value": 1,
+   "step": 12
   },
   {
    "source": "203895222473773",
    "target": "50802281575610",
-   "value": 1
+   "value": 1,
+   "step": 12
   }
  ],
  "categories": [
@@ -2909,5 +3453,80 @@
   2,
   3,
   4
- ]
+ ],
+ "timeline": {
+  "steps": [
+   {
+    "label": "2026-09-28",
+    "nodes": 24,
+    "edges": 276
+   },
+   {
+    "label": "2026-09-29",
+    "nodes": 29,
+    "edges": 378
+   },
+   {
+    "label": "2026-09-30",
+    "nodes": 31,
+    "edges": 435
+   },
+   {
+    "label": "2026-12-09",
+    "nodes": 36,
+    "edges": 445
+   },
+   {
+    "label": "2026-12-10",
+    "nodes": 37,
+    "edges": 450
+   },
+   {
+    "label": "2026-12-11",
+    "nodes": 37,
+    "edges": 451
+   },
+   {
+    "label": "2026-12-12",
+    "nodes": 38,
+    "edges": 451
+   },
+   {
+    "label": "2026-12-13 02",
+    "nodes": 40,
+    "edges": 451
+   },
+   {
+    "label": "2026-12-13 03",
+    "nodes": 43,
+    "edges": 454
+   },
+   {
+    "label": "2026-12-13 08",
+    "nodes": 45,
+    "edges": 454
+   },
+   {
+    "label": "2026-12-13 09",
+    "nodes": 47,
+    "edges": 456
+   },
+   {
+    "label": "2026-12-13 10",
+    "nodes": 51,
+    "edges": 459
+   },
+   {
+    "label": "2026-12-13 11",
+    "nodes": 59,
+    "edges": 480
+   },
+   {
+    "label": "2026-12-13 12",
+    "nodes": 60,
+    "edges": 484
+   }
+  ],
+  "max_date": "2026-12-13"
+ }
 }

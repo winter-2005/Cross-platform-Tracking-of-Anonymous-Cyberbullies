@@ -56,7 +56,7 @@ def main():
     try:
         if wait_ready(base + "/api/funnel"):
             print("就绪，打开研判台")
-            webbrowser.open(base + "/analysis.html")
+            webbrowser.open(base + "/home.html")
         else:
             print("后端启动超时，请查看日志")
         proc.wait()

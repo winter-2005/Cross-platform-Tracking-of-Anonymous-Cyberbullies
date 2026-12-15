@@ -61,6 +61,8 @@ def export_graph(top_n=60):
     by_thread = {}
     name = {}
     posts = {}
+    first_of = {}
+    thread_first = {}
     for r in rows:
         uid = r.get("author_uid")
         if not uid:
@@ -68,13 +70,24 @@ def export_graph(top_n=60):
         name[uid] = r.get("author_name") or uid
         posts[uid] = posts.get(uid, 0) + 1
         by_thread.setdefault(r["tid"], set()).add(uid)
+        t = r.get("created_at") or ""
+        if t:
+            if uid not in first_of or t < first_of[uid]:
+                first_of[uid] = t
+            k2 = (r["tid"], uid)
+            if k2 not in thread_first or t < thread_first[k2]:
+                thread_first[k2] = t
 
     edges = {}
+    edge_first = {}
     for tid, users in by_thread.items():
         users = sorted(users)[:30]
         for a, b in combinations(users, 2):
             k = tuple(sorted((a, b)))
             edges[k] = edges.get(k, 0) + 1
+            et = max(thread_first.get((tid, a), ""), thread_first.get((tid, b), ""))
+            if et and (k not in edge_first or et < edge_first[k]):
+                edge_first[k] = et
 
     weight = {}
     for (a, b), w in edges.items():
@@ -92,18 +105,48 @@ def export_graph(top_n=60):
         for i, c in enumerate(nx.algorithms.community.louvain_communities(G, weight="weight", seed=42)):
             for u in c:
                 comm[u] = i
+
+    # ---- 时间轴（F11 回放）：按首现时间分桶。批次当天按小时，更早的按天 ----
     order = sorted(keep, key=lambda u: (-weight[u], u))
+    max_date = max(first_of.values())[:10] if first_of else ""
+
+    def bucket(t):
+        if not t:
+            return "未知"
+        return t[:13] if t[:10] == max_date else t[:10]
+
+    n_bucket = {u: bucket(first_of.get(u, "")) for u in keep}
+    l_bucket = {}
+    for (a, b), w in edges.items():
+        if a in keep and b in keep:
+            et = edge_first.get((a, b)) or max(first_of.get(a, ""), first_of.get(b, ""))
+            l_bucket[(a, b)] = bucket(et)
+    labels = sorted(set(n_bucket.values()) | set(l_bucket.values()))
+    idx = {b: i for i, b in enumerate(labels)}
+    node_step = {u: idx[n_bucket[u]] for u in keep}
+    link_step = {k: max(idx[l_bucket[k]], node_step[k[0]], node_step[k[1]]) for k in l_bucket}
+    steps = []
+    for i, lab in enumerate(labels):
+        steps.append({
+            "label": lab,
+            "nodes": sum(1 for u in keep if node_step[u] <= i),
+            "edges": sum(1 for k in l_bucket if link_step[k] <= i),
+        })
+
     nodes = [{
         "id": u, "name": "用户" + u[-4:], "posts": posts[u], "value": weight[u],
         "symbolSize": max(9, min(26, 7 + weight[u] ** 0.45 * 1.6)),
-        "category": comm.get(u, 0),
+        "category": comm.get(u, 0), "step": node_step[u],
     } for u in order]
-    links = [{"source": a, "target": b, "value": w}
+    links = [{"source": a, "target": b, "value": w, "step": link_step[(a, b)]}
              for (a, b), w in edges.items() if a in keep and b in keep]
     cats = sorted({n["category"] for n in nodes})
-    json.dump({"nodes": nodes, "links": links, "categories": cats},
+    json.dump({"nodes": nodes, "links": links, "categories": cats,
+               "timeline": {"steps": steps, "max_date": max_date}},
               open(f"{OUT_DIR}/graph.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("graph:", len(nodes), "nodes", len(links), "links")
+    print("graph:", len(nodes), "nodes", len(links), "links | 时间轴", len(steps), "步")
+    for st in steps:
+        print("   ", st["label"], st["nodes"], "节点", st["edges"], "边")
 
 
 def export_funnel():
