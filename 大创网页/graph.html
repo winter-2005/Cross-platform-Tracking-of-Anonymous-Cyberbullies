@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>账号网络 · 跨平台匿名网暴监测</title>
+<link rel="stylesheet" href="./assets/v2.css">
+<script src="./assets/nav.js"></script>
+<style>
+  /* 图谱页专用（共享 token 来自 base.css，使用同一套可读色板） */
+  .graph-wrap { position: relative; }
+  #graph { width: 100%; height: 500px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--text-3); }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .prof-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .prof-head b { font-size: 16px; }
+  .prof-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
+  .prof-grid .cell { border: 1px solid var(--line); border-radius: 4px; padding: 7px 9px; background: var(--panel-2); }
+  .prof-grid .cell .n { font-family: var(--mono); font-size: 16px; }
+  .prof-grid .cell .l { font-size: 10.5px; color: var(--text-3); margin-top: 1px; }
+  .prof-row { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 12px; align-items: baseline; }
+  .prof-row:last-child { border-bottom: 0; }
+  .prof-row .k { color: var(--text-3); font-size: 11px; width: 62px; flex: none; }
+  .words { display: flex; flex-wrap: wrap; gap: 5px; }
+  .words .w { font-size: 11px; border: 1px solid var(--line-2); border-radius: 3px; padding: 1px 6px; color: var(--text-2); }
+  .layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .layers .c { border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; background: var(--panel-2); }
+  .layers .c .n { font-family: var(--mono); font-size: 20px; }
+  .layers .c .l { font-size: 10.5px; color: var(--text-3); }
+  .layers .c.core .n { color: var(--red); }
+  .layers .c.relay .n { color: var(--amber); }
+  .tag.lay-core { color: var(--red); border-color: rgba(255,92,92,.45); }
+  .tag.lay-relay { color: var(--amber); border-color: rgba(245,181,68,.45); }
+  .cl-desc { color: var(--text-2); font-size: 11.5px; line-height: 1.5; }
+  .ac-card { border: 1px solid var(--line); border-left: 2px solid var(--amber); border-radius: 4px; padding: 9px 11px; background: var(--panel-2); margin-bottom: 8px; }
+  .ac-card .who { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+  .ac-card .meta { font-family: var(--mono); font-size: 10.5px; color: var(--text-3); margin-top: 4px; }
+  .lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .lang-grid .c { border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; background: var(--panel-2); }
+  .lang-grid .c .n { font-family: var(--mono); font-size: 19px; }
+  .lang-grid .c .l { font-size: 10.5px; color: var(--text-3); }
+  @media (max-width: 720px) { #graph { height: 360px; } .prof-grid, .layers, .lang-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div><div class="bname">网暴监测台</div><div class="bsub">OBSERVER</div></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="主导航"></nav>
+    <div class="foot">
+      <div><span class="dot"></span>本地数据</div>
+      <div>虎扑 1,846 条</div>
+      <div>微博 243 条</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumbs">OBSERVER / NETWORK</div>
+        <h1>账号网络</h1>
+      </div>
+      <div class="right">
+        <span class="chip ok">同帖共现</span>
+        <span class="chip" id="g-count">—</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid">
+        <section class="panel span8">
+          <div class="head"><h2>账号共现网络</h2><span class="n" id="g-n"></span>
+            <span class="right">权重前 60 · 按社区着色 · 点击节点看画像</span></div>
+          <div class="body graph-wrap">
+            <div id="graph"></div>
+            <div class="legend" id="g-legend"></div>
+          </div>
+        </section>
+
+        <section class="panel span4">
+          <div class="head"><h2>账号画像</h2><span class="n" id="p-uid"></span></div>
+          <div class="body" id="profile">
+            <div class="mut" style="padding:24px 0">点击左侧节点查看画像</div>
+          </div>
+        </section>
+
+        <section class="panel span7">
+          <div class="head"><h2>协同群体（簇解释）</h2><span class="n" id="c-n"></span>
+            <span class="right">≥5 人社区 · 说明结构聚集原因</span></div>
+          <div class="body" style="overflow-x:auto">
+            <table class="t">
+              <thead><tr><th style="width:46px">簇</th><th style="width:44px">人数</th><th style="width:40px">帖</th>
+                <th style="width:40px">命中</th><th style="width:74px">主板块</th><th>说明</th></tr></thead>
+              <tbody id="c-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel span5">
+          <div class="head"><h2>团伙层级</h2><span class="n" id="l-n"></span>
+            <span class="right">k-core + 中介中心性</span></div>
+          <div class="body">
+            <div class="layers" id="layers"></div>
+            <table class="t">
+              <thead><tr><th>账号</th><th style="width:52px">层</th><th style="width:40px">帖</th>
+                <th style="width:40px">度</th><th style="width:58px">中介</th></tr></thead>
+              <tbody id="l-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel span7">
+          <div class="head"><h2>跨平台账号候选</h2><span class="n" id="ac-n"></span>
+            <span class="right">文风 + 昵称 · 仅候选待核</span></div>
+          <div class="body" id="ac"></div>
+        </section>
+
+        <section class="panel span5">
+          <div class="head"><h2>语言变体</h2><span class="n" id="lg-n"></span>
+            <span class="right">只作用词特征，不作地域判定</span></div>
+          <div class="body" id="lang"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./data/bundle.js"></script>
+<script src="./data/echarts.min.js"></script>
+<script>
+const D = window.DATA || {};
+const fmt = n => Number(n || 0).toLocaleString("en-US");
+const G = D.graph || { nodes: [], links: [], categories: [] };
+const gs = D.graphStats || {};
+const clusters = (D.clusters && D.clusters.clusters) || [];
+const groups = D.groups || {};
+const language = D.language || { authors: [] };
+const acc = (D.account_candidates && D.account_candidates.pairs) || [];
+const profiles = D.profiles || [];
+const PMAP = {}; profiles.forEach(p => PMAP[p.uid] = p);
+const LMAP = {}; (language.authors || []).forEach(a => LMAP[a.uid] = a);
+const hits = D.risk || [];
+const HITMAP = {}; hits.forEach(r => { (HITMAP[r.author] = HITMAP[r.author] || []).push(r); });
+
+/* ---------- KPI ---------- */
+const kpis = [
+  ["账号节点", fmt(gs.nodes), "虎扑全域 · 有 uid"],
+  ["共现边", fmt(gs.edges), "同帖共同出现"],
+  ["Louvain 社区", fmt(gs.communities), "≥2 人相连"],
+  ["最大社区", clusters.length ? Math.max(...clusters.map(c => c.size)) : "—", "同帖强关联"],
+  ["画像覆盖", fmt(gs.profiles), "发帖 ≥2 条"],
+];
+document.getElementById("kpis").innerHTML = kpis.map(([k, v, d]) =>
+  `<div class="kpi"><div class="k"><span>${k}</span></div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+document.getElementById("g-count").textContent = `展示 ${G.nodes.length} 节点 / ${G.links.length} 边`;
+
+/* ---------- 图谱 ---------- */
+const PALETTE = ["#4cc2ff", "#f5b544", "#35c98a", "#9d8cff", "#ff5c5c", "#38bdf8", "#fb923c", "#2dd4bf"];
+const el = document.getElementById("graph");
+let chart = null;
+let selected = null;
+
+function pickDefault() {
+  if (!G.nodes.length) return;
+  const top = G.nodes.slice().sort((a, b) => (b.value || 0) - (a.value || 0))[0];
+  selected = top.id;
+  renderProfile(top.id);
+}
+
+function renderProfile(uid) {
+  const p = PMAP[uid] || { uid, name: "用户" + String(uid).slice(-4), posts: 0, threads: 0, boards: {}, top_words: [], neighbors: 0 };
+  const lg = LMAP[uid] || {};
+  const hh = HITMAP[uid] || [];
+  const boards = Object.entries(p.boards || {}).map(([k, v]) => `${k} ×${v}`).join(" · ") || "—";
+  const tags = (lg.tags || []).map(t => `<span class="tag">${t}</span>`).join(" ") || `<span class="mut" style="font-size:11px">无</span>`;
+  document.getElementById("p-uid").textContent = "UID " + uid;
+  document.getElementById("profile").innerHTML = `
+    <div class="prof-head"><b>${p.name || ("用户" + String(uid).slice(-4))}</b>
+      <span class="mut" style="font-size:11px">${p.boards ? Object.keys(p.boards).length : 0} 个板块</span></div>
+    <div class="prof-grid">
+      <div class="cell"><div class="n">${p.posts || 0}</div><div class="l">发帖 / 回复</div></div>
+      <div class="cell"><div class="n">${p.threads || 0}</div><div class="l">涉及帖子</div></div>
+      <div class="cell"><div class="n">${p.neighbors || 0}</div><div class="l">互动邻居</div></div>
+      <div class="cell"><div class="n">${p.peak_hour == null ? "—" : p.peak_hour + " 时"}</div><div class="l">高峰时段</div></div>
+    </div>
+    <div class="prof-row"><span class="k">板块</span><span>${boards}</span></div>
+    <div class="prof-row"><span class="k">平均长度</span><span>${p.avg_len || 0} 字</span></div>
+    <div class="prof-row"><span class="k">高频词</span><span class="words">${
+      (p.top_words || []).slice(0, 8).map(w => `<span class="w">${w}</span>`).join("") || '<span class="mut">—</span>'}</span></div>
+    <div class="prof-row"><span class="k">语言特征</span><span>${tags}
+      <span class="mut" style="font-size:11px"> 句长 ${lg.avg_sentence_len ?? "—"} · 拉丁 ${lg.latin_ratio != null ? (lg.latin_ratio * 100).toFixed(0) + "%" : "—"}</span></span></div>
+    <div class="prof-row"><span class="k">命中</span><span>${
+      hh.length ? hh.map(h => `<span class="tag r1">${(h.labels || []).join("/")}</span> <span class="mut" style="font-size:11px">${h.cri}</span>`).join(" ")
+      : '<span class="mut" style="font-size:11px">模型判定未命中</span>'}</span></div>`;
+}
+
+if (el && G.nodes.length) {
+  chart = echarts.init(el);
+  chart.setOption({
+    tooltip: {
+      backgroundColor: "#121924", borderColor: "#2a3648", textStyle: { color: "#e8eef7", fontSize: 11 },
+      formatter: p => p.dataType === "node"
+        ? `<b>${p.data.name}</b><br>发帖 ${p.data.posts} · 权重 ${p.data.value}`
+        : `共现 ${p.data.value} 次`
+    },
+    series: [{
+      type: "graph", layout: "force", roam: true, draggable: true,
+      categories: PALETTE.map((_, i) => ({ name: "社区 " + i })),
+      data: G.nodes.map(n => ({ ...n, category: n.category || 0,
+        itemStyle: { color: PALETTE[(n.category || 0) % PALETTE.length], opacity: 0.92 } })),
+      links: G.links.map(l => ({ ...l, lineStyle: { color: "rgba(160,180,210,.2)", width: Math.min(1.4, 0.4 + l.value * 0.3) } })),
+      force: { repulsion: 130, edgeLength: [26, 66], gravity: 0.16, friction: 0.18 },
+      label: { show: false },
+      emphasis: { focus: "adjacency", label: { show: true, color: "#fff", fontSize: 10 },
+        itemStyle: { borderColor: "#fff", borderWidth: 1 },
+        lineStyle: { color: "rgba(76,194,255,.6)", width: 1.4 } },
+    }]
+  });
+  chart.on("click", p => {
+    if (p.dataType !== "node") return;
+    selected = p.data.id;
+    renderProfile(selected);
+  });
+  window.addEventListener("resize", () => chart.resize());
+  document.getElementById("g-legend").innerHTML =
+    PALETTE.slice(0, Math.max(1, Math.min(PALETTE.length, G.categories.length))).map((c, i) =>
+      `<span><i style="background:${c}"></i>社区 ${i}</span>`).join("") +
+    `<span>· 节点大小 = 共现权重</span>`;
+  pickDefault();
+} else if (el) {
+  el.innerHTML = '<div class="mut" style="padding:40px 0">暂无图谱数据</div>';
+}
+document.getElementById("g-n").textContent = `${G.nodes.length} 节点 / ${G.links.length} 边 · Louvain`;
+
+/* ---------- 簇解释 ---------- */
+document.getElementById("c-n").textContent = `${clusters.length} 个 ≥5 人社区`;
+document.getElementById("c-rows").innerHTML = clusters.map(c => {
+  const b = Object.entries(c.boards || {}).sort((a, b) => b[1] - a[1])[0];
+  return `<tr>
+    <td class="num mut">${(c.cluster || "").replace("簇", "#")}</td>
+    <td class="num">${c.size}</td>
+    <td class="num">${c.posts}</td>
+    <td class="num ${c.hits ? "cri" : "mut"}">${c.hits}</td>
+    <td class="mut" style="font-size:11px">${b ? b[0] : "—"}</td>
+    <td><div class="cl-desc">${(c.desc || "").slice(0, 74)}${(c.desc || "").length > 74 ? "…" : ""}</div></td>
+  </tr>`;
+}).join("") || `<tr><td colspan="6" class="mut">暂无簇解释，先跑 cluster_explain.py</td></tr>`;
+
+/* ---------- 层级 ---------- */
+const counts = groups.counts || {};
+document.getElementById("l-n").textContent = counts["核心"] != null ? `核心 ${counts["核心"]} · 中转 ${counts["中转"]} · 外围 ${counts["外围"]}` : "—";
+document.getElementById("layers").innerHTML = [
+  ["核心", counts["核心"] ?? "—", "k-core 与加权度 P90", "core"],
+  ["中转", counts["中转"] ?? "—", "中介中心性前 20", "relay"],
+  ["外围", counts["外围"] ?? "—", "其余账号", "edge"],
+].map(([k, v, d, cls]) => `<div class="c ${cls}"><div class="n">${v}</div><div class="l">${k} · ${d}</div></div>`).join("");
+const core = (groups.core || []).slice().sort((a, b) => (b.weighted_degree || 0) - (a.weighted_degree || 0));
+const relay = (groups.relay || []).slice().sort((a, b) => (b.betweenness || 0) - (a.betweenness || 0));
+const lrows = [...core.slice(0, 7).map(x => ({ ...x, _l: "核心" })), ...relay.slice(0, 3).map(x => ({ ...x, _l: "中转" }))];
+document.getElementById("l-rows").innerHTML = lrows.map(x => `<tr>
+  <td>${x.name || ("用户" + String(x.uid).slice(-4))}</td>
+  <td><span class="tag ${x._l === "核心" ? "lay-core" : "lay-relay"}">${x._l}</span></td>
+  <td class="num">${x.posts || 0}</td>
+  <td class="num">${x.degree || 0}</td>
+  <td class="num mut">${(x.betweenness || 0).toFixed(3)}</td>
+</tr>`).join("") || `<tr><td colspan="5" class="mut">暂无层级数据</td></tr>`;
+
+/* ---------- 跨平台候选 ---------- */
+document.getElementById("ac-n").textContent = `${acc.length} 组候选`;
+document.getElementById("ac").innerHTML = (acc.length ? acc.map(p => `
+  <div class="ac-card">
+    <div class="who">
+      <span class="tag">虎扑</span><b>${p.hupu.name}</b><span class="mut">(${p.hupu.posts} 帖)</span>
+      <span class="mut">↔</span>
+      <span class="tag">微博</span><b>${p.weibo.name}</b><span class="mut">(${p.weibo.posts} 帖)</span>
+      <span class="cri" style="margin-left:auto">综合 ${p.score}</span>
+    </div>
+    <div class="meta">文风相似 ${p.style_sim} · 昵称相似 ${p.name_sim}</div>
+    ${(p.reasons && p.reasons.length) ? `<div class="meta">依据：${p.reasons.join(" / ")}</div>` : ""}
+  </div>`).join("") : `<div class="mut">暂无可计算的候选对</div>`) +
+  `<div class="mini" style="margin-top:8px;line-height:1.7">口径：两平台账号体系不互通，本页只输出“文风 + 昵称”的候选与分数；${(D.account_candidates && D.account_candidates.note) || "分数低或为 0 表示没有可靠锚点，不作为同一人结论。"}</div>`;
+
+/* ---------- 语言变体 ---------- */
+const la = language.authors || [];
+const cntTag = t => la.filter(a => (a.tags || []).includes(t)).length;
+document.getElementById("lg-n").textContent = `${la.length} 个账号`;
+const langStats = [
+  ["东北口语", cntTag("东北口语"), "俺 / 咋 / 啥 / 老铁"],
+  ["网络口语", cntTag("网络口语"), "yyds / 破防 / 栓Q"],
+  ["常用表情", cntTag("常用表情"), "含 emoji 表达"],
+];
+document.getElementById("lang").innerHTML = `
+  <div class="lang-grid">${langStats.map(([k, v, d]) =>
+    `<div class="c"><div class="n">${v}</div><div class="l">${k} · ${d}</div></div>`).join("")}</div>
+  <div class="mini" style="margin-top:10px;line-height:1.7">统计维度：繁简倾向、拉丁字符占比、每帖表情数、平均句长、疑问率、方言词命中。仅描述用词习惯，不用于推断籍贯或身份。</div>`;
+</script>
+</body>
+</html>

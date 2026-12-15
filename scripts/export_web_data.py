@@ -7,6 +7,7 @@ import csv
 import json
 import os
 import sys
+import time
 from itertools import combinations
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -70,7 +71,7 @@ def export_graph(top_n=60):
 
     edges = {}
     for tid, users in by_thread.items():
-        users = list(users)[:30]
+        users = sorted(users)[:30]
         for a, b in combinations(users, 2):
             k = tuple(sorted((a, b)))
             edges[k] = edges.get(k, 0) + 1
@@ -126,6 +127,11 @@ def export_bundle():
         "trend": json.load(open(".workbuddy/m05/trend.json", encoding="utf-8")),
         "clusters": json.load(open(".workbuddy/m01/cluster_explain.json", encoding="utf-8")),
         "events": json.load(open(".workbuddy/m07/events_summary.json", encoding="utf-8")),
+        "groups": json.load(open(".workbuddy/m01/groups.json", encoding="utf-8")),
+        "language": json.load(open(".workbuddy/m09/language.json", encoding="utf-8")),
+        "metrics": json.load(open(".workbuddy/m08/metrics_v1.json", encoding="utf-8")),
+        "forecast": json.load(open(".workbuddy/m05/forecast.json", encoding="utf-8")),
+        "account_candidates": json.load(open(".workbuddy/m07/account_candidates.json", encoding="utf-8")),
     }
     try:
         g = json.load(open(".workbuddy/m01/graph_hupu.json", encoding="utf-8"))
@@ -136,6 +142,19 @@ def export_bundle():
         }
     except Exception:
         pass
+    # 报告文件清单（供离线打开时显示）
+    reps = []
+    if os.path.isdir("报告"):
+        for fn in os.listdir("报告"):
+            if fn.lower().endswith(".docx") and not fn.startswith("~$"):
+                st = os.stat(os.path.join("报告", fn))
+                reps.append({
+                    "name": fn, "size_kb": round(st.st_size / 1024, 1),
+                    "mtime": time.strftime("%Y-%m-%d %H:%M", time.localtime(st.st_mtime)),
+                    "url": "/reports/" + fn,
+                })
+    reps.sort(key=lambda x: x["mtime"], reverse=True)
+    data["reports"] = reps
     with open(f"{OUT_DIR}/bundle.js", "w", encoding="utf-8") as f:
         f.write("window.DATA=" + json.dumps(data, ensure_ascii=False) + ";")
     print("bundle ok", os.path.getsize(f"{OUT_DIR}/bundle.js") // 1024, "KB")

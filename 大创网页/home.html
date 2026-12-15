@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>总览 · 跨平台匿名网暴监测</title>
 <link rel="stylesheet" href="./assets/v2.css">
+<script src="./assets/nav.js"></script>
 </head>
 <body>
 <div class="app">
@@ -13,13 +14,7 @@
       <div class="mark" aria-hidden="true"></div>
       <div><div class="bname">网暴监测台</div><div class="bsub">OBSERVER</div></div>
     </div>
-    <nav class="nav" id="nav" aria-label="主导航">
-      <a href="/home.html" class="on"><i></i><span>总览</span></a>
-      <a href="/analysis.html"><i></i><span>研判台</span></a>
-      <span class="todo">图谱 · 重做中</span>
-      <span class="todo">报告 · 重做中</span>
-      <a href="/legal.html"><i></i><span>法条检索</span></a>
-    </nav>
+    <nav class="nav" id="nav" aria-label="主导航"></nav>
     <div class="foot">
       <div><span class="dot"></span>采集在线</div>
       <div id="f-model">QG-0.6B / GLM-4.7</div>
@@ -112,7 +107,7 @@ const clusters = (D.clusters && D.clusters.clusters) || [];
 const events = (D.events && D.events.events) || [];
 const verified = risk.filter(r => r.verified).length;
 
-document.getElementById("f-time").textContent = "更新 2026-12-14 19:5x";
+document.getElementById("f-time").textContent = "更新 2026-12-15 20:16";
 
 // KPI
 const kpis = [

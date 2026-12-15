@@ -1,18 +1,20 @@
-// 统一导航：一处维护，各页共享
+// 统一侧栏导航：与 v2.css 配套，一处维护
 (function () {
-  const items = [
+  var items = [
     ["/home.html", "总览"],
     ["/analysis.html", "研判台"],
-    ["/graph.html", "图谱", true],
-    ["/report.html", "报告", true],
-    ["/legal.html", "法条检索"],
+    ["/graph.html", "图谱"],
+    ["/report.html", "报告"],
+    ["/legal.html", "法条检索"]
   ];
-  const here = location.pathname.toLowerCase().replace(/\/$/, "/home.html");
-  const nav = document.getElementById("nav");
-  if (!nav) return;
-  nav.innerHTML = items.map(([href, label, todo]) =>
-    todo
-      ? `<span class="todo" title="重做中">${label}</span>`
-      : `<a href="${href}" class="${here === href ? "on" : ""}">${label}</a>`
-  ).join("");
+  function render() {
+    var nav = document.getElementById("nav");
+    if (!nav) return;
+    var here = location.pathname.toLowerCase().replace(/\/$/, "/home.html");
+    nav.innerHTML = items.map(function (it) {
+      return '<a href="' + it[0] + '" class="' + (here === it[0] ? "on" : "") + '"><i></i><span>' + it[1] + '</span></a>';
+    }).join("");
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
+  else render();
 })();

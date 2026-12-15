@@ -95,10 +95,12 @@ async def startup_event():
 app.mount("/static", StaticFiles(directory="大创网页"), name="static")
 app.mount("/data", StaticFiles(directory="大创网页/data"), name="data")
 app.mount("/assets", StaticFiles(directory="大创网页/assets"), name="assets")
+if os.path.isdir("报告"):
+    app.mount("/reports", StaticFiles(directory="报告"), name="reports")
 
 @app.get("/")
 async def read_index():
-    return FileResponse("大创网页/index.html")
+    return FileResponse("大创网页/home.html")
 
 @app.get("/index.html")
 async def read_index_explicit():
@@ -116,6 +118,16 @@ async def read_legal():
 @app.get("/analysis.html")
 async def read_analysis():
     return FileResponse("大创网页/analysis.html")
+
+
+@app.get("/graph.html")
+async def read_graph():
+    return FileResponse("大创网页/graph.html")
+
+
+@app.get("/report.html")
+async def read_report_page():
+    return FileResponse("大创网页/report.html")
 
 
 # --- API Endpoints ---
@@ -259,6 +271,46 @@ def get_clusters():
     if not os.path.exists(path):
         return JSONResponse({"error": "先跑 python cluster_explain.py"}, status_code=404)
     return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
+def _report_files():
+    d = "报告"
+    out = []
+    if os.path.isdir(d):
+        for fn in os.listdir(d):
+            if not fn.lower().endswith(".docx") or fn.startswith("~$"):
+                continue
+            fp = os.path.join(d, fn)
+            st = os.stat(fp)
+            out.append({
+                "name": fn,
+                "size_kb": round(st.st_size / 1024, 1),
+                "mtime": datetime.fromtimestamp(st.st_mtime).strftime("%Y-%m-%d %H:%M"),
+                "url": "/reports/" + requests.utils.quote(fn),
+            })
+    out.sort(key=lambda x: x["mtime"], reverse=True)
+    return out
+
+
+@app.get("/api/reports")
+def list_reports():
+    return JSONResponse({"reports": _report_files()})
+
+
+@app.post("/api/report/generate")
+def generate_report():
+    """现场重跑 make_report.py 生成最新 docx；只读本地数据，不调用外部模型。"""
+    try:
+        r = subprocess.run(
+            [sys.executable, "scripts/make_report.py"],
+            cwd=os.path.dirname(os.path.abspath(__file__)) or ".",
+            capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=90,
+        )
+    except Exception as e:
+        return JSONResponse({"error": f"生成失败 {type(e).__name__}"}, status_code=500)
+    if r.returncode != 0:
+        return JSONResponse({"error": (r.stderr or r.stdout or "生成失败")[-300:]}, status_code=500)
+    return JSONResponse({"ok": True, "reports": _report_files(), "log": (r.stdout or "")[-200:]})
 
 
 @app.get("/api/health")

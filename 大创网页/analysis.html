@@ -3,173 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>研判台 · 跨平台网暴监测</title>
-<meta name="description" content="风险榜单、账号关系图谱与筛选漏斗：展示从全量采集到高危命中的过程。">
+<title>研判台 · 跨平台匿名网暴监测</title>
+<meta name="description" content="风险榜单、筛选漏斗、预警待核、现场采集与图片研判。">
+<link rel="stylesheet" href="./assets/v2.css">
+<script src="./assets/nav.js"></script>
 <style>
-  :root { --bg:#0f1223; --card:#151836; --text:#e7e9f7; --muted:#b9bfdf; --accent:#7c5cff; --accent-2:#24d3ee; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
-  * { box-sizing: border-box; }
-  body { margin:0; color:var(--text); background:
-      radial-gradient(1100px 520px at 8% -18%, rgba(124,92,255,.22), transparent),
-      radial-gradient(760px 380px at 92% -12%, rgba(36,211,238,.18), transparent), var(--bg);
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
-  a { color: var(--accent-2); text-decoration: none; }
-  header { position: sticky; top:0; z-index:10; backdrop-filter: blur(10px);
-    background: linear-gradient(180deg, rgba(10,12,24,.92), rgba(10,12,24,.55)); border-bottom:1px solid rgba(255,255,255,.08); }
-  .wrap { max-width:1180px; margin:0 auto; padding:16px 20px; }
-  .brand { display:flex; align-items:center; gap:10px; }
-  .logo { width:26px; height:26px; border-radius:9px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); }
-  .title { font-weight:700; letter-spacing:.2px; }
-  .nav { display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
-  .nav a { padding:7px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.14); color:var(--muted); font-size:13px; }
-  .nav a.active { background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; border-color:transparent; }
-  main { max-width:1180px; margin:0 auto; padding:22px 20px 60px; }
-  .lead { color:var(--muted); max-width:70ch; line-height:1.7; font-size:14px; margin:6px 0 22px; }
-  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-  .kpi { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:16px 18px; }
-  .kpi .n { font-size:30px; font-weight:700; font-variant-numeric:tabular-nums; }
-  .kpi .l { color:var(--muted); font-size:12.5px; margin-top:4px; }
-  .kpi .hint { color:var(--muted); font-size:11.5px; opacity:.72; margin-top:6px; }
-  section { margin-top:28px; }
-  .sec-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px; }
-  h2 { font-size:17px; margin:0; letter-spacing:.2px; }
-  .sec-head span { color:var(--muted); font-size:12.5px; }
-  .panel { background:rgba(255,255,255,.025); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:8px 6px; }
-  #funnel { height:220px; }
-  #graph { height:520px; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid rgba(255,255,255,.07); vertical-align:top; }
-  th { color:var(--muted); font-weight:600; font-size:12px; letter-spacing:.4px; }
-  tr:last-child td { border-bottom:none; }
-  .chip { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; border:1px solid transparent; }
-  .lv-高 { background:rgba(239,68,68,.16); color:#ff8f8f; border-color:rgba(239,68,68,.4); }
-  .lv-中 { background:rgba(245,158,11,.14); color:#ffc670; border-color:rgba(245,158,11,.35); }
-  .lv-低 { background:rgba(34,197,94,.12); color:#7ee2a8; border-color:rgba(34,197,94,.3); }
-  .tag { display:inline-block; padding:1px 7px; margin-right:4px; border-radius:6px; background:rgba(124,92,255,.16); color:#c9bbff; font-size:11.5px; }
-  .cri { font-variant-numeric:tabular-nums; font-weight:700; }
-  .txt { color:var(--muted); line-height:1.55; }
-  .ev { display:block; margin-top:6px; color:#9aa2c8; font-size:12px; border-left:2px solid rgba(124,92,255,.5); padding-left:8px; }
-  .filters { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
-  .filters button { background:rgba(255,255,255,.04); color:var(--muted); border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; }
-  .filters button.on { color:#fff; background:linear-gradient(135deg,var(--accent),var(--accent-2)); border-color:transparent; }
-  .note { margin-top:30px; border:1px dashed rgba(255,255,255,.16); border-radius:14px; padding:16px 18px; color:var(--muted); font-size:13px; line-height:1.75; }
-  .note b { color:var(--text); }
-  @media (max-width: 860px) { .kpis { grid-template-columns:repeat(2,1fr); } #graph { height:400px; } .dual { grid-template-columns:1fr !important; } }
+  /* 研判台页面专用补充（基座为 v2.css） */
+  .filters { display: flex; gap: 6px; }
+  .filters button { background: transparent; color: var(--text-2); border: 1px solid var(--line-2); border-radius: 4px; padding: 3px 10px; font-size: 11.5px; cursor: pointer; font-family: var(--mono); }
+  .filters button.on { color: var(--cyan); border-color: var(--cyan); background: rgba(76,194,255,.08); }
+  .chip.lv-高 { color: var(--red); border-color: rgba(255,92,92,.45); }
+  .chip.lv-中 { color: var(--amber); border-color: rgba(245,181,68,.4); }
+  .chip.lv-低 { color: var(--green); border-color: rgba(53,201,138,.35); }
+  .txt { color: var(--text-2); line-height: 1.55; }
+  .ev { display: inline-block; margin-top: 4px; color: var(--text-3); font-size: 11.5px; border-left: 2px solid var(--line-2); padding-left: 7px; }
+  .tag + .tag { margin-left: 3px; }
+  #funnel { height: 250px; }
+  #graph { height: 420px; }
+  select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line-2); border-radius: 4px; padding: 6px 8px; font-size: 12px; }
+  .up { border: 1px dashed var(--line-2); border-radius: 4px; padding: 18px 20px; cursor: pointer; color: var(--text-2); font-size: 12px; text-align: center; min-width: 150px; display: block; }
+  .up:hover { border-color: var(--cyan); color: var(--text); }
+  .live-row { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+  .live-row:last-child { border-bottom: 0; }
+  .note-p { font-size: 11.5px; color: var(--text-2); line-height: 1.75; }
+  .note-p b { color: var(--text); }
+  .note-p p { margin: 0 0 8px; }
+  @media (max-width: 720px) { #graph { height: 340px; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="brand"><div class="logo"></div><div>
-      <div class="title">研判台</div>
-      <div style="color:var(--muted);font-size:12px">风险榜单 · 账号关系 · 筛选漏斗</div>
-    </div></div>
-    <nav class="nav">
-      <a href="/home.html">Home</a>
-      <a href="/index.html">研究主页</a>
-      <a href="/analysis.html" class="active">研判台</a>
-      <a href="/legal.html">法律咨询</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <div id="offline" style="display:none;margin:0 0 16px;padding:12px 14px;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.1);border-radius:12px;color:#ffc670;font-size:13px">
-    后端未连接：页面里的“现场采集”“图片研判”不可用。运行 <b>start.bat</b>（或 <b>python start.py</b>）后刷新即可。
-  </div>
-  <p class="lead">
-    这一页展示的是<b>真实跑出来的数据</b>：虎扑 8 个板块 1846 条回复，经本地召回层筛出 133 条候选，
-    再由模型判定出 18 条命中，其中 6 条已人工确认。下面的风险分、关系网络都由这些记录直接算得，没有随机数。
-  </p>
-
-  <div class="kpis">
-    <div class="kpi"><div class="n" id="k1">—</div><div class="l">采集回复</div><div class="hint">8 板块 / 64 帖</div></div>
-    <div class="kpi"><div class="n" id="k2">—</div><div class="l">召回候选</div><div class="hint">本地模型，7.2%</div></div>
-    <div class="kpi"><div class="n" id="k3">—</div><div class="l">判定命中</div><div class="hint" id="k3h">R1–R5</div></div>
-    <div class="kpi"><div class="n" id="k4">—</div><div class="l">高危（CRI≥75）</div><div class="hint">含传播热度加权</div></div>
-  </div>
-
-  <section>
-    <div class="sec-head"><h2>筛选漏斗</h2><span>同一套流程跑两批数据</span></div>
-    <div class="panel"><div id="funnel"></div></div>
-  </section>
-
-  <section>
-    <div class="sec-head"><h2>风险榜单</h2><span>按 CRI 排序，点行看证据</span></div>
-    <div class="filters" id="filters">
-      <button data-lv="all" class="on">全部</button>
-      <button data-lv="高">高危</button>
-      <button data-lv="中">中危</button>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div><div class="bname">网暴监测台</div><div class="bsub">OBSERVER</div></div>
     </div>
-    <div class="panel"><table>
-      <thead><tr><th style="width:64px">CRI</th><th style="width:64px">等级</th><th style="width:64px">核验</th><th style="width:96px">类别</th><th>内容</th><th style="width:88px">板块</th></tr></thead>
-      <tbody id="tbody"></tbody>
-    </table></div>
-  </section>
+    <nav class="nav" id="nav" aria-label="主导航"></nav>
+    <div class="foot">
+      <div><span class="dot"></span><span id="f-status">在线</span></div>
+      <div>QG-0.6B / GLM-4.7</div>
+      <div>虎扑 1,846 · 微博 243</div>
+    </div>
+  </aside>
 
-  <section>
-    <div class="sec-head"><h2>账号共现网络</h2><span>1260 个账号 / 11893 条边，下图显示权重前 60（按社区着色）</span></div>
-    <div class="panel"><div id="graph"></div></div>
-    <div id="acct" class="panel" style="padding:14px 16px;margin-top:10px;display:none"></div>
-  </section>
-
-  <section>
-    <div class="sec-head"><h2>预警与待核</h2><span>预警只基于已人工核验的样本</span></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="dual">
-      <div class="panel" style="padding:14px 16px">
-        <div style="font-size:13px;color:#b9bfdf;margin-bottom:8px">已核预警 <span id="al-n" style="color:#7ee2a8"></span></div>
-        <div id="alerts"></div>
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumbs">OBSERVER / CONSOLE</div>
+        <h1>研判台</h1>
       </div>
-      <div class="panel" style="padding:14px 16px">
-        <div style="font-size:13px;color:#b9bfdf;margin-bottom:8px">待核队列 <span id="qu-n" style="color:#ffc670"></span></div>
-        <div id="queue"></div>
+      <div class="right">
+        <span class="chip ok">数据批次 2026-12-14</span>
+        <span class="chip" id="off-chip" style="display:none;color:#f5b544;border-color:rgba(245,181,68,.4)">后端离线</span>
       </div>
     </div>
-  </section>
 
-  <section>
-    <div class="sec-head"><h2>图片研判</h2><span>表情包 / 长截图 → 文字 + 描述 + 线索（需后端）</span></div>
-    <div class="panel" style="padding:14px 16px">
-      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
-        <label for="imgfile" style="display:block;border:1px dashed rgba(255,255,255,.22);border-radius:12px;padding:22px 26px;cursor:pointer;color:#b9bfdf;font-size:13px;text-align:center;min-width:220px">
-          点击选择图片<br><span style="font-size:11.5px;opacity:.7">png / jpg / webp</span>
-          <input id="imgfile" type="file" accept="image/*" style="display:none">
-        </label>
-        <div id="imgprev"></div>
-        <div id="imgres" style="flex:1;min-width:260px"></div>
+    <div class="content">
+      <div id="offline" style="display:none;padding:10px 12px;border:1px solid rgba(245,181,68,.4);background:rgba(245,181,68,.08);border-radius:6px;color:#f5b544;font-size:12px">
+        后端未连接：页面里的「现场采集」「图片研判」不可用。运行 <b>start.bat</b>（或 <b>python start.py</b>）后刷新即可。
+      </div>
+
+      <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+        <div class="kpi"><div class="k"><span>采集回复</span></div><div class="v" id="k1">—</div><div class="d">8 板块 / 64 帖</div></div>
+        <div class="kpi"><div class="k"><span>召回候选</span></div><div class="v" id="k2">—</div><div class="d">本地模型 · 7.2%</div></div>
+        <div class="kpi amber"><div class="k"><span>判定命中</span></div><div class="v" id="k3">—</div><div class="d" id="k3h">R1–R5</div></div>
+        <div class="kpi red"><div class="k"><span>高危（CRI≥75）</span></div><div class="v" id="k4">—</div><div class="d">含传播热度加权</div></div>
+      </div>
+
+      <div class="grid">
+        <section class="panel span8">
+          <div class="head"><h2>风险榜单</h2><span class="n">按 CRI 排序 · 已核在前</span>
+            <div class="right filters" id="filters">
+              <button data-lv="all" class="on">全部</button>
+              <button data-lv="高">高危</button>
+              <button data-lv="中">中危</button>
+            </div></div>
+          <div class="body" style="overflow-x:auto">
+            <table class="t">
+              <thead><tr><th style="width:48px">CRI</th><th style="width:48px">等级</th><th style="width:48px">核验</th>
+                <th style="width:76px">类别</th><th>内容与证据</th><th style="width:64px">板块</th></tr></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel span4">
+          <div class="head"><h2>筛选漏斗</h2><span class="n">两批数据</span></div>
+          <div class="body"><div id="funnel"></div>
+            <div class="mini" style="text-align:center">左：存量库 3014 条 · 右：虎扑 1846 条</div>
+          </div>
+        </section>
+
+        <section class="panel span12">
+          <div class="head"><h2>预警与待核</h2><span class="n">预警只基于已人工核验样本</span>
+            <span class="right">未核判定不冒充警报</span></div>
+          <div class="body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px" class="dual">
+              <div>
+                <div class="mini" style="margin-bottom:6px">已核预警 <span id="al-n"></span></div>
+                <div id="alerts"></div>
+              </div>
+              <div>
+                <div class="mini" style="margin-bottom:6px">待核队列 <span id="qu-n"></span></div>
+                <div id="queue"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel span6">
+          <div class="head"><h2>现场采集</h2><span class="n">只采公开页面 · 不登录 · 不写库</span></div>
+          <div class="body">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <select id="board">
+                <option value="bxj">步行街主干道</option>
+                <option value="yingshi">影视区</option>
+                <option value="all-nba">篮球场</option>
+                <option value="all-soccer">足球场</option>
+              </select>
+              <select id="threads">
+                <option value="1">1 个帖子</option>
+                <option value="2" selected>2 个帖子</option>
+                <option value="3">3 个帖子</option>
+              </select>
+              <button id="go" style="background:var(--cyan);color:#04121a;border:0;border-radius:4px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer">开始采集</button>
+              <span id="stat" class="mini">未运行</span>
+            </div>
+            <div id="live" style="margin-top:10px"></div>
+          </div>
+        </section>
+
+        <section class="panel span6">
+          <div class="head"><h2>图片研判</h2><span class="n">表情包 / 长截图 → 文字 + 描述 + 线索</span></div>
+          <div class="body">
+            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+              <label for="imgfile" class="up">点击选择图片<br><span class="mini">png / jpg / webp</span>
+                <input id="imgfile" type="file" accept="image/*" style="display:none">
+              </label>
+              <div id="imgprev"></div>
+              <div id="imgres" style="flex:1;min-width:220px"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel span8">
+          <div class="head"><h2>账号共现网络</h2><span class="n">权重前 60 · 点击节点看画像</span>
+            <span class="right">单平台（虎扑）· 同帖发言</span></div>
+          <div class="body">
+            <div id="graph"></div>
+            <div id="acct" style="padding:10px 0 0;display:none"></div>
+          </div>
+        </section>
+
+        <section class="panel span4">
+          <div class="head"><h2>口径与限制</h2><span class="n">必须一并说明</span></div>
+          <div class="body note-p">
+            <p><b>风险分</b> CRI = 100 × SI × (0.6 + 0.4 × KD)：SI 由类别与强度决定，KD 由同帖回复热度归一；没有传播数据的条目 KD=0。</p>
+            <p><b>判定链</b> 本地 Qwen3Guard-0.6B 只负责“值不值得看”，不判类别；类别由 LLM 两阶段判定，<b>精确率约 50%</b>。“已核”= 人工确认成立，“待核”= 模型判定尚未确认。</p>
+            <p><b>图谱</b> 单平台账号共现，边 = 同帖发言，不能据此推断跨平台同一人。</p>
+            <p><b>合规</b> 仅用于研究与演示，不针对具体个人；账号名已脱敏（用户 + 尾号），只保留结构与统计特征。</p>
+          </div>
+        </section>
       </div>
     </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><h2>现场采集</h2><span>只采公开页面，不登录、不写库</span></div>
-    <div class="panel" style="padding:14px 16px">
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-        <select id="board" style="background:#151836;color:#e7e9f7;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 10px">
-          <option value="bxj">步行街主干道</option>
-          <option value="yingshi">影视区</option>
-          <option value="all-nba">篮球场</option>
-          <option value="all-soccer">足球场</option>
-        </select>
-        <select id="threads" style="background:#151836;color:#e7e9f7;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 10px">
-          <option value="1">1 个帖子</option>
-          <option value="2" selected>2 个帖子</option>
-          <option value="3">3 个帖子</option>
-        </select>
-        <button id="go" style="background:linear-gradient(135deg,#7c5cff,#24d3ee);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:13px;cursor:pointer">开始采集</button>
-        <span id="stat" style="color:#b9bfdf;font-size:12.5px">未运行</span>
-      </div>
-      <div id="live" style="margin-top:12px"></div>
-    </div>
-  </section>
-
-  <div class="note">
-    <b>口径与限制（必须一并说明）</b><br>
-    1. 风险分 CRI = 100 × SI × (0.6 + 0.4 × KD)：SI 由类别与强度决定，KD 由同帖回复热度归一而来；没有传播数据的条目 KD=0。<br>
-    2. 召回层为本地 Qwen3Guard-0.6B，只负责“值不值得看”，不判定类别；类别由 LLM 两阶段判定，<b>精确率约 50%</b>；榜中“已核”标记表示人工确认成立，“待核”表示模型判定但尚未人工确认。<br>
-    3. 图谱是<b>单平台</b>（虎扑）账号共现，边=同帖发言，不能据此推断跨平台同一人；跨平台关联另做。<br>
-    4. 数据仅用于研究与演示，不针对任何具体个人，图中账号名已脱敏（用户+尾号），仅保留结构与统计特征。
   </div>
-</main>
+</div>
 
 <script src="./data/echarts.min.js"></script>
 <script src="./data/bundle.js"></script>
@@ -189,21 +187,17 @@ const f = echarts.init(document.getElementById('funnel'), null, {renderer:'canva
 f.setOption({
   backgroundColor:'transparent',
   tooltip:{trigger:'item', formatter:p=>`${p.name}<br/>${p.value} 条`},
-  legend:{show:false},
-  color:['#7c5cff','#5b8cff','#24d3ee','#ef4444'],
-  title:[{text:'存量库 3014 → 18', left:'27%', top:4, textAlign:'center', textStyle:{color:'#b9bfdf', fontSize:12, fontWeight:500}},
-         {text:'虎扑 1846 → 18', left:'75%', top:4, textAlign:'center', textStyle:{color:'#b9bfdf', fontSize:12, fontWeight:500}}],
+  color:['#4cc2ff','#2b8fb8','#1d6f96','#ff5c5c'],
   series:[
-    {name:'存量库', type:'funnel', left:'6%', width:'40%', top:40, bottom:10, minSize:'18%',
-     label:{color:'#e7e9f7', fontSize:11, position:'inside', formatter:p=>`${p.name} ${p.value}`},
+    {name:'存量库', type:'funnel', left:'2%', width:'46%', top:8, bottom:6, minSize:'18%',
+     label:{color:'#e8eef7', fontSize:10.5, position:'inside', formatter:p=>`${p.name} ${p.value}`},
      itemStyle:{borderWidth:0},
      data:Object.entries(funnel.db).map(([k,v])=>({name:k,value:v}))},
-    {name:'虎扑', type:'funnel', left:'54%', width:'40%', top:40, bottom:10, minSize:'18%',
-     label:{color:'#e7e9f7', fontSize:11, position:'inside', formatter:p=>`${p.name} ${p.value}`},
+    {name:'虎扑', type:'funnel', left:'52%', width:'46%', top:8, bottom:6, minSize:'18%',
+     label:{color:'#e8eef7', fontSize:10.5, position:'inside', formatter:p=>`${p.name} ${p.value}`},
      itemStyle:{borderWidth:0},
      data:Object.entries(funnel.hupu).map(([k,v])=>({name:k,value:v}))}
-  ],
-  color:['#7c5cff','#5b8cff','#24d3ee','#ef4444']
+  ]
 });
 
 // 表格
@@ -214,14 +208,14 @@ function renderRows(){
                    .slice().sort((a,b)=>(b.verified-a.verified)||(b.cri-a.cri));
   tb.innerHTML = list.map(r=>`
     <tr>
-      <td class="cri">${r.cri.toFixed(1)}</td>
+      <td class="num cri">${r.cri.toFixed(1)}</td>
       <td><span class="chip lv-${r.level}">${r.level}</span></td>
       <td>${r.verified?'<span class="chip lv-低">已核</span>':'<span class="chip lv-中">待核</span>'}</td>
       <td>${r.labels.map(l=>`<span class="tag">${l}</span>`).join('')}</td>
       <td class="txt">${escapeHtml(r.text).slice(0,110)}${r.text.length>110?'…':''}
         ${r.evidence?`<span class="ev">证据：${escapeHtml(r.evidence)}</span>`:''}</td>
-      <td class="txt">${r.board||'—'}</td>
-    </tr>`).join('');
+      <td class="txt mut" style="font-size:11.5px">${r.board||'—'}</td>
+    </tr>`).join('') || '<tr><td colspan="6" class="mut">暂无数据</td></tr>';
 }
 document.getElementById('filters').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
@@ -233,39 +227,41 @@ renderRows();
 
 // 图谱
 const g = echarts.init(document.getElementById('graph'), null, {renderer:'canvas'});
-const palette=['#7c5cff','#24d3ee','#f59e0b','#22c55e','#ec4899','#8b5cf6','#14b8a6'];
+const palette=['#4cc2ff','#f5b544','#35c98a','#9d8cff','#ff5c5c','#38bdf8','#fb923c'];
 g.setOption({
   backgroundColor:'transparent',
-  tooltip:{formatter:p=>p.dataType==='node'
+  tooltip:{backgroundColor:'#121924',borderColor:'#2a3648',textStyle:{color:'#e8eef7',fontSize:11},
+    formatter:p=>p.dataType==='node'
     ? `${p.data.name}<br/>发帖 ${p.data.posts} · 权重 ${p.data.value}`
     : `共同出现 ${p.data.value} 次`},
   series:[{
     type:'graph', layout:'force', roam:true, draggable:true,
     categories:(graph.categories||[0]).map(i=>({name:'社区'+i})),
     data:graph.nodes.map(n=>({...n, category:n.category||0,
-      itemStyle:{color:palette[(n.category||0)%palette.length], opacity:.9}})),
-    links:graph.links.map(l=>({...l, lineStyle:{color:'rgba(185,191,223,.18)', width: Math.min(1.4, .4+l.value*.25)}})),
-    force:{repulsion:110, edgeLength:[28,64], gravity:.18, friction:.15},
+      itemStyle:{color:palette[(n.category||0)%palette.length], opacity:.92}})),
+    links:graph.links.map(l=>({...l, lineStyle:{color:'rgba(160,180,210,.18)', width: Math.min(1.4, .4+l.value*.3)}})),
+    force:{repulsion:130, edgeLength:[26,64], gravity:.16, friction:.18},
     label:{show:false},
-    emphasis:{focus:'adjacency', label:{show:true, color:'#fff', fontSize:11},
-      itemStyle:{borderColor:'#fff', borderWidth:1}, lineStyle:{color:'rgba(36,211,238,.7)', width:1.5}}
+    emphasis:{focus:'adjacency', label:{show:true, color:'#fff', fontSize:10.5},
+      itemStyle:{borderColor:'#fff', borderWidth:1}, lineStyle:{color:'rgba(76,194,255,.65)', width:1.4}}
   }]
 });
 window.addEventListener('resize',()=>{f.resize();g.resize();});
 
-fetch('/api/funnel').then(r=>{ if(!r.ok) throw 0; }).catch(()=>{
-  document.getElementById('offline').style.display='block';
-});
-
-
-
+// 离线检测
+function setOffline(flag){
+  document.getElementById('offline').style.display = flag ? 'block' : 'none';
+  document.getElementById('off-chip').style.display = flag ? 'inline-block' : 'none';
+  document.getElementById('f-status').textContent = flag ? '后端离线' : '在线';
+}
+fetch('/api/funnel').then(r=>{ if(!r.ok) throw 0; }).catch(()=>setOffline(true));
 
 // 图片研判
 const file=document.getElementById('imgfile'), prev=document.getElementById('imgprev'), res=document.getElementById('imgres');
 if(location.protocol==='file:'){ res.innerHTML='<div class="txt">静态打开不可用，请通过后端访问。</div>'; file.disabled=true; }
 file?.addEventListener('change',async()=>{
   const f=file.files[0]; if(!f) return;
-  prev.innerHTML=`<img src="${URL.createObjectURL(f)}" style="max-width:260px;border-radius:10px;border:1px solid rgba(255,255,255,.12)">`;
+  prev.innerHTML=`<img src="${URL.createObjectURL(f)}" style="max-width:200px;border-radius:4px;border:1px solid var(--line-2)">`;
   res.innerHTML='<div class="txt">识别中…（限流时可能需要一两分钟）</div>';
   const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f);});
   const t0=performance.now();
@@ -279,7 +275,7 @@ file?.addEventListener('change',async()=>{
       ? `<span class="chip lv-中">${c}</span>`
       : `<span class="chip lv-中" title="${(c.quote||'').replace(/"/g,'')}">${c.type}</span>`).join(' ') || '<span class="txt">未发现明确线索</span>';
     res.innerHTML=`
-      <div class="txt" style="margin-bottom:6px"><b style="color:#e7e9f7">描述</b>：${p.desc||'—'}</div>
+      <div class="txt" style="margin-bottom:6px"><b style="color:var(--text)">描述</b>：${p.desc||'—'}</div>
       <div style="margin:8px 0">${cues}</div>
       <details style="margin-top:6px"><summary class="txt" style="cursor:pointer">OCR 全文（可能有错字）</summary>
         <div class="txt" style="max-height:160px;overflow:auto;white-space:pre-wrap;margin-top:6px;font-size:12px">${(p.text||'').replace(/[<>&]/g,'')}</div>
@@ -290,21 +286,21 @@ file?.addEventListener('change',async()=>{
 
 // 预警与待核
 const AL={红:'lv-高',橙:'lv-中',黄:'lv-低'};
-document.getElementById('al-n').textContent = `(${D.alerts.length})`;
-document.getElementById('qu-n').textContent = `(${D.queue.length})`;
-document.getElementById('alerts').innerHTML = D.alerts.map(a=>`
-  <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+document.getElementById('al-n').textContent = `(${(D.alerts||[]).length})`;
+document.getElementById('qu-n').textContent = `(${(D.queue||[]).length})`;
+document.getElementById('alerts').innerHTML = (D.alerts||[]).map(a=>`
+  <div style="padding:7px 0;border-bottom:1px solid var(--line)">
     <span class="chip ${AL[a.level]||'lv-低'}">${a.level}</span>
-    <b style="font-size:13px">${a.name}</b>
-    <span class="txt" style="font-size:12px"> · 命中${a.hit_count} · 最高${a.max_cri} · ${Object.keys(a.boards||{}).join('/')}</span>
-    <div class="txt" style="font-size:12px;margin-top:3px">${(a.sample||'').slice(0,52)}…</div>
+    <b style="font-size:12.5px">${a.name}</b>
+    <span class="txt" style="font-size:11.5px"> · 命中${a.hit_count} · 最高${a.max_cri} · ${Object.keys(a.boards||{}).join('/')}</span>
+    <div class="txt" style="font-size:11.5px;margin-top:3px">${(a.sample||'').slice(0,52)}…</div>
   </div>`).join('') || '<div class="txt">暂无已核预警</div>';
-document.getElementById('queue').innerHTML = D.queue.map(q=>`
-  <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+document.getElementById('queue').innerHTML = (D.queue||[]).map(q=>`
+  <div style="padding:7px 0;border-bottom:1px solid var(--line)">
     <span class="chip lv-中">待核</span>
-    <b style="font-size:13px">${q.name}</b>
-    <span class="txt" style="font-size:12px"> · ${q.count} 条 · 最高 ${q.max_cri}</span>
-    <div class="txt" style="font-size:12px;margin-top:3px">${(q.sample||'').slice(0,52)}…</div>
+    <b style="font-size:12.5px">${q.name}</b>
+    <span class="txt" style="font-size:11.5px"> · ${q.count} 条 · 最高 ${q.max_cri}</span>
+    <div class="txt" style="font-size:11.5px;margin-top:3px">${(q.sample||'').slice(0,52)}…</div>
   </div>`).join('') || '<div class="txt">队列为空</div>';
 
 // 点击图谱节点看画像
@@ -316,13 +312,13 @@ g.on('click', p=>{
   if(!x){ acct.style.display='block'; acct.innerHTML='<div class="txt">该账号发帖数不足 2 条，未生成画像。</div>'; return; }
   acct.style.display='block';
   acct.innerHTML=`
-    <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:baseline">
-      <div><b style="font-size:15px">${x.name}</b><span class="txt" style="font-size:12px"> · UID ${x.uid}</span></div>
-      <div class="txt" style="font-size:12.5px">发帖 ${x.posts} · 涉及帖子 ${x.threads} · 邻居 ${x.neighbors}</div>
-      <div class="txt" style="font-size:12.5px">活跃时段 ${x.peak_hour===null?'—':x.peak_hour+' 时'} · 平均长度 ${x.avg_len}</div>
-      <div class="txt" style="font-size:12.5px">已核命中 ${x.verified_count} / 判定 ${x.hit_count}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:baseline">
+      <div><b style="font-size:14px">${x.name}</b><span class="txt" style="font-size:11.5px"> · UID ${x.uid}</span></div>
+      <div class="txt" style="font-size:12px">发帖 ${x.posts} · 涉及帖子 ${x.threads} · 邻居 ${x.neighbors}</div>
+      <div class="txt" style="font-size:12px">活跃时段 ${x.peak_hour===null?'—':x.peak_hour+' 时'} · 平均长度 ${x.avg_len}</div>
+      <div class="txt" style="font-size:12px">已核命中 ${x.verified_count} / 判定 ${x.hit_count}</div>
     </div>
-    <div style="margin-top:8px" class="txt">
+    <div style="margin-top:7px" class="txt">
       板块：${Object.entries(x.boards).map(([k,v])=>k+' '+v).join(' · ')}<br>
       高频词：${(x.top_words||[]).join(' / ')||'—'}
     </div>`;
@@ -344,12 +340,12 @@ go?.addEventListener('click',async()=>{
     const d=await r.json();
     if(!r.ok||d.error){ stat.textContent='失败：'+(d.error||r.status); return; }
     const sec=((performance.now()-t0)/1000).toFixed(1);
-    stat.textContent=`采到 ${d.collected} 条 / 候选 ${d.candidates}（${(d.rate*100).toFixed(1)}%） / ${sec}s`;
+    stat.textContent=`采到 ${d.collected} 条 / 候选 ${d.candidates}（${(d.rate*100).toFixed(1)}%）/ ${sec}s`;
     live.innerHTML = d.top.map(x=>`
-      <div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+      <div class="live-row">
         <span class="tag">${x.categories.join(' / ')||'—'}</span>
         <span class="txt">${(x.text||'').replace(/[<>&]/g,'')}</span>
-        <span style="color:#6b7390;font-size:11.5px;margin-left:8px">${x.board} · ${x.time||''}</span>
+        <span class="mut" style="font-size:11px;margin-left:6px">${x.board} · ${x.time||''}</span>
       </div>`).join('') || '<div class="txt">本次未发现候选。</div>';
   }catch(e){ stat.textContent='后端未连接：请先运行 start.bat 启动服务，再刷新本页'; }
   finally{ go.disabled=false; }

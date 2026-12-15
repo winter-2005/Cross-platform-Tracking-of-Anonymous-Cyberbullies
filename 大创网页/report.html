@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研判报告 · 跨平台匿名网暴监测</title>
+<link rel="stylesheet" href="./assets/v2.css">
+<script src="./assets/nav.js"></script>
+<style>
+  .rep { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .rep:last-child { border-bottom: 0; }
+  .rep .fn { font-size: 12.5px; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rep .sm { font-family: var(--mono); font-size: 10.5px; color: var(--text-3); white-space: nowrap; }
+  .btn { background: var(--cyan); color: #04121a; border: 0; border-radius: 4px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--cyan); border: 1px solid rgba(76,194,255,.45); font-weight: 500; }
+  .btn.ghost:hover { background: rgba(76,194,255,.1); }
+  .rep-actions { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .mtx td.m, .mtx th.m { text-align: right; }
+  .struct { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; font-size: 12px; color: var(--text-2); }
+  .struct div { padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .struct span { font-family: var(--mono); font-size: 10.5px; color: var(--text-3); margin-right: 8px; }
+  .evt { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; align-items: baseline; }
+  .evt:last-child { border-bottom: 0; }
+  .evt .h { font-family: var(--mono); font-size: 11px; color: var(--text-2); }
+  .evt .p { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
+  .evt-head { font-size: 10.5px; color: var(--text-3); border-bottom: 1px solid var(--line-2); padding-bottom: 5px; }
+  @media (max-width: 720px) { .struct { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div><div class="bname">网暴监测台</div><div class="bsub">OBSERVER</div></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="主导航"></nav>
+    <div class="foot">
+      <div><span class="dot"></span>本地数据</div>
+      <div>虎扑 1,846 条</div>
+      <div>微博 243 条</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumbs">OBSERVER / REPORT</div>
+        <h1>研判报告</h1>
+      </div>
+      <div class="right">
+        <span class="chip ok" id="m-ver">指标冻结 —</span>
+        <span class="chip" id="rep-n">报告 —</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="grid">
+        <section class="panel span8">
+          <div class="head"><h2>报告文件</h2><span class="n" id="rn"></span>
+            <span class="right">docx · 数字全部从结果文件读取</span></div>
+          <div class="body">
+            <div class="rep-actions">
+              <button class="btn" id="gen">重新生成最新报告</button>
+              <span class="mini" id="gen-state">按当前结果数据重跑归档脚本（约数秒，不调用外部模型）</span>
+            </div>
+            <div id="reps"></div>
+          </div>
+        </section>
+
+        <section class="panel span4">
+          <div class="head"><h2>指标冻结</h2><span class="n" id="mv"></span>
+            <span class="right">同一批 60 条金标</span></div>
+          <div class="body">
+            <div class="mini" style="line-height:1.8;margin-bottom:8px" id="mmeta"></div>
+            <table class="t mtx">
+              <thead><tr><th>模型</th><th class="m">阳性</th><th class="m">精确</th><th class="m">召回</th><th class="m">F1</th><th class="m">误报率</th></tr></thead>
+              <tbody id="mrows"></tbody>
+            </table>
+            <div class="mini" style="margin-top:8px;line-height:1.7">金标正例仅 2 条，精确率/召回置信区间宽；稳定结论是 BERT 误报率不可接受、召回层把误报压到个位数。</div>
+          </div>
+        </section>
+
+        <section class="panel span7">
+          <div class="head"><h2>跨平台事件对照</h2><span class="n" id="ev-n"></span>
+            <span class="right">虎扑 vs 微博 · 逐事件标注</span></div>
+          <div class="body">
+            <div class="evt evt-head"><span>事件</span><span>虎扑（命中 / 候选）</span><span>微博（命中 / 候选）</span></div>
+            <div id="evts"></div>
+            <div class="mini" style="margin-top:8px">候选来自召回层；命中为两阶段模型判定，微博侧多为新闻转述，存在误判。</div>
+          </div>
+        </section>
+
+        <section class="panel span5">
+          <div class="head"><h2>报告结构</h2><span class="n">6 章 · 9 表</span></div>
+          <div class="body">
+            <div class="struct">
+              <div><span>一</span>摘要</div>
+              <div><span>二</span>数据与方法</div>
+              <div><span>三</span>结果（漏斗/类别/高危/网络）</div>
+              <div><span>3.5</span>微博样本与跨平台对照</div>
+              <div><span>3.6</span>指标冻结 v1</div>
+              <div><span>3.7</span>协同群体（结构解释）</div>
+              <div><span>四</span>典型样本</div>
+              <div><span>五</span>局限与改进</div>
+              <div><span>六</span>下一步</div>
+              <div><span>—</span>附录：模型与口径</div>
+            </div>
+            <div class="mini" style="margin-top:9px;line-height:1.7">报告里每一处数字都由 <code>scripts/make_report.py</code> 从结果文件读取生成，无手填；修改阈值须另立指标版本。</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./data/bundle.js"></script>
+<script>
+const D = window.DATA || {};
+const reports = D.reports || [];
+const metrics = D.metrics || {};
+const events = (D.events && D.events.events) || [];
+const offline = location.protocol === "file:";
+
+function esc(s) { return String(s == null ? "" : s).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c])); }
+
+/* ---------- 报告列表 ---------- */
+function renderReports(list) {
+  document.getElementById("rn").textContent = `${list.length} 份`;
+  document.getElementById("rep-n").textContent = `报告 ${list.length} 份`;
+  document.getElementById("reps").innerHTML = list.length ? list.map(r => `
+    <div class="rep">
+      <span class="tag ok">DOCX</span>
+      <span class="fn" title="${esc(r.name)}">${esc(r.name)}</span>
+      <span class="sm">${r.size_kb} KB</span>
+      <span class="sm">${esc(r.mtime || "")}</span>
+      <a class="btn ghost" href="${esc(r.url)}" target="_blank" rel="noopener">下载</a>
+    </div>`).join("")
+    : '<div class="mut">暂无报告文件，点上方按钮生成</div>';
+}
+renderReports(reports);
+if (!offline) {
+  fetch("/api/reports").then(x => x.ok ? x.json() : null).then(d => {
+    if (d && d.reports) renderReports(d.reports);
+  }).catch(() => {});
+}
+
+const gen = document.getElementById("gen");
+const state = document.getElementById("gen-state");
+if (offline) {
+  gen.disabled = true;
+  state.textContent = "静态打开不可用：请用 start.bat 启动后访问本页再生成（下载链接也需要后端）。";
+} else {
+  gen.addEventListener("click", async () => {
+    gen.disabled = true;
+    state.textContent = "生成中…";
+    try {
+      const r = await fetch("/api/report/generate", { method: "POST" });
+      const d = await r.json();
+      if (!r.ok || d.error) { state.textContent = "失败：" + (d.error || r.status); return; }
+      renderReports(d.reports || []);
+      state.textContent = "已重新生成，列表已刷新。";
+    } catch (e) {
+      state.textContent = "后端未连接：请先运行 start.bat 后刷新本页。";
+    } finally { gen.disabled = false; }
+  });
+}
+
+/* ---------- 指标冻结 ---------- */
+const b = metrics.bert || {}, q = metrics.qwen3guard_recall || {};
+document.getElementById("m-ver").textContent = "指标冻结 " + (metrics.version || "—");
+document.getElementById("mv").textContent = (metrics.version || "—") + " · " + (metrics.date || "");
+const dd = metrics.data || {};
+document.getElementById("mmeta").innerHTML =
+  `金标 ${dd.gold_n ?? "—"} 条 · 正例 ${dd.positives ?? "—"} 条<br>` +
+  `数据指纹 ${esc(dd.sha256_16 || "—")}（改样本必须升版本）`;
+const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
+document.getElementById("mrows").innerHTML = [
+  ["自训 BERT", b], ["Qwen3Guard 召回", q],
+].map(([name, x]) => `<tr>
+  <td>${name}</td>
+  <td class="num m">${x.positive ?? "—"}</td>
+  <td class="num m">${pct(x.precision)}</td>
+  <td class="num m">${pct(x.recall)}</td>
+  <td class="num m">${x.f1 != null ? x.f1.toFixed(3) : "—"}</td>
+  <td class="num m ${(x.fpr || 0) >= 0.3 ? "cri" : ""}">${pct(x.fpr)}</td>
+</tr>`).join("");
+
+/* ---------- 事件对照 ---------- */
+document.getElementById("ev-n").textContent = `${events.length} 个事件`;
+document.getElementById("evts").innerHTML = events.length ? events.map(e => {
+  const hp = (e.platforms && e.platforms.hupu) || {};
+  const wb = (e.platforms && e.platforms.weibo) || {};
+  const f = (x) => `${x.hits || 0} / ${x.candidates || 0}` + (x.expected && x.expected !== x.candidates ? `<span class="p"> (应 ${x.expected})</span>` : "");
+  return `<div class="evt">
+    <span>${esc(e.event)}</span>
+    <span class="h">${f(hp)}</span>
+    <span class="h">${f(wb)}</span>
+  </div>`;
+}).join("") : '<div class="mut">暂无事件对照数据</div>';
+</script>
+</body>
+</html>
