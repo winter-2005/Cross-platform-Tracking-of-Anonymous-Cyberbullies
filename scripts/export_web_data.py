@@ -133,6 +133,8 @@ def export_bundle():
         "metrics": json.load(open(".workbuddy/m08/metrics_v1.json", encoding="utf-8")),
         "forecast": json.load(open(".workbuddy/m05/forecast.json", encoding="utf-8")),
         "account_candidates": json.load(open(".workbuddy/m07/account_candidates.json", encoding="utf-8")),
+        "political": json.load(open(".workbuddy/m08/political.json", encoding="utf-8")),
+        "location": json.load(open(".workbuddy/m09/loc_evidence.json", encoding="utf-8")),
     }
     try:
         g = json.load(open(".workbuddy/m01/graph_hupu.json", encoding="utf-8"))

@@ -3,6 +3,7 @@
   var items = [
     ["/home.html", "总览"],
     ["/analysis.html", "研判台"],
+    ["/political.html", "涉政频道"],
     ["/graph.html", "图谱"],
     ["/report.html", "报告"],
     ["/legal.html", "法条检索"]

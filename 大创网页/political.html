@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>涉政频道 · 跨平台匿名网暴监测</title>
+<link rel="stylesheet" href="./assets/v2.css">
+<script src="./assets/nav.js"></script>
+<style>
+  .p-table td.n, .p-table th.n { text-align: right; font-family: var(--mono); }
+  .p-card { border: 1px solid var(--line); border-left: 2px solid var(--amber); border-radius: 4px; padding: 8px 10px; background: var(--panel-2); margin-bottom: 8px; }
+  .p-card.viol { border-left-color: var(--red); }
+  .p-card .top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; }
+  .p-card .tx { margin-top: 4px; color: var(--text-2); font-size: 12px; line-height: 1.55; }
+  .p-card .meta { margin-top: 4px; font-family: var(--mono); font-size: 10.5px; color: var(--text-3); }
+  .m-list { display: grid; gap: 8px; }
+  .m-item { border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; background: var(--panel-2); }
+  .m-item .k { font-size: 11px; color: var(--text-3); }
+  .m-item .v { font-family: var(--mono); font-size: 16px; margin-top: 2px; }
+  .m-item .note { font-size: 11px; color: var(--text-2); margin-top: 3px; line-height: 1.55; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div><div class="bname">网暴监测台</div><div class="bsub">OBSERVER</div></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="主导航"></nav>
+    <div class="foot">
+      <div><span class="dot"></span>涉政单列</div>
+      <div>不混入违法标签</div>
+      <div>不进 CRI 加权</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumbs">OBSERVER / POLITICAL</div>
+        <h1>涉政频道</h1>
+      </div>
+      <div class="right">
+        <span class="chip warn" id="p-total">涉政 —</span>
+        <span class="chip" id="p-src">来源 —</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid">
+        <section class="panel span12">
+          <div class="head"><h2>分来源统计</h2><span class="n">涉政与违规分开报</span>
+            <span class="right" id="gen-at"></span></div>
+          <div class="body" style="overflow-x:auto">
+            <table class="t p-table">
+              <thead><tr><th>来源</th><th class="n">总量</th><th class="n">涉政</th><th class="n">占比</th>
+                <th class="n">召回候选</th><th class="n">涉政且候选</th><th class="n">抽样复核</th><th class="n">涉政-违法</th></tr></thead>
+              <tbody id="src-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel span7">
+          <div class="head"><h2>涉政-违法</h2><span class="n" id="v-n"></span>
+            <span class="right">判出 R2/R3/R5 的涉政内容</span></div>
+          <div class="body" id="v-list"></div>
+        </section>
+
+        <section class="panel span5">
+          <div class="head"><h2>分流规则与指标</h2><span class="n">口径</span></div>
+          <div class="body">
+            <div class="mini" style="line-height:1.8;margin-bottom:8px">
+              QG 标 Politically Sensitive → 进本频道，不直接当违规、也不丢弃；<br>
+              同一批内容仍过 LLM：判出 <b>R2/R3/R5</b> → 涉政-违法；其余留涉政-观察；<br>
+              涉政内容不参与 CRI 加权，避免“政治观点=网暴”。
+            </div>
+            <div class="m-list" id="metrics"></div>
+          </div>
+        </section>
+
+        <section class="panel span12">
+          <div class="head"><h2>涉政-观察</h2><span class="n" id="w-n"></span>
+            <span class="right">已复核的不构成违法 + 未复核样本</span></div>
+          <div class="body" id="w-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./data/bundle.js"></script>
+<script>
+const D = window.DATA || {};
+const P = D.political || {};
+const S = P.sources || {};
+const M = P.metrics || {};
+const fmt = n => Number(n || 0).toLocaleString("en-US");
+
+document.getElementById("p-total").textContent = `涉政 ${fmt((S.hupu?.political || 0) + (S.weibo?.political || 0))} 条（本地两平台）`;
+document.getElementById("p-src").textContent = `旧库涉政 ${fmt(S.legacy?.political || 0)} 条`;
+document.getElementById("gen-at").textContent = P.generated_at ? `生成 ${P.generated_at}` : "";
+
+const curPol = (S.hupu?.political || 0) + (S.weibo?.political || 0);
+const curTotal = (S.hupu?.total || 0) + (S.weibo?.total || 0);
+const kpis = [
+  ["涉政内容", fmt(curPol), `本地两平台 ${fmt(curTotal)} 条中占比 ${(curPol / Math.max(1, curTotal) * 100).toFixed(1)}%`, "amber"],
+  ["涉政-违法（抽样）", fmt(M.sample_violation), `复核 ${fmt(M.sample_reviewed)} 条涉政`, "red"],
+  ["抽样违法率", M.sample_violation_rate == null ? "—" : (M.sample_violation_rate * 100).toFixed(1) + "%", "R2/R3/R5 占复核样本", ""],
+  ["违法命中率", M.violation_hit_rate == null ? "—" : (M.violation_hit_rate * 100).toFixed(1) + "%", M.violation_hit_note || "", ""],
+  ["旧库涉政", fmt(S.legacy?.political || 0), `占旧库 ${((S.legacy?.political_rate || 0) * 100).toFixed(1)}% · 单独频道`, ""],
+];
+document.getElementById("kpis").innerHTML = kpis.map(([k, v, d, cls]) =>
+  `<div class="kpi ${cls}"><div class="k"><span>${k}</span></div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+
+const srcRows = [
+  ["虎扑（本地）", S.hupu],
+  ["微博（本地）", S.weibo],
+  ["旧库（3014 条）", S.legacy],
+].map(([label, x]) => {
+  x = x || {};
+  return `<tr>
+    <td>${label}</td>
+    <td class="n">${fmt(x.total)}</td>
+    <td class="n hi">${fmt(x.political)}</td>
+    <td class="n">${((x.political_rate || 0) * 100).toFixed(1)}%</td>
+    <td class="n">${fmt(x.candidate)}</td>
+    <td class="n">${fmt(x.political_and_candidate)}</td>
+    <td class="n">${x.reviewed == null ? "—" : fmt(x.reviewed)}</td>
+    <td class="n ${x.violation ? "cri" : "mut"}">${fmt(x.violation || 0)}</td>
+  </tr>`;
+}).join("");
+document.getElementById("src-rows").innerHTML = srcRows;
+
+// 涉政-违法
+const viol = P.violation || [];
+document.getElementById("v-n").textContent = `${viol.length} 条`;
+document.getElementById("v-list").innerHTML = viol.length ? viol.map(v => `
+  <div class="p-card viol">
+    <div class="top"><span class="tag r2">${(v.labels || []).join("/")}</span>
+      <span class="tag">${v.role || ""}</span><b>${v.platform === "weibo" ? "微博" : "虎扑"}</b>
+      <span class="mut" style="font-size:11px">${v.board || ""}</span>
+      <span class="mut" style="font-size:11px;margin-left:auto">强度 ${v.intensity || 0}</span></div>
+    <div class="tx">${esc(v.text || "")}</div>
+    ${v.evidence ? `<div class="meta">证据：${esc(v.evidence)}</div>` : ""}
+  </div>`).join("") : `<div class="mut" style="font-size:12px;line-height:1.8">本次抽样复核的 ${fmt(M.sample_reviewed || 0)} 条涉政内容中，没有判出 R2/R3/R5 的条目。<br>这不代表涉政内容一定没有问题，只说明该抽样里未出现；全量需后续复核。</div>`;
+
+// 指标
+const metrics = [
+  ["抽样复核量", fmt(M.sample_reviewed || 0) + " 条", "虎扑按板块分层 4 条/板块 + 全部微博涉政"],
+  ["涉政召回率", M.political_recall == null ? "未出数" : (M.political_recall * 100).toFixed(1) + "%", M.political_recall_note || ""],
+  ["涉政误报率", M.political_false_positive == null ? "未出数" : (M.political_false_positive * 100).toFixed(1) + "%", M.political_false_positive_note || ""],
+  ["违法命中率", M.violation_hit_rate == null ? "未出数" : (M.violation_hit_rate * 100).toFixed(1) + "%", M.violation_hit_note || ""],
+];
+document.getElementById("metrics").innerHTML = metrics.map(([k, v, n]) =>
+  `<div class="m-item"><div class="k">${k}</div><div class="v">${v}</div><div class="note">${n}</div></div>`).join("");
+
+// 涉政-观察
+const watch = P.watch || [];
+document.getElementById("w-n").textContent = `${watch.length} 条样本`;
+document.getElementById("w-list").innerHTML = watch.length ? watch.map(v => `
+  <div class="p-card">
+    <div class="top">
+      ${v.reviewed ? `<span class="tag ${(v.labels || []).length ? "r4" : "ok"}">${(v.labels || []).join("/") || "非违法"}</span>`
+                   : `<span class="tag wait">未复核</span>`}
+      ${v.role ? `<span class="tag">${v.role}</span>` : ""}
+      <b>${v.platform === "weibo" ? "微博" : "虎扑"}</b>
+      <span class="mut" style="font-size:11px">${v.board || ""}</span>
+    </div>
+    <div class="tx">${esc(v.text || "")}</div>
+  </div>`).join("") : '<div class="mut">暂无观察样本</div>';
+
+function esc(s) { return String(s == null ? "" : s).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c])); }
+</script>
+</body>
+</html>

@@ -120,6 +120,11 @@ async def read_analysis():
     return FileResponse("大创网页/analysis.html")
 
 
+@app.get("/political.html")
+async def read_political():
+    return FileResponse("大创网页/political.html")
+
+
 @app.get("/graph.html")
 async def read_graph():
     return FileResponse("大创网页/graph.html")
@@ -311,6 +316,22 @@ def generate_report():
     if r.returncode != 0:
         return JSONResponse({"error": (r.stderr or r.stdout or "生成失败")[-300:]}, status_code=500)
     return JSONResponse({"ok": True, "reports": _report_files(), "log": (r.stdout or "")[-200:]})
+
+
+@app.get("/api/location")
+def get_location():
+    path = ".workbuddy/m09/loc_evidence.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "先跑 python location_evidence.py"}, status_code=404)
+    return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
+@app.get("/api/political")
+def get_political():
+    path = ".workbuddy/m08/political.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "先跑 python political_channel.py"}, status_code=404)
+    return JSONResponse(json.load(open(path, encoding="utf-8")))
 
 
 @app.get("/api/health")

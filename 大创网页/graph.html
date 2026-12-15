@@ -39,7 +39,11 @@
   .lang-grid .c { border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; background: var(--panel-2); }
   .lang-grid .c .n { font-family: var(--mono); font-size: 19px; }
   .lang-grid .c .l { font-size: 10.5px; color: var(--text-3); }
-  @media (max-width: 720px) { #graph { height: 360px; } .prof-grid, .layers, .lang-grid { grid-template-columns: 1fr; } }
+  .loc-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
+  .loc-select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line-2); border-radius: 4px; padding: 6px 8px; font-size: 12px; max-width: 100%; }
+  .dist-row { display: grid; grid-template-columns: 46px 1fr 44px; gap: 8px; align-items: center; font-size: 11.5px; padding: 4px 0; }
+  .dist-row .bar { height: 5px; }
+  @media (max-width: 720px) { #graph { height: 360px; } .prof-grid, .layers, .lang-grid, .loc-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -111,6 +115,32 @@
                 <th style="width:40px">度</th><th style="width:58px">中介</th></tr></thead>
               <tbody id="l-rows"></tbody>
             </table>
+          </div>
+        </section>
+
+        <section class="panel span12">
+          <div class="head"><h2>关键人位置（IP 属地证据）</h2><span class="n" id="loc-n"></span>
+            <span class="right">省份级 · 仅平台公示属地 · 可被代理掩盖</span></div>
+          <div class="body">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+              <span class="mini">话题</span>
+              <select id="loc-topic" class="loc-select"></select>
+              <span class="mini" id="loc-meta"></span>
+            </div>
+            <div class="loc-grid">
+              <div style="overflow-x:auto">
+                <table class="t">
+                  <thead><tr><th>关键发声者</th><th style="width:52px">回帖</th><th style="width:76px">属地</th>
+                    <th style="width:46px">置信</th><th style="width:150px">证据（一致/总数）</th></tr></thead>
+                  <tbody id="loc-rows"></tbody>
+                </table>
+              </div>
+              <div>
+                <div class="mini" style="margin-bottom:6px">该话题发声者属地分布（前 5）</div>
+                <div id="loc-dist"></div>
+              </div>
+            </div>
+            <div class="mini" style="margin-top:8px">关键发声者按同帖回帖数排序（平台无楼层树，不代表传播链）；属地只说明发帖出口，不等于现居地。</div>
           </div>
         </section>
 
@@ -284,6 +314,34 @@ document.getElementById("ac").innerHTML = (acc.length ? acc.map(p => `
     ${(p.reasons && p.reasons.length) ? `<div class="meta">依据：${p.reasons.join(" / ")}</div>` : ""}
   </div>`).join("") : `<div class="mut">暂无可计算的候选对</div>`) +
   `<div class="mini" style="margin-top:8px;line-height:1.7">口径：两平台账号体系不互通，本页只输出“文风 + 昵称”的候选与分数；${(D.account_candidates && D.account_candidates.note) || "分数低或为 0 表示没有可靠锚点，不作为同一人结论。"}</div>`;
+
+
+/* ---------- 关键人位置 ---------- */
+const LOC = D.location || { topics: [] };
+const locSel = document.getElementById("loc-topic");
+function renderLoc(tid) {
+  const t = (LOC.topics || []).find(x => x.tid === tid) || (LOC.topics || [])[0];
+  if (!t) { document.getElementById("loc-rows").innerHTML = '<tr><td colspan="5" class="mut">暂无位置证据数据</td></tr>'; return; }
+  document.getElementById("loc-n").textContent = `${(LOC.topics || []).length} 个话题 · 属地覆盖 ${(LOC.coverage * 100).toFixed(0)}%`;
+  document.getElementById("loc-meta").textContent = `${t.board} · 回帖 ${t.replies} · 有属地 ${t.tagged}/${t.replies}`;
+  document.getElementById("loc-rows").innerHTML = (t.spreaders || []).map(s => `<tr>
+    <td>${s.name || ("用户" + String(s.uid).slice(-4))}</td>
+    <td class="num">${s.replies}</td>
+    <td><span class="tag ${s.province ? "" : "wait"}">${s.province || "无"}</span></td>
+    <td class="num ${s.confidence >= 0.8 ? "" : "mut"}">${s.confidence ? s.confidence.toFixed(2) : "—"}</td>
+    <td class="mini">${s.province ? `${s.evidence_n}/${s.total_tags} 条一致` : "未公示属地"}</td>
+  </tr>`).join("") || '<tr><td colspan="5" class="mut">该话题无可定位发声者</td></tr>';
+  const mx = Math.max(1, ...(t.provinces || []).map(p => p.n));
+  document.getElementById("loc-dist").innerHTML = (t.provinces || []).map(p => `
+    <div class="dist-row"><span>${p.name}</span>
+      <div class="bar"><i style="width:${(p.n / mx * 100).toFixed(0)}%"></i></div>
+      <span class="num" style="text-align:right">${p.n}</span></div>`).join("") || '<div class="mut">该话题无属地标签</div>';
+}
+if (locSel) {
+  locSel.innerHTML = (LOC.topics || []).map(t => `<option value="${t.tid}">${(t.title || "").slice(0, 34)}</option>`).join("");
+  locSel.addEventListener("change", () => renderLoc(locSel.value));
+  renderLoc((LOC.topics || [])[0] && LOC.topics[0].tid);
+}
 
 /* ---------- 语言变体 ---------- */
 const la = language.authors || [];
