@@ -1,8 +1,10 @@
-"""关键人位置定位（省份级 · 证据链）：只使用平台公示 IP 属地，不硬猜。
+"""关键人位置定位（省份级 · 证据链）：IP 属地为主，时区作息/方言词作辅证与冲突检测。
 
 证据优先级按规划 §9.2：
   1) 平台公示 IP 属地（高，但可被代理掩盖）→ 省份
-  2) 时区作息 / 方言词（中）→ 只写进画像，不用于定位结论
+  2) 时区作息（中）→ 24 维活跃直方图与 25 个时区模板相关，Top3
+  3) 方言词（中低）→ 只作用词习惯，不作籍贯结论
+  融合规则：有属地以属地为主；时区/方言与属地明显矛盾时标「证据冲突」，两项并列展示。
 
 输出 .workbuddy/m09/loc_evidence.json：
   - accounts: 账号属地证据（主属地、置信度、一致性、分布）
@@ -10,6 +12,7 @@
 """
 
 import json
+import math
 import os
 import time
 from collections import Counter
@@ -17,6 +20,8 @@ from collections import Counter
 OUT = ".workbuddy/m09/loc_evidence.json"
 RAW = ".workbuddy/m01/hupu_raw.json"
 TOPICS = ".workbuddy/m05/topics.json"
+LANG = ".workbuddy/m09/language.json"
+NE_DONGBEI = {"黑龙江", "吉林", "辽宁"}
 
 PROVINCES = {
     "北京", "天津", "上海", "重庆", "河北", "山西", "辽宁", "吉林", "黑龙江",
@@ -55,9 +60,50 @@ def evidence(tags):
     }
 
 
+
+def tz_estimate(hours, posts):
+    """24 维活跃小时直方图 × 25 个时区模板（UTC-12..+12）相关，返回 Top3。"""
+    if not hours:
+        return []
+    hist = [hours.get(h, 0) for h in range(24)]
+    total = sum(hist) or 1
+    hv = [x / total for x in hist]
+    nv = math.sqrt(sum(x * x for x in hv)) or 1.0
+    res = []
+    for off in range(-12, 13):
+        # 模板：当地时间 8–23 活跃，峰值 15 点，低噪底 0.03
+        tmpl = [0.03 + math.exp(-((((h - 8 + off) % 24) - 15) ** 2) / (2 * 4.0 ** 2)) for h in range(24)]
+        # 注：hv 的小时是北京时间（UTC+8），减去 8 换 UTC 再加 off 得当地时间
+        tv = [0.03 + math.exp(-((((h - 8 + off) % 24) - 15) ** 2) / (2 * 4.0 ** 2)) for h in range(24)]
+        tv_n = math.sqrt(sum(x * x for x in tv)) or 1.0
+        corr = sum(a * b for a, b in zip(hv, tv)) / (nv * tv_n)
+        res.append({"utc": off, "corr": round(corr, 3)})
+    res.sort(key=lambda x: -x["corr"])
+    top = res[:3]
+    if posts < 5:
+        top[0]["low_sample"] = True
+    return top
+
+
+def conflict_check(province, area_type, tz_top1, dialect_tags):
+    """证据冲突：时区或方言与属地明显矛盾时并列展示，不硬下结论。"""
+    reasons = []
+    if province and area_type == "province":
+        if tz_top1 and tz_top1.get("corr", 0) >= 0.55 and tz_top1.get("utc") not in (5, 6, 7, 8, 9, 10):
+            reasons.append(f"属地{province}但作息更接近 UTC{tz_top1['utc']:+d}（相关 {tz_top1['corr']}）")
+        if "东北口语" in (dialect_tags or []) and province not in NE_DONGBEI:
+            reasons.append(f"属地{province}但有东北口语用词（用词≠籍贯）")
+    return reasons
+
 def main():
     rows = json.load(open(RAW, encoding="utf-8"))
     topics = json.load(open(TOPICS, encoding="utf-8"))["topics"]
+    lang = {}
+    try:
+        for a in json.load(open(LANG, encoding="utf-8")).get("authors", []):
+            lang[a["uid"]] = {"tags": a.get("tags") or [], "top_dialect": a.get("top_dialect") or ""}
+    except Exception:
+        pass
 
     # 账号级
     by_author = {}
@@ -67,15 +113,26 @@ def main():
         if not uid:
             continue
         names[uid] = r.get("author_name") or ("用户" + uid[-4:])
-        d = by_author.setdefault(uid, {"posts": 0, "tags": []})
+        d = by_author.setdefault(uid, {"posts": 0, "tags": [], "hours": Counter()})
         d["posts"] += 1
         if r.get("ip_location"):
             d["tags"].append(r["ip_location"])
+        t = (r.get("created_at") or "")
+        if len(t) >= 13:
+            try:
+                d["hours"][int(t[11:13])] += 1
+            except Exception:
+                pass
 
     accounts = []
     for uid, d in by_author.items():
         ev = evidence(d["tags"])
-        accounts.append({"uid": uid, "name": names[uid], "posts": d["posts"], **ev})
+        tz = tz_estimate(d["hours"], d["posts"])
+        dial = (lang.get(uid) or {}).get("tags") or []
+        conflicts = conflict_check(ev.get("province", ""), ev.get("area_type"), tz[0] if tz else None, dial)
+        accounts.append({"uid": uid, "name": names[uid], "posts": d["posts"], **ev,
+                         "tz_top3": tz, "dialect_tags": dial,
+                         "conflict": bool(conflicts), "conflict_reasons": conflicts})
     accounts.sort(key=lambda x: (-x["posts"], -x["confidence"], x["uid"]))
     # 保留发帖 ≥2 的账号 + 全部有属地的前 100
     accounts = [a for a in accounts if a["posts"] >= 2][:120]
@@ -97,17 +154,29 @@ def main():
             if not uid:
                 continue
             d = per.setdefault(uid, {"uid": uid, "name": r.get("author_name") or ("用户" + uid[-4:]),
-                                     "replies": 0, "tags": []})
+                                     "replies": 0, "tags": [], "hours": Counter()})
             d["replies"] += 1
             if r.get("ip_location"):
                 d["tags"].append(r["ip_location"])
+            ts = r.get("created_at") or ""
+            if len(ts) >= 13:
+                try:
+                    d["hours"][int(ts[11:13])] += 1
+                except Exception:
+                    pass
         spreaders = []
         for d in sorted(per.values(), key=lambda x: (-x["replies"], x["uid"]))[:5]:
             ev = evidence(d["tags"])
+            a = next((x for x in accounts if x["uid"] == d["uid"]), None)
+            tz1 = (a or {}).get("tz_top3") or (tz_estimate(d.get("hours") or Counter(), d["replies"]) or [None])
+            tz1 = tz1[0] if isinstance(tz1, list) and tz1 else None
+            dial = (lang.get(d["uid"]) or {}).get("tags") or []
+            cf = conflict_check(ev.get("province", ""), ev.get("area_type"), tz1, dial)
             spreaders.append({"uid": d["uid"], "name": d["name"], "replies": d["replies"],
                               "province": ev["province"], "confidence": ev["confidence"],
                               "evidence_n": ev["evidence_n"], "total_tags": ev["total_tags"],
-                              "dist": ev["dist"]})
+                              "dist": ev["dist"], "tz_guess": (tz1 or {}).get("utc"),
+                              "conflict": bool(cf), "conflict_reasons": cf})
         pd = Counter(r["ip_location"].strip() for r in rs if r.get("ip_location"))
         total_tags = sum(pd.values())
         t_out.append({
@@ -122,7 +191,8 @@ def main():
     coverage = sum(1 for r in rows if (r.get("ip_location") or "").strip()) / max(1, len(rows))
     out = {
         "generated_at": time.strftime("%Y-%m-%d %H:%M"),
-        "note": "省份级位置证据：仅采用平台公示 IP 属地；属地可被代理掩盖，只代表发帖出口，不等于现居地。"
+        "note": "省份级位置证据：主证据为平台公示 IP 属地（可被代理掩盖，只代表发帖出口）；"
+                "时区作息（24 维直方图×25 模板）与方言用词只作辅证；与属地矛盾时标「证据冲突」并列展示，不硬下结论。"
                 "关键发声者按同帖回帖数排序，平台无楼层树，不代表传播链。",
         "coverage": round(coverage, 4),
         "source": "虎扑回复页「发布于 XX」字段",
@@ -131,7 +201,7 @@ def main():
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"loc_evidence ok | 覆盖率 {coverage:.0%} | 账号 {len(accounts)} | 话题 {len(t_out)}")
+    print(f"loc_evidence ok | 覆盖率 {coverage:.0%} | 账号 {len(accounts)} | 话题 {len(t_out)} | 冲突 {sum(1 for a in accounts if a.get('conflict'))}")
     top = t_out[0]
     print("示例话题:", top["title"][:28], "| 属地:", [(p["name"], p["n"]) for p in top["provinces"][:3]])
     for s in top["spreaders"][:3]:

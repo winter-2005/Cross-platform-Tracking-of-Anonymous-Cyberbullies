@@ -11,7 +11,7 @@ import time
 from itertools import combinations
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from risk import si_of, kd_of, cri_of, level_of
+from risk import si_of, kd_of, cri_of, level_of, load_pr
 
 OUT_DIR = "大创网页/data"
 HUPU = ".workbuddy/m01/hupu_labels_all.csv"
@@ -36,6 +36,7 @@ def export_risk():
     mx = max(thread_size.values()) or 1
 
     verified = load_verified()
+    pr_map = load_pr()
     out = []
     for r in rows:
         labels = [x for x in (r.get("labels") or "").split("/") if x]
@@ -43,7 +44,8 @@ def export_risk():
             continue
         ti = int(float(r.get("intensity") or 0))
         kd = kd_of(thread_size.get(r["native_id"].split("-")[0], 0), mx)
-        cri = cri_of(si_of(labels, ti), kd)
+        pr = pr_map.get(r.get("author_uid", ""), 0.0)
+        cri = cri_of(si_of(labels, ti), kd, pr)
         out.append({
             "id": r["native_id"], "board": r["board"], "labels": labels,
             "intensity": ti, "cri": cri, "level": level_of(cri),

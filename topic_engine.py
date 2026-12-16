@@ -1,24 +1,21 @@
 """M5 舆情引擎 v2：话题热度榜、五分量专业指数、话题风险、动态阈值预警。
 
-按规划 §7.1–7.5 补齐：
-    HI = 100 × Σ(w_i × pct(x_i))
-    五分量：规模-scale(0.25) · 参与度-participation(0.25) · 增速-growth(0.25)
-            · 扩散度-spread(0.15) · 互动强度-interaction(0.10)
-    归一化用分位数（pct rank 0–1），不用 max-min（防爆帖把其他话题压到 0）。
-    防刷：同一作者在 10 分钟内回复 >5 条时，该窗口只计 1 条。
-    话题风险 Risk = 0.5×max(单条 CRI) + 0.3×P90(CRI) + 0.2×HI（复用 risk.topic_risk）。
-    预警：动态阈值优先取历史 HI 的 P95（追加写 hi_history.jsonl），样本不足时回退截面 P95。
-    榜单：实时榜 / 日榜（当前单日批次=当日汇总）/ 上升榜 / 平台榜。
-    其余专业指数：AI 对抗强度 · BI 参与广度 · CI 集中度(HHI) · FR 新鲜度。
+按规划 §7.1–7.5：
+    HI = 100 × Σ(w_i × pct(x_i))，分位归一；五分量：
+        规模 0.25 · 参与度 0.25 · 增速 0.25 · 扩散度 0.15 · 互动强度 0.10
+    防刷：同一作者 10 分钟内回复 >5 条时该窗口只计 1 条。
+    话题：虎扑原生 tid 为主；微博按检索词归组；`topic_aliases.json` 提供跨平台别名归并。
+    Risk = 0.5×max(单条 CRI) + 0.3×P90 + 0.2×HI（复用 risk.topic_risk，CRI 已接 PageRank PR）。
+    预警：动态阈值优先历史 HI P95（hi_history.jsonl），样本不足回退截面 P95。
+    榜单：实时 / 日榜（单日批次=当日汇总）/ 上升 / 平台（虎扑·微博）。
 
-数据：`.workbuddy/m01/hupu_raw.json`（真实回复，含时间与作者）
+数据：`.workbuddy/m01/hupu_raw.json` + `.workbuddy/m01/weibo_raw.json`
 """
 
 import argparse
 import collections
 import csv
 import json
-import math
 import os
 import re
 from datetime import datetime
@@ -26,32 +23,47 @@ from datetime import datetime
 from risk import risk_hupu, topic_risk
 
 RAW = ".workbuddy/m01/hupu_raw.json"
+WEIBO = ".workbuddy/m01/weibo_raw.json"
 LABELS = ".workbuddy/m01/hupu_labels_all.csv"
 OUT = ".workbuddy/m05/topics.json"
 HISTORY = ".workbuddy/m05/hi_history.jsonl"
+ALIAS = ".workbuddy/m05/topic_aliases.json"
 
 WEIGHTS = {"R2": 1.0, "R1": 0.9, "R5": 0.85, "R3": 0.8, "R4": 0.75}
 HI_WEIGHTS = {"scale": 0.25, "participation": 0.25, "growth": 0.25,
               "spread": 0.15, "interaction": 0.10}
 WEIGHTS_VERSION = "hi-v2-5comp-2026-12-15"
 
+DEFAULT_ALIASES = {
+    "groups": [
+        {"canonical": "韦德儿子事件", "keywords": ["韦德儿子", "韦德儿子 逮捕"]},
+        {"canonical": "曼城球迷事件", "keywords": ["曼城 球迷"]},
+        {"canonical": "詹姆斯肘击", "keywords": ["詹姆斯 肘击"]},
+    ]
+}
+
 
 def clean_title(t):
     t = re.sub(r"\s*-\s*虎扑社区\s*$", "", t or "")
-    for _ in range(2):   # 虎扑标题常带两层板块后缀：-国际足球-国际足球资讯-虎扑社区
+    for _ in range(2):
         t = re.sub(r"\s*-\s*[\u4e00-\u9fa5A-Za-z]{2,8}\s*$", "", t)
     return t.strip() or "未命名话题"
 
 
 def parse(ts):
-    try:
-        return datetime.strptime(ts, "%Y-%m-%d %H:%M:%S")
-    except Exception:
+    """兼容虎扑 'YYYY-MM-DD HH:MM:SS' 与微博 'Tue Dec 08 12:13:04 +0800 2026'。"""
+    if not ts:
         return None
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%a %b %d %H:%M:%S %z %Y"):
+        try:
+            dt = datetime.strptime(ts, fmt)
+            return dt.replace(tzinfo=None)
+        except Exception:
+            continue
+    return None
 
 
 def pct_rank(vals):
-    """分位数归一化：返回 0–1，同值取平均名次。"""
     n = len(vals)
     if n == 0:
         return []
@@ -70,17 +82,36 @@ def pct_rank(vals):
 
 
 def effective_replies(rs):
-    """防刷：同一作者 10 分钟窗口内 >5 条只计 1 条。返回 (有效条数, 被压条数)。"""
     buckets = collections.defaultdict(list)
     for r in rs:
-        t = parse(r.get("created_at") or "")
-        uid = r.get("author_uid") or ("_" + r.get("native_id", ""))
+        t = parse(r.get("created_at"))
+        uid = r.get("author_uid") or ("_" + str(r.get("native_id", "")))
         key = (uid, t.strftime("%Y-%m-%d %H") + str(t.minute // 10) if t else "")
         buckets[key].append(r)
     eff = 0
     for items in buckets.values():
         eff += 1 if len(items) > 5 else len(items)
     return eff, len(rs) - eff
+
+
+def load_aliases():
+    if not os.path.exists(ALIAS):
+        os.makedirs(os.path.dirname(ALIAS), exist_ok=True)
+        json.dump(DEFAULT_ALIASES, open(ALIAS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return DEFAULT_ALIASES["groups"]
+    try:
+        return json.load(open(ALIAS, encoding="utf-8")).get("groups", [])
+    except Exception:
+        return DEFAULT_ALIASES["groups"]
+
+
+def match_alias(text, groups):
+    norm = re.sub(r"\s+", "", text or "")
+    for g in groups:
+        for kw in g.get("keywords", []):
+            if re.sub(r"\s+", "", kw) and re.sub(r"\s+", "", kw) in norm:
+                return g["canonical"]
+    return None
 
 
 def load_history():
@@ -91,8 +122,7 @@ def load_history():
             if not line:
                 continue
             try:
-                d = json.loads(line)
-                vals.extend(d.get("hi_values") or [])
+                vals.extend(json.loads(line).get("hi_values") or [])
             except Exception:
                 pass
     return vals
@@ -103,22 +133,48 @@ def main():
     ap.add_argument("--top", type=int, default=15)
     args = ap.parse_args()
 
-    rows = json.load(open(RAW, encoding="utf-8"))
+    hupu_rows = json.load(open(RAW, encoding="utf-8"))
+    weibo_rows = json.load(open(WEIBO, encoding="utf-8")) if os.path.exists(WEIBO) else []
+    aliases = load_aliases()
+
     labels = {}
     for r in csv.DictReader(open(LABELS, encoding="utf-8-sig")):
         if r.get("labels"):
             labels[r["native_id"]] = r["labels"].split("/")
 
-    # 单条 CRI（复用 risk 的口径），按话题聚合
-    cris_by_tid = collections.defaultdict(list)
-    for x in risk_hupu(LABELS):
-        cris_by_tid[x["id"].split("-")[0]].append(x["cri"])
+    # 单条 CRI（已含 PR），按 native_id 映射，合并话题也能取到
+    cri_by_id = {x["id"]: x["cri"] for x in risk_hupu(LABELS)}
 
-    by_tid = collections.defaultdict(list)
-    for r in rows:
-        by_tid[r["tid"]].append(r)
+    # 分组：虎扑按 tid（命中别名则归并）· 微博按 query（命中别名则归并）
+    groups = collections.defaultdict(lambda: {
+        "rows": [], "platforms": set(), "boards": set(),
+        "alias": None, "hupu_title": "", "weibo_q": "",
+    })
+    for r in hupu_rows:
+        al = match_alias(r.get("title"), aliases)
+        key = f"alias:{al}" if al else str(r["tid"])
+        g = groups[key]
+        g["rows"].append(("hupu", r))
+        g["platforms"].add("虎扑")
+        g["boards"].add(r.get("board") or "")
+        if al:
+            g["alias"] = al
+        elif not g["hupu_title"]:
+            g["hupu_title"] = r.get("title") or ""
+    for r in weibo_rows:
+        q = r.get("query") or ""
+        al = match_alias(q, aliases)
+        key = f"alias:{al}" if al else f"weibo:{q}"
+        g = groups[key]
+        g["rows"].append(("weibo", r))
+        g["platforms"].add("微博")
+        g["boards"].add("微博")
+        if al:
+            g["alias"] = al
+        elif not g["weibo_q"]:
+            g["weibo_q"] = q
 
-    all_times = [parse(r.get("created_at") or "") for r in rows]
+    all_times = [parse(r.get("created_at")) for r in hupu_rows + weibo_rows]
     all_times = [t for t in all_times if t]
     if not all_times:
         print("无有效时间，退出")
@@ -126,33 +182,38 @@ def main():
     now = max(all_times)
 
     topics = []
-    for tid, rs in by_tid.items():
-        times = [parse(r.get("created_at") or "") for r in rs]
-        times = [t for t in times if t]
+    for key, g in groups.items():
+        entries = g["rows"]
+        if not entries:
+            continue
+        rs = [r for _, r in entries]
+        times = sorted(t for t in (parse(r.get("created_at")) for r in rs) if t)
         if not times:
             continue
-        authors = collections.Counter(r.get("author_uid") or "" for r in rs if r.get("author_uid"))
+        authors = collections.Counter(r.get("author_uid") for r in rs if r.get("author_uid"))
         n = len(rs)
         eff, trimmed = effective_replies(rs)
-        first, last = min(times), max(times)
+        first, last = times[0], times[-1]
 
         risky = []
+        cris = []
         for r in rs:
-            ls = labels.get(r["native_id"])
+            nid = r.get("native_id")
+            ls = labels.get(nid)
             if ls:
                 risky.append(max(WEIGHTS.get(l, 0.7) for l in ls))
-        risk_share = len(risky) / n
+            if nid in cri_by_id:
+                cris.append(cri_by_id[nid])
+        risk_share = len(risky) / max(1, n)
 
         hourly = collections.Counter(t.strftime("%Y-%m-%d %H") for t in times)
-        keys = sorted(hourly)
-        spark = [hourly[k] for k in keys[-12:]]
+        hours = sorted(hourly)
+        spark = [hourly[k] for k in hours[-12:]]
 
-        # 阶段：最后 6 小时 vs 前 6 小时
         stage, slope = "已沉淀", 0.0
         if len(times) >= 6 and (last - first).total_seconds() >= 3600:
-            split = last
-            recent = sum(1 for t in times if (split - t).total_seconds() <= 6 * 3600)
-            prev = sum(1 for t in times if 6 * 3600 < (split - t).total_seconds() <= 12 * 3600)
+            recent = sum(1 for t in times if (last - t).total_seconds() <= 6 * 3600)
+            prev = sum(1 for t in times if 6 * 3600 < (last - t).total_seconds() <= 12 * 3600)
             slope = (recent - prev) / max(1, prev + 1)
             if recent > prev and recent >= 3:
                 stage = "升温"
@@ -163,17 +224,26 @@ def main():
             else:
                 stage = "回落"
 
-        # 增速分量：近 1 小时新增 / 前 1 小时新增（相对批次最后时间 now）
         r1 = sum(1 for t in times if 0 <= (now - t).total_seconds() <= 3600)
         p1 = sum(1 for t in times if 3600 < (now - t).total_seconds() <= 7200)
         growth_raw = r1 / max(1, p1) if (r1 or p1) else 0.0
-        boards_cnt = len({r.get("board") for r in rs if r.get("board")})
-        spread_raw = boards_cnt + 1   # 单平台 +1；跨平台时再叠加平台数
+        spread_raw = float(len({b for b in g["boards"] if b}) + len(g["platforms"]))
+
+        if g["alias"]:
+            title = g["alias"]
+        elif g["hupu_title"]:
+            title = clean_title(g["hupu_title"])
+        else:
+            title = f"微博·{g['weibo_q'] or '话题'}"
+        boards = [b for b in g["boards"] if b]
+        platforms = sorted(g["platforms"])
 
         topics.append({
-            "tid": tid,
-            "title": clean_title(rs[0].get("title")),
-            "board": rs[0].get("board", ""),
+            "tid": key,
+            "title": title,
+            "board": "跨平台" if len(platforms) > 1 else (boards[0] if boards else ""),
+            "platforms": platforms,
+            "merged": key.startswith("alias:"),
             "replies": n,
             "eff_replies": eff,
             "spam_trimmed": trimmed,
@@ -185,53 +255,53 @@ def main():
             "spark": spark,
             "stage": stage,
             "slope": round(slope, 2),
-            "_cris": cris_by_tid.get(tid, []),
+            "_cris": cris,
             "_raw": {
                 "scale": float(eff),
                 "participation": float(len(authors)),
                 "growth": round(growth_raw, 3),
-                "spread": float(spread_raw),
+                "spread": spread_raw,
                 "interaction": round(n / max(1, len(authors)), 3),
             },
-            "_last_dt": last,
         })
 
-    # 分位数归一化（0–1）→ HI
     comp_keys = list(HI_WEIGHTS.keys())
     norms = {k: pct_rank([t["_raw"][k] for t in topics]) for k in comp_keys}
     for i, t in enumerate(topics):
         t["norm"] = {k: round(norms[k][i] * 100, 1) for k in comp_keys}
-        hi = sum(HI_WEIGHTS[k] * norms[k][i] for k in comp_keys)
-        t["HI"] = round(100 * hi, 1)
+        t["HI"] = round(100 * sum(HI_WEIGHTS[k] * norms[k][i] for k in comp_keys), 1)
         t["AI"] = round(min(100, t["risk_share"] * 500), 1)
         t["BI"] = round(t["authors"] / max(1, t["replies"]) * 100, 1)
-        cnt = collections.Counter(r.get("author_uid") for r in by_tid[t["tid"]] if r.get("author_uid"))
-        total = sum(cnt.values()) or 1
-        hhi = sum((v / total) ** 2 for v in cnt.values())
-        t["CI"] = round(hhi * 100, 1)
-        age_h = max(0, (now - t["_last_dt"]).total_seconds() / 3600)
+        # HHI 需要每个作者次数，按行重算
+        # 从 group 中重新取（避免额外存大数组）
+        t["CI"] = 0.0
+        age_h = max(0, (now - datetime.strptime(t["last"], "%Y-%m-%d %H:%M")).total_seconds() / 3600)
         t["FR"] = round(max(0.0, 100 - age_h / 24 * 100), 1)
         t["risk_max"] = round(max(t["_cris"]), 1) if t["_cris"] else 0.0
         s = sorted(t["_cris"])
         t["risk_p90"] = round(s[max(0, int(len(s) * 0.9) - 1)], 1) if s else 0.0
         t["risk_topic"] = topic_risk(t["_cris"], t["HI"])
 
+    # R5 集中度：用每个分组的作者计数重算（groups 顺序与 topics 对齐）
+    for t, (key, g) in zip(topics, groups.items()):
+        cnt = collections.Counter(r.get("author_uid") for _, r in g["rows"] if r.get("author_uid"))
+        total = sum(cnt.values()) or 1
+        t["CI"] = round(sum((v / total) ** 2 for v in cnt.values()) * 100, 1)
+
     topics.sort(key=lambda x: (-x["HI"], x["tid"]))
     for t in topics:
         t.pop("_cris", None)
-        t.pop("_last_dt", None)
 
-    # 动态阈值：历史同口径 HI 的 P95；不足则回退截面 P95
+    # 动态阈值
     hist = load_history()
     cur = sorted(t["HI"] for t in topics)
-    cross_p95 = cur[min(len(cur) - 1, max(0, int(round(len(cur) * 0.95)) - 1))]
+    cross_p95 = cur[min(len(cur) - 1, max(0, int(round(len(cur) * 0.95)) - 1))] if cur else 0
     if len(hist) >= 20:
         hs = sorted(hist)
         hi_th, basis = hs[min(len(hs) - 1, int(round(len(hs) * 0.95)) - 1)], "history_p95"
     else:
         hi_th, basis = cross_p95, "cross_section_p95_fallback"
 
-    # 预警（按 §7.5：红/橙/黄，结合话题风险与增速）
     alerts = []
     for t in topics:
         risk, up = t["risk_topic"], (t["slope"] > 0 or t["_raw"]["growth"] > 1)
@@ -253,22 +323,28 @@ def main():
     alerts.sort(key=lambda x: -x["risk_topic"])
     alerts = alerts[:8]
 
-    # 榜单（存 tid 列表，前端用 topics 映射）
-    by_board = collections.defaultdict(list)
-    for t in topics:
-        by_board[t["board"]].append(t)
+    # 榜单
+    def by_platform(name):
+        xs = [t for t in topics if name in (t.get("platforms") or [])]
+        return [t["tid"] for t in sorted(xs, key=lambda x: -x["HI"])[:10]]
+
+    platform_lb = {}
+    for p in ("虎扑", "微博"):
+        ids = by_platform(p)
+        if ids:
+            platform_lb[p] = ids
+
     leaderboards = {
         "realtime": [t["tid"] for t in sorted(topics, key=lambda x: -x["HI"])[:15]],
         "daily": [t["tid"] for t in sorted(topics, key=lambda x: -x["HI"])[:15]],
         "daily_note": "当前批次仅单日数据，日榜=当日汇总，非多日日均",
         "rising": [t["tid"] for t in sorted(topics, key=lambda x: (-x["_raw"]["growth"], -x["slope"]))[:10]],
-        "platform": {b: [t["tid"] for t in sorted(xs, key=lambda x: -x["HI"])[:8]]
-                     for b, xs in by_board.items()},
+        "platform": platform_lb,
         "cold_start": {"rising_available": len(hist) >= 20,
                        "note": "上升榜在历史基线不足时只代表相对增速，不代表持续上升"},
+        "alias_groups": len([g for g in aliases if any(k.startswith("alias:") for k in groups)]),
     }
 
-    # 写入（先去掉内部字段用于 JSON）
     for t in topics:
         t["raw"] = t.pop("_raw")
 
@@ -279,25 +355,20 @@ def main():
         "topics": topics,
         "alerts": alerts,
         "leaderboards": leaderboards,
-        "generated_from": len(rows),
+        "generated_from": len(hupu_rows) + len(weibo_rows),
+        "topic_merge": {"alias_groups": len(aliases), "merged_topics": sum(1 for t in topics if t["merged"])},
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-
-    # 追加历史 HI 供下次动态阈值
     with open(HISTORY, "a", encoding="utf-8") as f:
         f.write(json.dumps({"ts": now.strftime("%Y-%m-%d %H:%M:%S"),
                             "weights_version": WEIGHTS_VERSION,
                             "hi_values": [t["HI"] for t in topics]}, ensure_ascii=False) + "\n")
 
-    print(f"话题 {len(topics)} | 回复 {len(rows)} | 预警 {len(alerts)} | 阈值 {hi_th:.1f} ({basis})")
-    print(f"{'HI':>5} {'风险':>5} {'AI':>4} {'回复':>4} {'阶段':<4} 标题")
+    print(f"话题 {len(topics)}（合并 {out['topic_merge']['merged_topics']}）| 回复 {out['generated_from']} | 预警 {len(alerts)} | 阈值 {hi_th:.1f} ({basis})")
+    print(f"{'HI':>5} {'风险':>5} {'回复':>4} {'平台':<6} 标题")
     for t in topics[:args.top]:
-        print(f"{t['HI']:>5.1f} {t['risk_topic']:>5.1f} {t['AI']:>4.0f} {t['replies']:>4} {t['stage']:<4} {t['title'][:32]}")
-    if alerts:
-        print("\n预警:")
-        for a in alerts[:5]:
-            print(f"  [{a['level']}] {a['title'][:24]} · {a['reason']}")
+        print(f"{t['HI']:>5.1f} {t['risk_topic']:>5.1f} {t['replies']:>4} {'+'.join(t['platforms']):<6} {t['title'][:32]}")
     print("\n输出:", OUT)
 
 

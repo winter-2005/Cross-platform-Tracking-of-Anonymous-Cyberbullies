@@ -6,6 +6,9 @@
     CRI = 100 × SI × (0.6 + 0.4×KD)
 没有标签的内容 CRI=0：不拿"热度"冒充"风险"。
 
+CRI_100 = 100 × (0.4×SI + 0.6×KD) × (1 + PR_norm)，截断 [0,100]
+    PR_norm 来自 graph_hupu.json 的 PageRank（归一化到 0–1）；缺失时按 0 处理。
+
 CLI:
     python risk.py --source hupu
     python risk.py --source db
@@ -40,8 +43,23 @@ def kd_of(replies, max_replies):
     return min(1.0, math.log1p(replies) / math.log1p(max_replies))
 
 
-def cri_of(si, kd):
-    return round(100.0 * si * (0.6 + 0.4 * kd), 1)
+_PR_CACHE = None
+
+
+def load_pr(path=".workbuddy/m01/graph_hupu.json"):
+    global _PR_CACHE
+    if _PR_CACHE is None:
+        try:
+            _PR_CACHE = json.load(open(path, encoding="utf-8")).get("pagerank", {})
+        except Exception:
+            _PR_CACHE = {}
+    return _PR_CACHE
+
+
+def cri_of(si, kd, pr=0.0):
+    pr = max(0.0, min(1.0, float(pr or 0.0)))
+    v = 100.0 * (0.4 * si + 0.6 * kd) * (1.0 + pr)
+    return round(min(100.0, max(0.0, v)), 1)
 
 
 def level_of(cri):
@@ -64,6 +82,7 @@ def risk_hupu(path=".workbuddy/m01/hupu_labels_all.csv"):
         tid = r["native_id"].split("-")[0]
         thread_size[tid] = thread_size.get(tid, 0) + 1
     max_n = max(thread_size.values()) if thread_size else 1
+    pr_map = load_pr()
 
     out = []
     for r in rows:
@@ -71,12 +90,13 @@ def risk_hupu(path=".workbuddy/m01/hupu_labels_all.csv"):
         si = si_of(labels, int(float(r.get("intensity") or 0)))
         tid = r["native_id"].split("-")[0]
         kd = kd_of(thread_size.get(tid, 0), max_n)
-        cri = cri_of(si, kd)
+        pr = pr_map.get(r.get("author_uid", ""), 0.0)
+        cri = cri_of(si, kd, pr)
         out.append({
             "id": r["native_id"], "board": r["board"], "labels": labels,
             "intensity": int(float(r.get("intensity") or 0)),
             "replies": thread_size.get(tid, 0), "si": round(si, 3), "kd": round(kd, 3),
-            "cri": cri, "level": level_of(cri),
+            "pr": pr, "cri": cri, "level": level_of(cri),
             "text": (r.get("text") or "")[:120],
         })
     return out

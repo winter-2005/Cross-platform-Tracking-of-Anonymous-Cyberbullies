@@ -61,6 +61,9 @@ def main():
     else:
         btw = nx.betweenness_centrality(G, k=500)
     comms = nx.algorithms.community.louvain_communities(G, weight="weight", seed=42)
+    pr_raw = nx.pagerank(G, weight="weight")
+    pr_max = max(pr_raw.values()) if pr_raw else 1.0
+    pagerank = {u: round(v / pr_max, 4) for u, v in pr_raw.items()}
 
     def top(d, n=10):
         return sorted(d.items(), key=lambda kv: -kv[1])[:n]
@@ -85,6 +88,7 @@ def main():
         "community_count": len(comms),
         "communities": [len(c) for c in sorted(comms, key=len, reverse=True)[:10]],
         "top": top_nodes,
+        "pagerank": pagerank,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(result, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
