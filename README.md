@@ -81,6 +81,7 @@ python demo.py --board yingshi           # 带判定，约 1–3 分钟（受免
 ```bash
 python probe_platforms.py   # 采集平台
 python offline_check.py     # 断网渲染
+python acceptance_check.py  # 全流程验收：启动→六页→报告→断网，输出 PASS 与耗时
 curl -s localhost:8000/api/health
 ```
 
