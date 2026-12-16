@@ -34,6 +34,17 @@ except ImportError:
 
 app = FastAPI()
 
+
+@app.middleware("http")
+async def no_cache_html(request, call_next):
+    """HTML 页面禁止强缓存：重做后刷新即可看到新版，避免旧页驻留。"""
+    resp = await call_next(request)
+    path = request.url.path
+    if path == "/" or path.endswith(".html"):
+        resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+        resp.headers["Pragma"] = "no-cache"
+    return resp
+
 # ---- 每小时快照（临时任务，到点自动停）----
 import threading
 from datetime import datetime as _dt
