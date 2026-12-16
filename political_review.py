@@ -7,6 +7,7 @@
 输出：.workbuddy/m08/political_review.json（逐条增量保存，可断点续跑）
 """
 
+import argparse
 import json
 import os
 import random
@@ -67,14 +68,21 @@ def label(text):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=0, help="本次最多新复核多少条（0=不限）")
+    args = ap.parse_args()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     done = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     items = pick_samples()
     print(f"涉政抽样：{len(items)} 条（已完成 {len(done)}）", flush=True)
+    used = 0
     for platform, r, channel in items:
         nid = r["native_id"]
         if nid in done and done[nid].get("role"):
             continue
+        if args.limit and used >= args.limit:
+            break
+        used += 1
         role, res = label(r["text"])
         labels = res.get("labels") or []
         done[nid] = {

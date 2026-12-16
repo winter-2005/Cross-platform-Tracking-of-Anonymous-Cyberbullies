@@ -115,7 +115,8 @@ async def read_index():
 
 @app.get("/index.html")
 async def read_index_explicit():
-    return FileResponse("大创网页/index.html")
+    # 旧功能页已归档到 _legacy，统一回总览
+    return FileResponse("大创网页/home.html")
 
 @app.get("/home.html")
 async def read_home():
@@ -279,6 +280,25 @@ def analyze_image(payload: dict = Body(...)):
         os.unlink(path)
     if not res.get("ok"):
         return JSONResponse({"error": res.get("error", "视觉模型不可用")}, status_code=503)
+    if payload.get("save"):
+        import hashlib
+        from datetime import datetime as _d
+        store_path = ".workbuddy/m04/media_assets.json"
+        try:
+            data_assets = json.load(open(store_path, encoding="utf-8"))
+        except Exception:
+            data_assets = {}
+        name = payload.get("name") or ("upload_" + hashlib.sha1(raw.encode()).hexdigest()[:8] + ".png")
+        aid = hashlib.sha1((name + ":" + hashlib.sha1(raw.encode()).hexdigest()).encode()).hexdigest()[:16]
+        p = res.get("parsed") or {}
+        data_assets[aid] = {
+            "asset_id": aid, "path": name, "status": "done", "added_at": _d.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "attempts": 1, "error": "",
+            "result": {"parsed": p, "seconds": res.get("seconds")},
+        }
+        os.makedirs(os.path.dirname(store_path), exist_ok=True)
+        json.dump(data_assets, open(store_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        res["saved"] = aid
     return JSONResponse(res)
 
 
@@ -380,6 +400,62 @@ def webdata():
         out["graphStats"] = None
     out["reports"] = _report_files()
     return JSONResponse(out)
+
+
+ALIAS_PATH = ".workbuddy/m05/topic_aliases.json"
+
+
+@app.get("/api/topic/aliases")
+def get_topic_aliases():
+    try:
+        d = json.load(open(ALIAS_PATH, encoding="utf-8"))
+    except Exception:
+        d = {"groups": []}
+    return JSONResponse(d)
+
+
+@app.post("/api/topic/aliases")
+def save_topic_aliases(payload: dict = Body(...)):
+    """新增/更新别名组并重算话题（topic_engine + forecast）。"""
+    canonical = (payload.get("canonical") or "").strip()
+    kws = [str(k).strip() for k in (payload.get("keywords") or []) if str(k).strip()]
+    groups = payload.get("groups")
+    if canonical and kws:
+        try:
+            d = json.load(open(ALIAS_PATH, encoding="utf-8"))
+        except Exception:
+            d = {"groups": []}
+        gs = [g for g in d.get("groups", []) if g.get("canonical") != canonical]
+        gs.append({"canonical": canonical, "keywords": kws})
+        groups = gs
+    if groups is None:
+        return JSONResponse({"error": "需要 canonical + keywords 或 groups"}, status_code=400)
+    os.makedirs(os.path.dirname(ALIAS_PATH), exist_ok=True)
+    json.dump({"groups": groups}, open(ALIAS_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    logs = []
+    for script in ("topic_engine.py", "forecast.py"):
+        r = subprocess.run([sys.executable, script], cwd=os.path.dirname(os.path.abspath(__file__)) or ".",
+                           capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=60)
+        logs.append((r.stdout or r.stderr or "")[-120:])
+    return JSONResponse({"ok": True, "groups": groups, "log": " | ".join(logs)})
+
+
+@app.post("/api/political/review")
+def political_review_run(payload: dict = Body(default={})):
+    """涉政自动复核队列：取 N 条未复核涉政内容，走两阶段判定后刷新渠道数据。"""
+    limit = max(1, min(int(payload.get("limit") or 3), 10))
+    try:
+        r = subprocess.run([sys.executable, "political_review.py", "--limit", str(limit)],
+                           cwd=os.path.dirname(os.path.abspath(__file__)) or ".",
+                           capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=180)
+        out = (r.stdout or r.stderr or "")[-300:]
+        import political_channel
+        political_channel.build()
+        return JSONResponse({"ok": r.returncode == 0, "log": out})
+    except subprocess.TimeoutExpired:
+        return JSONResponse({"error": "复核超时（模型限流），稍后再试"}, status_code=504)
+    except Exception as e:
+        return JSONResponse({"error": f"{type(e).__name__}: {e}"}, status_code=500)
 
 
 @app.get("/api/location")

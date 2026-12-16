@@ -103,6 +103,20 @@
           </div>
         </section>
 
+        <section class="panel span12">
+          <div class="head"><h2>团伙层级图</h2><span class="n" id="hier-n"></span>
+            <span class="right">选簇 · 核心 / 中转 / 外围（结构解释，不代表现实团伙）</span></div>
+          <div class="body">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+              <span class="mini">簇</span>
+              <select id="hier-cluster" class="loc-select"></select>
+              <span class="mini" id="hier-meta"></span>
+            </div>
+            <div id="hier" style="width:100%;height:330px"></div>
+            <div class="mini" style="margin-top:6px">层级依据：k-core/加权度 P90 判核心，中介中心性前 20 判中转；每层只展示回帖数前 5 的成员。</div>
+          </div>
+        </section>
+
         <section class="panel span7">
           <div class="head"><h2>协同群体（簇解释）</h2><span class="n" id="c-n"></span>
             <span class="right">≥5 人社区 · 说明结构聚集原因</span></div>
@@ -262,6 +276,10 @@ function renderProfile(uid) {
       loc.tz_top3 && loc.tz_top3.length ? `<span class="mut" style="font-size:11px"> · 作息 UTC${loc.tz_top3[0].utc >= 0 ? "+" : ""}${loc.tz_top3[0].utc}（相关 ${loc.tz_top3[0].corr}）</span>` : ""
     }${
       (loc.dialect_tags || []).length ? ` · 方言 <span class="tag wait">${loc.dialect_tags.join("/")}</span>` : ""
+    }${
+      loc.self_location ? `<span class="mut" style="font-size:11px"> · 自述 <span class="tag wait">${loc.self_location}</span></span>` : ""
+    }${
+      loc.links_count ? `<span class="mut" style="font-size:11px"> · 外链 ${loc.links_count}</span>` : ""
     }${
       loc.conflict ? `<span class="tag r2" style="margin-left:4px" title="${(loc.conflict_reasons || []).join("；").replace(/"/g, "")}">证据冲突</span>` : ""
     }</span></div>
@@ -458,6 +476,53 @@ document.getElementById("lang").innerHTML = `
   <div class="lang-grid">${langStats.map(([k, v, d]) =>
     `<div class="c"><div class="n">${v}</div><div class="l">${k} · ${d}</div></div>`).join("")}</div>
   <div class="mini" style="margin-top:10px;line-height:1.7">统计维度：繁简倾向、拉丁字符占比、每帖表情数、平均句长、疑问率、方言词命中。仅描述用词习惯，不用于推断籍贯或身份。</div>`;
+
+/* ---------- 团伙层级图 ---------- */
+const hierEl = document.getElementById("hier");
+const hierSel = document.getElementById("hier-cluster");
+const CORE_SET = new Set((groups.core || []).map(x => x.uid));
+const RELAY_SET = new Set((groups.relay || []).map(x => x.uid));
+let hierChart = null;
+function renderHier(name) {
+  const c = clusters.find(x => x.cluster === name) || clusters[0];
+  if (!c || !hierEl) return;
+  const layers = { "核心": [], "中转": [], "外围": [] };
+  (c.members || []).forEach(m => {
+    const l = CORE_SET.has(m.uid) ? "核心" : (RELAY_SET.has(m.uid) ? "中转" : "外围");
+    layers[l].push(m);
+  });
+  const colors = { "核心": "#ff5c5c", "中转": "#f5b544", "外围": "#4cc2ff" };
+  const children = Object.entries(layers).filter(([k, arr]) => arr.length > 0).map(([k, arr]) => {
+    arr.sort((a, b) => (b.posts || 0) - (a.posts || 0));
+    return { name: `${k} ${arr.length} 人`, itemStyle: { color: colors[k] },
+      children: arr.slice(0, 5).map(m => {
+        const p = PMAP[m.uid];
+        return { name: `${(p && p.name) || ("用户" + String(m.uid).slice(-4))} (${m.posts})`,
+          value: m.posts || 0, itemStyle: { color: colors[k] } };
+      }) };
+  });
+  const root = { name: `${c.cluster} · ${c.size}人/${c.posts}帖`, itemStyle: { color: "#9d8cff" }, children };
+  document.getElementById("hier-n").textContent = `${clusters.length} 个 ≥5 人簇`;
+  document.getElementById("hier-meta").textContent = (c.desc || "").slice(0, 46);
+  if (!hierChart) hierChart = echarts.init(hierEl);
+  hierChart.setOption({
+    tooltip: { backgroundColor: "#121924", borderColor: "#2a3648", textStyle: { color: "#e8eef7", fontSize: 11 } },
+    series: [{
+      type: "tree", data: [root], top: "6%", left: "8%", bottom: "6%", right: "20%",
+      symbolSize: 7, initialTreeDepth: 2, expandAndCollapse: false, roam: false,
+      label: { color: "#9fb0c7", fontSize: 11 },
+      leaves: { label: { color: "#cbd5e1", fontSize: 10.5 } },
+      lineStyle: { color: "#2a3648", width: 1, curveness: 0.5 },
+      emphasis: { focus: "descendant" }
+    }]
+  }, true);
+}
+if (hierSel) {
+  hierSel.innerHTML = clusters.map(c => `<option value="${c.cluster}">${c.cluster} · ${c.size} 人 / ${c.posts} 帖</option>`).join("");
+  hierSel.addEventListener("change", () => renderHier(hierSel.value));
+  window.addEventListener("resize", () => { if (hierChart) hierChart.resize(); });
+  renderHier(clusters[0] && clusters[0].cluster);
+}
 
 })();
 </script>

@@ -18,6 +18,8 @@
   .m-item .k { font-size: 11px; color: var(--text-3); }
   .m-item .v { font-family: var(--mono); font-size: 16px; margin-top: 2px; }
   .m-item .note { font-size: 11px; color: var(--text-2); margin-top: 3px; line-height: 1.55; }
+  .pbtn { background: var(--cyan); color: #04121a; border: 0; border-radius: 4px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .pbtn:disabled { opacity: .45; cursor: default; }
 </style>
 </head>
 <body>
@@ -72,6 +74,10 @@
         <section class="panel span5">
           <div class="head"><h2>分流规则与指标</h2><span class="n">口径</span></div>
           <div class="body">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+              <button id="rev-run" class="pbtn">复核下 3 条涉政</button>
+              <span class="mini" id="rev-stat">从抽样队列按顺序取未复核项，走两阶段判定并刷新本页</span>
+            </div>
             <div class="mini" style="line-height:1.8;margin-bottom:8px">
               QG 标 Politically Sensitive → 进本频道，不直接当违规、也不丢弃；<br>
               同一批内容仍过 LLM：判出 <b>R2/R3/R5</b> → 涉政-违法；其余留涉政-观察；<br>
@@ -176,6 +182,28 @@ document.getElementById("w-list").innerHTML = watch.length ? watch.map(v => `
   </div>`).join("") : '<div class="mut">暂无观察样本</div>';
 
 function esc(s) { return String(s == null ? "" : s).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c])); }
+
+// 涉政自动复核队列按钮
+const revBtn = document.getElementById("rev-run"), revStat = document.getElementById("rev-stat");
+if (location.protocol === "file:" && revBtn) {
+  revBtn.disabled = true;
+  if (revStat) revStat.textContent = "静态打开不可用，请通过后端访问";
+}
+revBtn?.addEventListener("click", async () => {
+  revBtn.disabled = true;
+  revStat.textContent = "复核中…（模型较慢，约 20–60 秒）";
+  try {
+    const r = await fetch("/api/political/review", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ limit: 3 }) });
+    const d = await r.json();
+    if (!r.ok || d.error) { revStat.textContent = "失败：" + (d.error || r.status); revBtn.disabled = false; return; }
+    revStat.textContent = "完成，正在刷新…";
+    setTimeout(() => location.reload(), 700);
+  } catch (e) {
+    revStat.textContent = "后端未连接：请运行 start.bat";
+    revBtn.disabled = false;
+  }
+});
 
 })();
 </script>

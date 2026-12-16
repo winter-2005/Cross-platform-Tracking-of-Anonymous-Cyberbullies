@@ -1,4 +1,8 @@
-"""一键演示：采集 → 召回 → 判定 → 风险 → 预警，输出一条时间线。
+"""一键演示（CLI）：采集 → 召回 → 判定 → 风险 → 预警，输出一条时间线。
+
+网页演示用 `python start.py` 打开六页：
+/home.html 总览 · /analysis.html 研判台 · /political.html 涉政频道 ·
+/graph.html 图谱 · /report.html 报告 · /legal.html 法条检索
 
 用法：
     python demo.py                      # 影视区 1 帖，最多判 8 条候选
@@ -121,10 +125,13 @@ def main():
     print(f"    预警 {len(alerts)} 条")
     result = {"board": args.board, "threads": tids, "collected": len(rows),
               "candidates": len(cands), "labelled": labelled, "alerts": alerts,
-              "timeline": timeline, "total_seconds": round(time.time() - t_all, 1)}
+              "timeline": timeline, "total_seconds": round(time.time() - t_all, 1),
+              "pages": ["/home.html", "/analysis.html", "/political.html",
+                        "/graph.html", "/report.html", "/legal.html"]}
     json.dump(result, open(os.path.join(work, "result.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print(f"\n总耗时 {result['total_seconds']}s | 结果: {work}/result.json")
+    print("网页查看：python start.py → /home.html（六页：总览·研判台·涉政频道·图谱·报告·法条检索）")
 
 
 def tid_of(rows, text):

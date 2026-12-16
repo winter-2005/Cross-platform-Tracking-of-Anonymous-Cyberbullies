@@ -14,6 +14,7 @@
 import json
 import math
 import os
+import re
 import time
 from collections import Counter
 
@@ -22,6 +23,10 @@ RAW = ".workbuddy/m01/hupu_raw.json"
 TOPICS = ".workbuddy/m05/topics.json"
 LANG = ".workbuddy/m09/language.json"
 NE_DONGBEI = {"黑龙江", "吉林", "辽宁"}
+
+PROV_JOIN = "|".join(sorted(["北京","天津","上海","重庆","河北","山西","辽宁","吉林","黑龙江","江苏","浙江","安徽","福建","江西","山东","河南","湖北","湖南","广东","海南","四川","贵州","云南","陕西","甘肃","青海","台湾","内蒙古","广西","西藏","宁夏","新疆","香港","澳门"], key=len, reverse=True))
+SELF_RE = re.compile(r"(?:我在|人在|坐标|身在|来自|回)(?:" + PROV_JOIN + r")")
+URL_RE = re.compile(r"https?://\S+")
 
 PROVINCES = {
     "北京", "天津", "上海", "重庆", "河北", "山西", "辽宁", "吉林", "黑龙江",
@@ -113,10 +118,16 @@ def main():
         if not uid:
             continue
         names[uid] = r.get("author_name") or ("用户" + uid[-4:])
-        d = by_author.setdefault(uid, {"posts": 0, "tags": [], "hours": Counter()})
+        d = by_author.setdefault(uid, {"posts": 0, "tags": [], "hours": Counter(),
+                                       "self": Counter(), "links": set()})
         d["posts"] += 1
         if r.get("ip_location"):
             d["tags"].append(r["ip_location"])
+        txt = r.get("text") or ""
+        for m in SELF_RE.findall(txt):
+            d["self"][m[-2:] if m[-2:] in PROVINCES else m] += 1
+        for u in URL_RE.findall(txt):
+            d["links"].add(u[:120])
         t = (r.get("created_at") or "")
         if len(t) >= 13:
             try:
@@ -127,10 +138,21 @@ def main():
     accounts = []
     for uid, d in by_author.items():
         ev = evidence(d["tags"])
+        self_loc = (d["self"].most_common(1)[0][0] if d.get("self") else "")
+        if not ev.get("province") and self_loc:
+            ev = {"province": self_loc, "confidence": 0.35, "consistent": None,
+                  "area_type": "province" if self_loc in PROVINCES else "other",
+                  "evidence_n": 1, "total_tags": 1, "dist": {self_loc: 1},
+                  "source": "自述地名", "note": "无 IP 属地，仅正文自述地名（可能不实）"}
+        else:
+            ev["source"] = "IP属地" if ev.get("province") else ""
         tz = tz_estimate(d["hours"], d["posts"])
         dial = (lang.get(uid) or {}).get("tags") or []
         conflicts = conflict_check(ev.get("province", ""), ev.get("area_type"), tz[0] if tz else None, dial)
+        if self_loc and d["tags"] and ev.get("source") == "IP属地" and self_loc != ev.get("province"):
+            conflicts.append(f"自述“{self_loc}”与 IP 属地 {ev.get('province')} 不一致")
         accounts.append({"uid": uid, "name": names[uid], "posts": d["posts"], **ev,
+                         "self_location": self_loc, "links_count": len(d.get("links") or []),
                          "tz_top3": tz, "dialect_tags": dial,
                          "conflict": bool(conflicts), "conflict_reasons": conflicts})
     accounts.sort(key=lambda x: (-x["posts"], -x["confidence"], x["uid"]))

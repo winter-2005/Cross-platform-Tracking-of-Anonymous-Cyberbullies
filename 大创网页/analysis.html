@@ -144,6 +144,12 @@
               <div id="imgres" style="flex:1;min-width:220px"></div>
             </div>
             <div class="mini" id="asset-stat" style="margin-top:8px"></div>
+            <div style="margin-top:10px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+              <label for="imgfiles" class="up" style="min-width:130px;padding:12px 14px">批量导入（多选）<br><span class="mini">逐张识别 · 写入媒体资产库</span>
+                <input id="imgfiles" type="file" accept="image/*" multiple style="display:none">
+              </label>
+              <div id="imgqueue" style="flex:1;min-width:200px"></div>
+            </div>
           </div>
         </section>
 
@@ -363,15 +369,45 @@ go?.addEventListener('click',async()=>{
 });
 
 
-// 媒体资产队列状态（image_queue.py 写入）
-if (location.protocol !== 'file:') {
+// 批量导入图片：逐张识别 + 写入媒体资产库
+const imgfiles = document.getElementById('imgfiles'), iq = document.getElementById('imgqueue');
+if (location.protocol === 'file:' && imgfiles) imgfiles.disabled = true;
+imgfiles?.addEventListener('change', async () => {
+  const fs = [...imgfiles.files];
+  if (!fs.length) return;
+  iq.innerHTML = fs.map((f, i) => `<div class="live-row" id="iq-${i}"><span class="tag wait">等待</span> <span class="txt">${f.name}</span> <span class="mini"></span></div>`).join('');
+  for (let i = 0; i < fs.length; i++) {
+    const f = fs[i], row = document.getElementById('iq-' + i);
+    row.querySelector('.tag').textContent = '识别中'; row.querySelector('.tag').className = 'tag r4';
+    try {
+      const b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); });
+      const r = await fetch('/api/image', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image: b64, save: true, name: f.name }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || ('HTTP ' + r.status));
+      const p = d.parsed || {}, fu = (p.fused || {}).labels || [];
+      row.querySelector('.tag').textContent = '完成'; row.querySelector('.tag').className = 'tag ok';
+      row.querySelector('.mini').textContent = (fu.length ? ('R ' + fu.join('/') + ' · ') : '') + (p.desc || '').slice(0, 34);
+    } catch (e) {
+      row.querySelector('.tag').textContent = '失败'; row.querySelector('.tag').className = 'tag r2';
+      row.querySelector('.mini').textContent = String(e.message || e).slice(0, 48);
+    }
+  }
+  imgfiles.value = '';
+  loadAssetStat();
+});
+
+// 媒体资产队列状态（image_queue.py / 页面批量导入写入）
+function loadAssetStat() {
+  if (location.protocol === 'file:') return;
   fetch('/api/image/assets').then(r => r.ok ? r.json() : null).then(d => {
     const el = document.getElementById('asset-stat');
     if (!el || !d) return;
     const st = Object.entries(d.status || {}).map(([k, v]) => k + ' ' + v).join(' / ') || '空';
-    el.textContent = `媒体资产库：${d.total} 张（${st}）` + (d.recent && d.recent.length ? ` · 最近：${d.recent[d.recent.length - 1].file}` : ' · 运行 image_queue.py 批量入库');
+    el.textContent = `媒体资产库：${d.total} 张（${st}）` + (d.recent && d.recent.length ? ` · 最近：${d.recent[d.recent.length - 1].file}` : ' · 运行 image_queue.py 或上方批量导入');
   }).catch(() => {});
 }
+loadAssetStat();
 function escapeHtml(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 })();
