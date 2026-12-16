@@ -16,6 +16,8 @@ import hashlib
 import json
 import os
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime
 
 STORE = ".workbuddy/m04/media_assets.json"
@@ -24,6 +26,68 @@ EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 
 def now():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+SCHEMA_STATUS = {"pending": "pending", "done": "vlm_done", "failed": "failed"}
+
+
+def to_row(asset):
+    """本地资产 → Supabase media_assets 表行（规划 §3.3 schema）。"""
+    parsed = (asset.get("result") or {}).get("parsed") or {}
+    fused = parsed.get("fused") or {}
+    status = asset.get("status") or "pending"
+    db_status = "labeled" if (status == "done" and fused.get("labels")) else SCHEMA_STATUS.get(status, status)
+    return {
+        "media_id": asset.get("asset_id") or "",
+        "post_id": asset.get("post_id"),
+        "url": asset.get("url") or "",
+        "storage_path": asset.get("path") or "",
+        "status": db_status,
+        "ocr_text": parsed.get("text") or "",
+        "ocr_conf": None,
+        "vlm_json": {
+            "parsed": parsed,
+            "fused": fused or None,
+            "seconds": (asset.get("result") or {}).get("seconds"),
+            "attempts": asset.get("attempts", 0),
+            "local_status": status,
+            "added_at": asset.get("added_at"),
+        },
+        "err": asset.get("error") or "",
+        "updated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+    }
+
+
+def sync_supabase(data=None, timeout=20):
+    """本地 media_assets → Supabase 表 upsert。尽力而为，失败只返回信息不抛错。"""
+    data = load() if data is None else data
+    rows = [to_row(v) for v in data.values() if (v.get("asset_id") or v.get("path"))]
+    if not rows:
+        return {"status": "empty", "synced": 0, "detail": "本地没有媒体资产"}
+    try:
+        import config
+        url, key = config.get_supabase()
+    except Exception as e:
+        return {"status": "error", "synced": 0, "detail": f"config: {e}"}
+    if not url or not key:
+        return {"status": "skipped", "synced": 0, "detail": "missing_supabase_config"}
+    req = urllib.request.Request(
+        f"{url}/rest/v1/media_assets?on_conflict=media_id",
+        data=json.dumps(rows, ensure_ascii=False).encode("utf-8"),
+        headers={"apikey": key, "Authorization": "Bearer " + key,
+                 "Content-Type": "application/json",
+                 "Prefer": "resolution=merge-duplicates,return=minimal"},
+        method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            ok = r.status in (200, 201, 204)
+            return {"status": "ok" if ok else "error", "synced": len(rows) if ok else 0,
+                    "detail": f"HTTP {r.status}"}
+    except urllib.error.HTTPError as e:
+        return {"status": "error", "synced": 0,
+                "detail": f"HTTP {e.code} {e.read().decode('utf-8', 'ignore')[:160]}"}
+    except Exception as e:
+        return {"status": "error", "synced": 0, "detail": f"{type(e).__name__}: {e}"}
 
 
 def load():
@@ -55,6 +119,8 @@ def main():
     ap.add_argument("--retry-failed", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--sync", action="store_true", help="只把本地资产同步到 Supabase media_assets 表")
+    ap.add_argument("--no-sync", action="store_true", help="只落本地，不推 Supabase")
     args = ap.parse_args()
 
     data = load()
@@ -65,6 +131,10 @@ def main():
         for k, v in list(data.items())[-8:]:
             p = (v.get("result") or {}).get("parsed") or {}
             print(f"  {v.get('status'):<7} {k} {os.path.basename(v.get('path', ''))} | {(p.get('desc') or v.get('error') or '')[:50]}")
+        return
+
+    if args.sync and not args.dir:
+        print("Supabase media_assets 同步:", sync_supabase(data))
         return
 
     if not args.dir or not os.path.isdir(args.dir):
@@ -103,6 +173,10 @@ def main():
             asset["status"] = "failed"
             asset["error"] = str(res.get("error") or "视觉模型不可用")[:200]
         save(data)   # 每张落盘，断点续跑
+        if not args.no_sync:
+            sy = sync_supabase(data)
+            if sy.get("status") != "ok":
+                print(f"  [supabase] {sy.get('status')}: {sy.get('detail')}", flush=True)
         p = (asset.get("result") or {}).get("parsed") or {}
         print(f"[{i}/{len(todo)}] {asset['status']:<7} {round(time.time() - t0, 1)}s "
               f"{os.path.basename(asset['path'])[:28]} | {(p.get('desc') or asset['error'])[:40]}", flush=True)
@@ -110,6 +184,8 @@ def main():
     from collections import Counter
     c = Counter(v.get("status") for v in data.values())
     print("完成 |", dict(c), "| 存储:", STORE)
+    if not args.no_sync:
+        print("Supabase 同步:", sync_supabase(data))
 
 
 if __name__ == "__main__":

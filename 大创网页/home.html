@@ -291,7 +291,13 @@ document.getElementById("idx").innerHTML = idx.map(([n, l]) =>
 // 走向预测（Logistic）
 const FC = D.forecast || {};
 const fcNote = document.getElementById("fc-note");
-if (fcNote) fcNote.textContent = FC.ready ? `${(FC.topics || []).length} 个话题 · 未回测` : "暂无可拟合话题";
+if (fcNote) {
+  const bt = FC.backtest;
+  fcNote.textContent = !FC.ready ? "暂无可拟合话题"
+    : (bt && bt.points
+      ? `${(FC.topics || []).length} 个话题 · 回测 MAPE ${bt.mape}% · 区间覆盖 ${bt.coverage_pct}%`
+      : `${(FC.topics || []).length} 个话题 · 未回测`);
+}
 const fcRows = document.getElementById("fc-rows");
 if (fcRows) {
   fcRows.innerHTML = (FC.topics || []).map(x => `<tr>

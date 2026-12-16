@@ -299,7 +299,19 @@ def analyze_image(payload: dict = Body(...)):
         os.makedirs(os.path.dirname(store_path), exist_ok=True)
         json.dump(data_assets, open(store_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         res["saved"] = aid
+        try:
+            from image_queue import sync_supabase
+            res["supabase"] = sync_supabase(data_assets)
+        except Exception as e:
+            res["supabase"] = {"status": "error", "synced": 0, "detail": str(e)}
     return JSONResponse(res)
+
+
+@app.post("/api/image/sync")
+def image_sync():
+    """把本地媒体资产（media_assets.json）同步到 Supabase media_assets 表。"""
+    from image_queue import sync_supabase
+    return JSONResponse(sync_supabase())
 
 
 @app.get("/api/event_wade")

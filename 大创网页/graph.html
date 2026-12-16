@@ -164,7 +164,7 @@
                 <div id="loc-dist"></div>
               </div>
             </div>
-            <div class="mini" style="margin-top:8px">关键发声者按同帖回帖数排序（平台无楼层树，不代表传播链）；属地只说明发帖出口，不等于现居地；时区/方言与属地矛盾时标「冲突」。</div>
+            <div class="mini" style="margin-top:8px">关键发声者按同帖回帖数排序（平台无楼层树，不代表传播链）；属地只说明发帖出口，不等于现居地；时区/方言与属地矛盾时标「冲突」。时区作息为弱证据：n&lt;5 不输出，n&lt;10 置信度上限 0.4。</div>
           </div>
         </section>
 
@@ -273,7 +273,7 @@ function renderProfile(uid) {
       loc.province ? `<span class="tag">${loc.province}</span> <span class="mut" style="font-size:11px">置信 ${(loc.confidence || 0).toFixed(2)} · ${loc.evidence_n}/${loc.total_tags} 条一致</span>`
       : '<span class="mut" style="font-size:11px">无公开 IP 属地</span>'
     }${
-      loc.tz_top3 && loc.tz_top3.length ? `<span class="mut" style="font-size:11px"> · 作息 UTC${loc.tz_top3[0].utc >= 0 ? "+" : ""}${loc.tz_top3[0].utc}（相关 ${loc.tz_top3[0].corr}）</span>` : ""
+      loc.tz_top3 && loc.tz_top3.length ? `<span class="mut" style="font-size:11px"> · 作息 UTC${loc.tz_top3[0].utc >= 0 ? "+" : ""}${loc.tz_top3[0].utc}（相关 ${loc.tz_top3[0].corr}${loc.tz_top3[0].confidence != null ? "，置信 " + loc.tz_top3[0].confidence : ""}${loc.tz_top3[0].low_sample ? "，低样本上限 0.4" : ""}）</span>` : ""
     }${
       (loc.dialect_tags || []).length ? ` · 方言 <span class="tag wait">${loc.dialect_tags.join("/")}</span>` : ""
     }${

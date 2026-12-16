@@ -67,8 +67,14 @@ def evidence(tags):
 
 
 def tz_estimate(hours, posts):
-    """24 维活跃小时直方图 × 25 个时区模板（UTC-12..+12）相关，返回 Top3。"""
-    if not hours:
+    """24 维活跃小时直方图 × 25 个时区模板（UTC-12..+12）相关，返回 Top3。
+
+    小样本规则（规划 §9.3 / M9 验收）：
+      - n（发帖数）< 5：不输出；
+      - n < 10：置信度上限 0.4，并标 low_sample；
+      - 概率：25 个时区相关值做 softmax（温度 0.05）；confidence = 概率（受上限约束）。
+    """
+    if not hours or posts < 5:
         return []
     hist = [hours.get(h, 0) for h in range(24)]
     total = sum(hist) or 1
@@ -84,9 +90,18 @@ def tz_estimate(hours, posts):
         corr = sum(a * b for a, b in zip(hv, tv)) / (nv * tv_n)
         res.append({"utc": off, "corr": round(corr, 3)})
     res.sort(key=lambda x: -x["corr"])
+    mx = res[0]["corr"]
+    exps = [math.exp((x["corr"] - mx) / 0.05) for x in res]
+    z = sum(exps) or 1.0
+    for x, e in zip(res, exps):
+        x["prob"] = round(e / z, 3)
     top = res[:3]
-    if posts < 5:
-        top[0]["low_sample"] = True
+    for x in top:
+        conf = x["prob"]
+        if posts < 10:
+            conf = min(conf, 0.4)
+            x["low_sample"] = True
+        x["confidence"] = round(conf, 3)
     return top
 
 
@@ -214,7 +229,8 @@ def main():
     out = {
         "generated_at": time.strftime("%Y-%m-%d %H:%M"),
         "note": "省份级位置证据：主证据为平台公示 IP 属地（可被代理掩盖，只代表发帖出口）；"
-                "时区作息（24 维直方图×25 模板）与方言用词只作辅证；与属地矛盾时标「证据冲突」并列展示，不硬下结论。"
+                "时区作息（24 维直方图×25 模板）与方言用词只作辅证，时区作息 n<5 不输出、n<10 置信度上限 0.4；"
+                "与属地矛盾时标「证据冲突」并列展示，不硬下结论。"
                 "关键发声者按同帖回帖数排序，平台无楼层树，不代表传播链。",
         "coverage": round(coverage, 4),
         "source": "虎扑回复页「发布于 XX」字段",
