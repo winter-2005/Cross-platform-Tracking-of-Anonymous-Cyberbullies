@@ -74,6 +74,7 @@
       <div class="right">
         <span class="chip ok">同帖共现</span>
         <span class="chip" id="g-count">—</span>
+        <a class="chip" id="g-mode" href="/graph.html?nodes=300" title="切换到前 300 节点">300 节点</a>
       </div>
     </div>
 
@@ -83,7 +84,7 @@
       <div class="grid">
         <section class="panel span8">
           <div class="head"><h2>账号共现网络</h2><span class="n" id="g-n"></span>
-            <span class="right">权重前 60 · 按社区着色 · 点击节点看画像</span></div>
+            <span class="right" id="g-desc">按社区着色 · 点击节点看画像</span></div>
           <div class="body graph-wrap">
             <div class="tl-bar">
               <button id="tl-play" class="tl-btn" title="按首现时间回放网络">▶ 回放</button>
@@ -176,6 +177,12 @@
 (async () => {
 
 const D = await loadData();
+if (new URLSearchParams(location.search).get("nodes") === "300" && location.protocol !== "file:") {
+  try {
+    const r = await fetch("/data/graph_300.json");
+    if (r.ok) D.graph = await r.json();
+  } catch (e) {}
+}
 const fmt = n => Number(n || 0).toLocaleString("en-US");
 const G = D.graph || { nodes: [], links: [], categories: [] };
 const gs = D.graphStats || {};
@@ -201,6 +208,16 @@ const kpis = [
 document.getElementById("kpis").innerHTML = kpis.map(([k, v, d]) =>
   `<div class="kpi"><div class="k"><span>${k}</span></div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
 document.getElementById("g-count").textContent = `展示 ${G.nodes.length} 节点 / ${G.links.length} 边`;
+const gdesc = document.getElementById("g-desc");
+if (gdesc) gdesc.textContent = `权重前 ${G.timeline && G.timeline.steps ? (G.nodes.length === 300 ? 300 : 60) : G.nodes.length} · 按社区着色 · 点击节点看画像`;
+(function () {
+  const is300 = new URLSearchParams(location.search).get("nodes") === "300";
+  const a = document.getElementById("g-mode");
+  if (a) {
+    a.textContent = is300 ? "回到 60 节点" : "300 节点";
+    a.href = is300 ? "/graph.html" : "/graph.html?nodes=300";
+  }
+})();
 
 /* ---------- 图谱 ---------- */
 const PALETTE = ["#4cc2ff", "#f5b544", "#35c98a", "#9d8cff", "#ff5c5c", "#38bdf8", "#fb923c", "#2dd4bf"];

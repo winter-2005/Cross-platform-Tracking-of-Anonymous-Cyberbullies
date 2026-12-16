@@ -48,6 +48,35 @@ def _b64(path, max_side=900):
         return f"data:{mime};base64," + base64.b64encode(open(path, "rb").read()).decode()
 
 
+
+CUE_TO_LABEL = {
+    "隐私": "R1", "隐私泄露": "R1", "人身攻击": "R1", "威胁": "R2",
+    "煽动": "R2", "群体贬损": "R4", "歧视": "R4", "造谣": "R3",
+}
+
+
+def fuse(parsed):
+    """图文融合（L3 简化）：把图片线索确定性映射到 R1–R5，不额外调模型。
+    只有通过原文校验的线索才进来（上限 3 条）；无客观线索时返回空，宁缺勿滥。"""
+    cues = parsed.get("cues") or []
+    labels, ev = set(), []
+    for c in cues:
+        if isinstance(c, dict):
+            t = c.get("type") or ""
+            q = c.get("quote") or ""
+        else:
+            t, q = str(c), ""
+        lb = CUE_TO_LABEL.get(t)
+        if lb:
+            labels.add(lb)
+        ev.append({"type": t, "quote": q, "label": lb or ""})
+    return {
+        "labels": sorted(labels),
+        "intensity": 3 if "R2" in labels else (2 if labels else 0),
+        "evidence": ev,
+        "note": "由图片线索确定性映射到 R1–R5；OCR 可能有错字，仅作辅助证据",
+    }
+
 def analyze(path, retries=8, wait=45):
     url = config.get_glm_base_url() + "/chat/completions"
     body = {
@@ -84,6 +113,7 @@ def analyze(path, retries=8, wait=45):
                     if len(q) >= 4 and q in text:
                         kept.append(c)
                 parsed["cues"] = kept
+                parsed["fused"] = fuse(parsed)
                 return {"ok": True, "parsed": parsed, "path": path}
             except json.JSONDecodeError:
                 return {"ok": True, "raw": content, "parsed": None, "path": path}

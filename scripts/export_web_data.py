@@ -58,7 +58,7 @@ def export_risk():
     print("risk:", len(out))
 
 
-def export_graph(top_n=60):
+def export_graph(top_n=60, filename="graph.json"):
     rows = json.load(open(RAW, encoding="utf-8"))
     by_thread = {}
     name = {}
@@ -145,8 +145,8 @@ def export_graph(top_n=60):
     cats = sorted({n["category"] for n in nodes})
     json.dump({"nodes": nodes, "links": links, "categories": cats,
                "timeline": {"steps": steps, "max_date": max_date}},
-              open(f"{OUT_DIR}/graph.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("graph:", len(nodes), "nodes", len(links), "links | 时间轴", len(steps), "步")
+              open(f"{OUT_DIR}/{filename}", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("graph:", len(nodes), "nodes", len(links), "links | 时间轴", len(steps), "步", "|", filename)
     for st in steps:
         print("   ", st["label"], st["nodes"], "节点", st["edges"], "边")
 
@@ -212,5 +212,6 @@ if __name__ == "__main__":
     os.makedirs(OUT_DIR, exist_ok=True)
     export_risk()
     export_graph()
+    export_graph(300, "graph_300.json")
     export_funnel()
     export_bundle()

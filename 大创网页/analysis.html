@@ -278,9 +278,16 @@ file?.addEventListener('change',async()=>{
     const cues=(p.cues||[]).map(c=>typeof c==='string'
       ? `<span class="chip lv-中">${c}</span>`
       : `<span class="chip lv-中" title="${(c.quote||'').replace(/"/g,'')}">${c.type}</span>`).join(' ') || '<span class="txt">未发现明确线索</span>';
+    const fused = p.fused || {};
+    const fl = (fused.labels || []);
+    const fusedHtml = fl.length
+      ? `<div style="margin:6px 0"><span class="tag r2">图文融合</span> ${fl.map(x=>`<span class="tag">${x}</span>`).join(" ")}
+           <span class="mut" style="font-size:11.5px;margin-left:6px">强度 ${fused.intensity || 0} · 由图片线索映射，仅作辅助</span></div>`
+      : `<div class="txt" style="margin:6px 0;font-size:11.5px">图文融合：未映射到 R1–R5（线索为空）</div>`;
     res.innerHTML=`
       <div class="txt" style="margin-bottom:6px"><b style="color:var(--text)">描述</b>：${p.desc||'—'}</div>
       <div style="margin:8px 0">${cues}</div>
+      ${fusedHtml}
       <details style="margin-top:6px"><summary class="txt" style="cursor:pointer">OCR 全文（可能有错字）</summary>
         <div class="txt" style="max-height:160px;overflow:auto;white-space:pre-wrap;margin-top:6px;font-size:12px">${(p.text||'').replace(/[<>&]/g,'')}</div>
       </details>
