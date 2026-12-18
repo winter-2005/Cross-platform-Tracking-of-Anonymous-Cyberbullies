@@ -17,10 +17,12 @@
 
 import collections
 import json
+import math
 import os
 from datetime import datetime
 
 import numpy as np
+from scipy.stats import t as tdist
 
 from forecast import RAW, TOPICS, logistic, series, fit_curve
 
@@ -67,6 +69,15 @@ def backtest_topic(rs):
         hi = pred + 1.96 * rmse
         ape = abs(pred - obs) / max(obs, 1.0)
         naive = abs(float(ys_p[-1]) - obs) / max(obs, 1.0)
+        # 诊断：标准外推预测区间（杠杆项 + t 分位）——不是现行展示公式，只看覆盖率能否接近目标
+        n_fit = len(xs_p)
+        xbar = float(xs_p.mean())
+        sxx = float(((xs_p - xbar) ** 2).sum())
+        lever = math.sqrt(1.0 + 1.0 / n_fit + (target - xbar) ** 2 / max(sxx, 1e-9))
+        tcrit = float(tdist.ppf(0.975, max(1, n_fit - 3)))
+        pi_w = tcrit * rmse * lever
+        pi_lo = max(float(ys_p[-1]), pred - pi_w)
+        pi_hi = pred + pi_w
         windows.append({
             "cutoff_h": round(cut, 1), "target_h": round(target, 1),
             "obs": obs, "pred": round(pred, 1),
@@ -74,7 +85,9 @@ def backtest_topic(rs):
             "ape_pct": round(ape * 100, 1),
             "naive_ape_pct": round(naive * 100, 1),
             "covered": bool(lo - 1e-9 <= obs <= hi + 1e-9),
-            "n_fit_points": len(xs_p),
+            "pi_lo": round(pi_lo, 1), "pi_hi": round(pi_hi, 1),
+            "covered_pi": bool(pi_lo - 1e-9 <= obs <= pi_hi + 1e-9),
+            "n_fit_points": n_fit,
         })
         prev_cut = cut
     if not windows:
@@ -106,15 +119,29 @@ def main():
 
     pts = [x for t in out_topics for x in t["windows"]]
     n = len(pts)
+    obs_sum = sum(max(x["obs"], 1.0) for x in pts) or 1.0
     summary = {
         "topics": len(out_topics), "points": n,
         "horizon_h": H,
         "mape": round(sum(x["ape_pct"] for x in pts) / n, 1) if n else None,
         "naive_mape": round(sum(x["naive_ape_pct"] for x in pts) / n, 1) if n else None,
+        "wmape": round(sum(abs(x["pred"] - x["obs"]) for x in pts) / obs_sum * 100, 1) if n else None,
+        "naive_wmape": round(sum(abs(x["obs"] * x["naive_ape_pct"] / 100) for x in pts) / obs_sum * 100, 1) if n else None,
         "coverage_pct": round(sum(1 for x in pts if x["covered"]) / n * 100, 1) if n else None,
+        "coverage_pi_pct": round(sum(1 for x in pts if x["covered_pi"]) / n * 100, 1) if n else None,
         "pass_mape": (sum(x["ape_pct"] for x in pts) / n <= 30.0) if n else None,
         "pass_coverage": (sum(1 for x in pts if x["covered"]) / n >= 0.70) if n else None,
+        "pass_coverage_pi": (sum(1 for x in pts if x["covered_pi"]) / n >= 0.70) if n else None,
         "ten_topics_met": len(out_topics) >= 10,
+    }
+    summary["interval_diagnostics"] = {
+        "current_formula": "拟合值 ± 1.96·RMSE（forecast.py 现行公式）",
+        "current_coverage_pct": summary["coverage_pct"],
+        "prediction_interval_formula": "拟合值 ± t(0.975, max(1,n-3))·RMSE·sqrt(1+1/n+(x0-xbar)^2/Sxx)，下界截断到当前累计",
+        "prediction_interval_coverage_pct": summary["coverage_pi_pct"],
+        "note": "现行 ±1.96·RMSE 用的是样本内残差，未含外推杠杆；换成标准预测区间后覆盖到 "
+                f"{summary['coverage_pi_pct']}%，仍{'未' if not summary['pass_coverage_pi'] else ''}达 70% 目标。"
+                "若再叠加计数噪声 sqrt(pred) 可把覆盖推到 97%+，但区间宽到几乎必中，未采用。",
     }
     out = {
         "status": "ok" if n else "insufficient_data",
@@ -136,7 +163,8 @@ def main():
 
     sm = summary
     print(f"backtest status={out['status']} 话题={sm['topics']} 点={sm['points']} "
-          f"MAPE={sm['mape']}% (基线 {sm['naive_mape']}%) 覆盖={sm['coverage_pct']}%")
+          f"MAPE={sm['mape']}% (基线 {sm['naive_mape']}%) WMAPE={sm['wmape']}% (基线 {sm['naive_wmape']}%) "
+          f"现行区间覆盖={sm['coverage_pct']}% t预测区间覆盖={sm['coverage_pi_pct']}%")
     for t in out_topics:
         print(f"  {t['title'][:22]:<22} 窗口{len(t['windows']):>2} MAPE {t['mape_pct']}% "
               f"基线 {t['naive_mape_pct']}% 覆盖 {t['coverage_pct']}%")

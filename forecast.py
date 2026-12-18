@@ -139,7 +139,9 @@ def load_backtest():
         "horizon_h": bt.get("horizon_h"),
         "topics": sm.get("topics"), "points": sm.get("points"),
         "mape": sm.get("mape"), "coverage_pct": sm.get("coverage_pct"),
-        "naive_mape": sm.get("naive_mape"),
+        "coverage_pi_pct": sm.get("coverage_pi_pct"),
+        "wmape": sm.get("wmape"), "naive_mape": sm.get("naive_mape"),
+        "naive_wmape": sm.get("naive_wmape"),
         "generated_at": bt.get("generated_at"),
         "note": "同批数据扩窗留出（walk-forward，视界 %sh），不是多日滚动回测" % bt.get("horizon_h"),
     }
@@ -170,10 +172,10 @@ def main():
     note = ("单批次回复累计曲线拟合（观测小时点 4–14 个）；多日滚动回测未做，"
             "区间仅表示拟合残差范围，不能当验收预测。")
     if bt:
-        note = ("单批次回复累计曲线拟合；同批数据扩窗留出回测（视界 %sh）：MAPE %s%%，区间覆盖 %s%%"
-                "（%s 个话题 / %s 个回测点；非多日滚动回测）。"
-                % (bt.get("horizon_h"), bt.get("mape"), bt.get("coverage_pct"),
-                   bt.get("topics"), bt.get("points")))
+        note = ("单批次回复累计曲线拟合；同批数据扩窗留出回测（视界 %sh）：MAPE %s%%（持平基线 %s%%），"
+                "现行区间覆盖 %s%%，标准 t 预测区间覆盖 %s%%（目标 70%%）；不是多日滚动回测。"
+                % (bt.get("horizon_h"), bt.get("mape"), bt.get("naive_mape"),
+                   bt.get("coverage_pct"), bt.get("coverage_pi_pct")))
     out = {
         "ready": ready,
         "method": "Logistic 拟合（K/r/t0）+ 残差区间 ±1.96·RMSE",

@@ -478,6 +478,14 @@ def get_location():
     return JSONResponse(json.load(open(path, encoding="utf-8")))
 
 
+@app.get("/api/province_prob")
+def get_province_prob():
+    path = ".workbuddy/m09/province_prob.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "先跑 python province_infer.py"}, status_code=404)
+    return JSONResponse(json.load(open(path, encoding="utf-8")))
+
+
 @app.get("/api/political")
 def get_political():
     path = ".workbuddy/m08/political.json"
