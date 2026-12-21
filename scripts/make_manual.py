@@ -614,6 +614,7 @@ def sec4(doc):
     doc.bullet("**筛选漏斗**：采集总数 → 召回候选 → 判定命中 → 高危的逐级数量（KPI 卡片）。")
     doc.bullet("**预警与待核**：当前告警与等待人工核验的高风险项。")
     doc.bullet("**现场采集**：下拉选板块（步行街主干道 / 影视区 / 篮球场 / 足球场）+ 帖子数（1–3）→ 点「开始采集」。会实时抓取虎扑该板块热帖并跑召回/判定（受网络与 GLM 限流影响，约 10–30 秒或更久），进度条显示 采集数/候选数/耗时，结果写回本地数据文件。")
+    doc.bullet("**微博 / 贴吧采集与自动更新**（网页主操作入口）：两块表单——微博填「热搜 / 页数 / 热评 / 关键词」，贴吧填「热榜 / 每源帖 / 回复 / 吧名」，点「采集微博并更新」或「采集贴吧并更新」即可；面板会逐步显示任务日志（采集脚本 → topic_engine → forecast_backtest → forecast → political_channel → export_web_data），全部完成后页面自动刷新，采集内容已自动写入 weibo_raw.json / tieba_raw.json，首页榜单、预测、报告数据同步更新。另有「重算全部数据」按钮（不重新采集，只重跑流水）。")
     doc.bullet("**图片研判**：拖入或选择一张图片 → 调用视觉模型（glm-4.6v-flash）输出描述 / 图中文字 / 有害线索 / 融合后的 R1–R5 提示；可勾选保存到媒体资产。支持批量导入目录生成队列（断点续跑，失败可重试）与「同步」按钮（写入 Supabase media_assets 表）。")
     doc.bullet("**账号共现网络**：权重前 60 节点缩略图，点击节点显示画像卡（与图谱页一致）。")
     doc.bullet("**口径与限制**：页面底部说明数据来源与指标口径（答辩被问时可直接指给评委看）。")
@@ -650,73 +651,88 @@ def sec4(doc):
 
 def sec5(doc):
     doc.h1("05  数据采集与更新操作")
-    doc.h2("5.1  采集前检查")
-    doc.p("先跑 `python probe_platforms.py` 确认两个 PASS；否则先过登录态（见 2.4）。采集脚本都有礼貌间隔（默认 sleep 0.8–1.2 秒），不要并发猛刷。")
-    doc.h2("5.2  微博采集（热搜 / 关键词 / 热评）")
-    doc.code("""# 热搜前 10 条当关键词，翻 1 页，每条微博抓前 10 条热评
-python weibo_collect.py --hot 10 --pages 1 --comments 10
+    doc.p("日常使用**不需要敲命令**：配置好并启动服务后，打开研判台即可在网页上完成采集、保存与更新。本章第 5.1 节是网页操作（推荐）；命令行脚本仅作排障、批量或后台重算的备用手段。")
 
-# 指定关键词
-python weibo_collect.py --queries 库里复出,韦德儿子 --pages 2""")
+    doc.h2("5.1  网页操作（推荐，打开研判台即可用）")
+    doc.p("入口：侧栏「研判台」→ 找到 **「微博 / 贴吧采集与自动更新」** 面板（位于「预警与待核」下方）。")
+    doc.h3("操作步骤")
+    doc.bullet("**微博采集**：填「热搜」（抓热搜前 N 条当关键词，0–20）、「页数」1–3、「热评」（每条微博抓前 K 条评论，0–20）；也可在「关键词」框填逗号分隔的关键词（两者至少填一项）→ 点 **「采集微博并更新」**。")
+    doc.bullet("**贴吧采集**：填「热榜」（话题榜前 N 个，0–5）、「每源帖」（每个话题/吧取几个帖子，1–4）、「回复」（每帖最多回复楼层数，5–50）；也可在「吧名」框填逗号分隔的吧（如 电影,抗压背锅）→ 点 **「采集贴吧并更新」**。")
+    doc.bullet("**自动过程**：点击后按钮进入任务状态，面板下方逐步出现日志：采集脚本 → `topic_engine`（话题/热度/榜单/预警）→ `forecast_backtest` → `forecast`（走向预测）→ `political_channel`（涉政统计）→ `export_web_data`（risk/graph/funnel + bundle.js）。每步显示耗时与结果。")
+    doc.bullet("**自动保存与刷新**：采集结果自动按 `native_id` 合并写入 `.workbuddy/m01/weibo_raw.json`（或 `tieba_raw.json`），无需手动保存；全部步骤完成后顶部提示「已完成，2 秒后自动刷新页面」，刷新后总览/研判台/图谱/报告页读到的都是最新数据。")
+    doc.bullet("**失败会明说**：任何一步失败，日志会标红显示失败步骤与原因，不会假装成功。例如微博登录态失效时会提示「请先运行 browser_session_auto.py 重新扫码登录微博」；已有任务在跑时再次点击会提示等待。")
+    doc.bullet("**重算全部数据**：不重新采集，只重跑 5 步流水（话题/预测/涉政/前端数据），约 5 秒；适合改完别名、调整参数或只想刷新展示时使用。")
+    doc.bullet("**重新登录（弹浏览器扫码）**：微博 / 贴吧登录态过期时点此按钮——本机桌面会弹出 Chromium（browser_session_auto.py），在弹出的窗口里扫码登录微博并过贴吧验证即可，脚本每 5 秒自检、成功后自动保存会话并关闭（最多等 15 分钟）；任务结束后刷新页面就能继续采集。")
+    doc.h3("网页按钮 ↔ 后端接口 ↔ 落盘文件")
     doc.table(
-        ["参数", "默认", "说明"],
+        ["页面按钮", "后端接口", "实际动作", "自动保存 / 更新"],
         [
-            ["--hot N", "0", "拉实时热搜前 N 条并加入搜索关键词；同时写 .workbuddy/m01/weibo_hot.json"],
-            ["--queries", "空", "逗号分隔关键词；--queries 与 --hot 都没给时用默认 4 个体育事件关键词"],
-            ["--pages", "2", "每个关键词翻几页搜索结果"],
-            ["--comments K", "0", "每条微博抓前 K 条热评（hotflow 接口），存 hot_comments 字段"],
-            ["--max-comment-posts", "20", "本次最多给多少条微博抓热评，控制耗时"],
+            ["采集微博并更新", "POST /api/collect/weibo", "weibo_collect.py → 5 步流水", "weibo_raw.json、weibo_hot.json、topics/forecast/快照数据、bundle.js"],
+            ["采集贴吧并更新", "POST /api/collect/tieba", "tieba_collect.py → 5 步流水", "tieba_raw.json、topics/forecast 等、bundle.js"],
+            ["重算全部数据", "POST /api/pipeline/refresh", "仅 5 步流水", "topics.json、forecast*.json、political.json、risk/graph/funnel、bundle.js"],
+            ["重新登录（弹浏览器扫码）", "POST /api/session/relogin", "browser_session_auto.py：弹 Chromium 等待扫码/过验证（≤15 分钟）", "browser_state.json（微博/贴吧会话）"],
+            ["任务进度（自动轮询）", "GET /api/job/{job_id}", "返回每一步 ok/耗时/日志", "—"],
         ],
-        widths=[3.1, 1.4, 11.3], size=9,
+        widths=[2.7, 4.0, 3.8, 5.3], size=8.8,
     )
-    doc.p("结果按 `native_id` 与已有 `weibo_raw.json` 合并：旧行保留（含下游写回的 `qg_safety / qg_political / candidate` 等字段），只追加新微博、更新已有字段。")
-    doc.h2("5.3  贴吧采集（热榜话题 / 指定吧 → 正文 + 回复）")
-    doc.code("""# 热榜前 2 个话题，每个话题取 2 个帖子，每帖最多 20 条回复
-python tieba_collect.py --hot-topics 2 --threads-per 2 --max-replies 20
+    doc.note("注意（唯一前置）", "网页操作不需要懂脚本，但采集平台需要**有效登录态**：登录过期时点面板上的「重新登录（弹浏览器扫码）」按钮，在弹出的浏览器里扫码/过验证后自动保存；贴吧还需要 `.env` 里填好 `TIEBA_COOKIE`。登录态有效期内，之后全部操作都在网页点按钮完成。")
 
-# 指定吧
+    doc.h2("5.2  命令行方式（备用：排障 / 批量 / 定时）")
+    doc.p("网页按钮背后调用的就是下面这些脚本，参数含义与表单一致；适合后台定时或批量跑。")
+    doc.code("""# 微博：热搜前 10 条当关键词，翻 1 页，每条微博抓前 10 条热评
+python weibo_collect.py --hot 10 --pages 1 --comments 10
+python weibo_collect.py --queries 库里复出,韦德儿子 --pages 2
+
+# 贴吧：热榜前 2 个话题，每话题 2 帖，每帖最多 20 条回复
+python tieba_collect.py --hot-topics 2 --threads-per 2 --max-replies 20
 python tieba_collect.py --bars 电影,抗压背锅 --threads-per 3 --max-replies 20""")
     doc.table(
-        ["参数", "默认", "说明"],
+        ["脚本 / 参数", "默认", "说明"],
         [
-            ["--hot-topics N", "0（都不给时默认 2）", "贴吧话题榜前 N 个话题：话题页 → 帖子链接 → 帖子正文/回复"],
-            ["--bars 吧名,吧名", "空", "按吧名采集：吧列表页 → 帖子 → 正文/回复"],
-            ["--threads-per", "3", "每个话题/每个吧最多取几个帖子"],
-            ["--max-replies", "20", "每个帖子最多取多少条回复楼层（含主贴）"],
-            ["--sleep", "1.2", "翻页/切帖间隔秒数"],
+            ["weibo_collect.py --hot N", "0", "拉实时热搜前 N 条加入搜索关键词，热搜存 weibo_hot.json"],
+            ["--queries 词1,词2", "空", "指定搜索关键词（与 --hot 至少给一个；都不给用默认 4 个）"],
+            ["--pages", "2", "每个关键词翻几页搜索结果（网页默认 1）"],
+            ["--comments K", "0", "每条微博抓前 K 条热评（hotflow 接口），存 hot_comments"],
+            ["--max-comment-posts", "20", "本次最多给多少条微博抓热评（网页固定 10）"],
+            ["tieba_collect.py --hot-topics N", "0", "热榜话题前 N 个：话题页 → 帖子链接 → 正文/回复"],
+            ["--bars 吧名,吧名", "空", "按吧名采集：吧列表 → 帖子 → 正文/回复"],
+            ["--threads-per", "3", "每个话题/吧最多取几个帖子（网页默认 1）"],
+            ["--max-replies", "20", "每帖最多回复楼层数（网页默认 15）"],
+            ["--sleep", "1.2", "翻页/切帖间隔秒数（网页采集固定 0.8）"],
         ],
-        widths=[3.4, 2.6, 9.8], size=9,
+        widths=[4.8, 1.3, 9.7], size=8.8,
     )
-    doc.p("实现要点：Playwright 无头 Chromium（带 `browser_state.json` 基础会话 + 注入 `.env` 的 `TIEBA_COOKIE`）→ 访问 `hottopic/browse/hottopic?topic_id=...` 或 `f?kw=吧名` 取帖链 → 帖子页解析 `.pb-title / .pb-content-wrap / .pb-comment-item`，对虚拟列表逐屏滚动累积并按 `data-id`/楼层去重；日期兼容 `YYYY-MM-DD`、`MM-DD`、今天/昨天、相对时间；作者 uid 取 `home/main?id=tb.1.xxx`。输出 `.workbuddy/m01/tieba_raw.json`，主贴与回复同构（`type: post/reply`、`floor`、`tid`、`title`、`board`、`ip_location`、`source`）。")
-    doc.note("排障提示", "贴吧请求不要用 requests/Scrapling 直连（本机 TLS 会被重置/超时）；如遇连续失败，先 `python probe_platforms.py` 看登录态，再看终端提示。")
+    doc.p("贴吧实现要点：Playwright 无头 Chromium（带 `browser_state.json` + 注入 `.env` 的 `TIEBA_COOKIE`）→ 访问热榜话题页或吧列表取帖链 → 帖子页解析 `.pb-title / .pb-content-wrap / .pb-comment-item`，对虚拟列表逐屏滚动累积、按 `data-id`/楼层去重；日期兼容 `YYYY-MM-DD`、`MM-DD`、今天/昨天、相对时间；作者 uid 取 `home/main?id=tb.1.xxx`。不要用 requests/Scrapling 直连贴吧（本机 TLS 会被重置/超时）。")
 
-    doc.h2("5.4  虎扑 / 现场采集 / 一键演示")
+    doc.h2("5.3  虎扑现场采集与一键演示（演示用）")
+    doc.bullet("研判台「现场采集」：选板块（步行街 / 影视区 / 篮球场 / 足球场）+ 帖子数（1–3）→「开始采集」，实时抓虎扑并跑本地召回，返回候选列表；**它是实时召回演示，不写主库**（不会污染已人工核验的榜单）。")
     doc.code("""python demo.py --fast              # 采集 + 召回，约 10 秒
 python demo.py --board yingshi     # 带判定，约 1–3 分钟（受免费接口限流影响）
 python scripts/hupu_collect.py     # 虎扑采集脚本（板块热帖 + 回复）""")
 
-    doc.h2("5.5  图片批量入库与队列")
-    doc.code("""python image_queue.py --dir 图片目录 --limit 10   # 扫描目录、逐张分析、每张落盘（断点续跑）
+    doc.h2("5.4  图片研判与媒体资产（网页 + 批量备用）")
+    doc.bullet("网页：研判台「图片研判」拖入单张图片 → 立即显示描述/OCR/线索/R1–R5 融合结果（自动保存到媒体资产库）；「批量导入（多选）」可一次选多张，逐张识别入队。")
+    doc.code("""python image_queue.py --dir 图片目录 --limit 10   # 目录批量：逐张分析、每张落盘（断点续跑）
 python image_queue.py --dir 图片目录 --retry-failed
-python image_queue.py --list                     # 查看队列状态（pending/done/failed）
-python image_queue.py --sync                     # 把本地 media_assets.json 同步到 Supabase media_assets 表""")
-    doc.p("也可在研判台「图片研判」面板直接拖入单张图片或批量导入；处理结果包含描述、OCR 文字、线索与融合的 R1–R5 提示。")
+python image_queue.py --list                     # 队列状态
+python image_queue.py --sync                     # 同步到 Supabase media_assets 表""")
 
-    doc.h2("5.6  采集后的重算流水（推荐顺序）")
-    doc.code("""python topic_engine.py        # 话题切分/别名合并 + HI 五分量 + 四榜单 + 话题风险 + 预警
-python forecast_backtest.py   # 扩窗留出回测（可选，重算 forecast 前跑一遍可更新回测数字）
+    doc.h2("5.5  采集后的重算流水")
+    doc.bullet("**网页方式**：采集后已自动执行，无需任何手动步骤；只想刷新数据时点「重算全部数据」。")
+    doc.bullet("**命令行方式**（等价，用于后台/排障）：")
+    doc.code("""python topic_engine.py        # 话题 + HI 五分量 + 四榜单 + 话题风险 + 预警
+python forecast_backtest.py   # 扩窗留出回测（更新回测数字）
 python forecast.py            # Logistic 走向预测 + 写 forecast_log.jsonl
-python trend_live.py          # 同范围连续快照趋势
-python location_evidence.py   # 位置证据（IP 属地/时区/方言/冲突）
+python trend_live.py          # 同范围连续快照趋势（有快照时）
 python political_channel.py   # 涉政频道统计
 python scripts/make_report.py # 生成当天研判报告 docx
-python scripts/export_web_data.py  # 导出 risk/graph/funnel + bundle.js（离线用）""")
-    doc.p("若改动涉及账号网络/画像/风格指纹，再按需重跑：`graph_hupu.py`、`groups.py`、`cluster_explain.py`、`language_style.py`、`account_profile.py`、`style_fingerprint.py`、`account_match.py`，最后仍执行 `export_web_data.py` 刷新前端数据。")
+python scripts/export_web_data.py  # 导出 risk/graph/funnel + bundle.js""")
+    doc.p("若改动涉及账号网络 / 画像 / 风格指纹，再按需重跑：`graph_hupu.py`、`groups.py`、`cluster_explain.py`、`language_style.py`、`account_profile.py`、`style_fingerprint.py`、`account_match.py`，最后 `scripts/export_web_data.py`。")
 
-    doc.h2("5.7  定时快照与动态阈值")
+    doc.h2("5.6  定时快照与动态阈值")
     doc.bullet("命令行手动采一次：`python snapshot_job.py --once`（固定话题集，保证相邻快照可比；输出 `.workbuddy/m05/snapshots.jsonl`）。")
-    doc.bullet("后端内置小时快照调度默认关闭；需要时设置环境变量再启动：`SNAPSHOT_SCHEDULE=1`、`SNAPSHOT_UNTIL=\"2026-12-22 08:00\"`（到点自动停，不会无限跑）。`GET /api/snapshot/status` 可看运行状态与最近快照。")
-    doc.bullet("动态阈值：话题 HI 的历史 P95（样本不足 20 回退截面 P95）。")
+    doc.bullet("后端内置小时快照调度默认关闭；需要时设置环境变量再启动：`SNAPSHOT_SCHEDULE=1`、`SNAPSHOT_UNTIL=\"2026-12-22 08:00\"`（到点自动停）。`GET /api/snapshot/status` 看运行状态。")
+    doc.bullet("动态阈值：话题 HI 历史 P95（样本不足 20 回退截面 P95）。")
 
 
 def sec6(doc):

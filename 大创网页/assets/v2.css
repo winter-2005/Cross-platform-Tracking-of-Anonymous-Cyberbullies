@@ -146,3 +146,12 @@ table.t tr:hover td { background: var(--panel-2); }
   .kpis { grid-template-columns: repeat(2, 1fr); }
   table.t th:nth-child(4), table.t td:nth-child(4) { display: none; }
 }
+
+
+/* 采集与更新表单 */
+.ops-input { background: var(--panel-2); color: var(--text); border: 1px solid var(--line-2); border-radius: 4px; padding: 5px 8px; font-size: 12px; font-family: inherit; outline: none; }
+.ops-input:focus { border-color: var(--cyan); }
+.ops-btn { background: var(--cyan); color: #04121a; border: 0; border-radius: 4px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.ops-btn.ghost { background: transparent; color: var(--text-2); border: 1px solid var(--line-2); }
+.ops-btn:disabled { opacity: .5; cursor: not-allowed; }
+.ops-job-row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 12px; }

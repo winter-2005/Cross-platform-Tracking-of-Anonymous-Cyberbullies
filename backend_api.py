@@ -7,6 +7,8 @@ import asyncio
 import requests
 import warnings
 import math
+import threading
+import uuid
 from datetime import datetime
 
 # Import FastAPI components
@@ -237,6 +239,160 @@ def collect_live(payload: dict = Body(...)):
     with open(f".workbuddy/m01/live_{int(time.time())}.json", "w", encoding="utf-8") as f:
         json.dump({"summary": out, "rows": rows}, f, ensure_ascii=False)
     return JSONResponse(out)
+
+
+# ---------- 网页端采集与自动更新任务（微博 / 贴吧 / 全量重算） ----------
+_JOBS = {}
+_JOBS_LOCK = threading.Lock()
+
+
+def _now_hms():
+    return datetime.now().strftime("%H:%M:%S")
+
+
+def _run_py_step(script, args=None, timeout=1100):
+    """跑一个项目脚本；返回步骤状态。不抛异常，失败信息留给前端展示。"""
+    args = [str(a) for a in (args or [])]
+    env = os.environ.copy()
+    env["PYTHONIOENCODING"] = "utf-8"
+    t0 = time.time()
+    root = os.path.dirname(os.path.abspath(__file__))
+    script_path = script if os.path.isabs(script) else os.path.join(root, script)
+    try:
+        p = subprocess.run([sys.executable, "-u", script_path] + args, env=env, cwd=root,
+                           capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=timeout)
+        out_lines = [x for x in (p.stdout or "").strip().splitlines() if x.strip()]
+        err_lines = [x for x in (p.stderr or "").strip().splitlines() if x.strip()]
+        return {"name": script, "args": args, "ok": p.returncode == 0,
+                "seconds": round(time.time() - t0, 1),
+                "tail": " / ".join(out_lines[-3:])[-500:],
+                "error": (" | ".join(err_lines[-3:])[-300:] or ("" if p.returncode == 0 else f"returncode={p.returncode} out={' '.join(out_lines[-2:])[:120]}"))}
+    except subprocess.TimeoutExpired:
+        return {"name": script, "args": args, "ok": False, "seconds": round(time.time() - t0, 1),
+                "tail": "", "error": "超时"}
+    except Exception as e:
+        return {"name": script, "args": args, "ok": False, "seconds": round(time.time() - t0, 1),
+                "tail": "", "error": f"{type(e).__name__}: {e}"}
+
+
+def _pipeline_steps():
+    """采集后的自动重算链：话题/热度/预测/涉政/前端数据与离线 bundle。"""
+    return [
+        ("topic_engine.py", []),
+        ("forecast_backtest.py", []),
+        ("forecast.py", []),
+        ("political_channel.py", []),
+        ("scripts/export_web_data.py", []),
+    ]
+
+
+def _create_job(kind, steps):
+    with _JOBS_LOCK:
+        for j in _JOBS.values():
+            if j.get("status") == "running":
+                return None, "已有采集/更新任务正在运行，请等待它完成"
+        jid = uuid.uuid4().hex[:10]
+        job = {"job_id": jid, "kind": kind, "status": "running", "started_at": _now_hms(),
+               "finished_at": "", "steps": [], "error": "", "total_steps": len(steps)}
+        _JOBS[jid] = job
+        old_done = [k for k, v in _JOBS.items() if v.get("status") != "running"]
+        for k in old_done[:-15]:
+            _JOBS.pop(k, None)
+
+    def worker():
+        for script, args in steps:
+            st = _run_py_step(script, args)
+            job["steps"].append(st)
+            if not st["ok"]:
+                job["status"] = "failed"
+                job["finished_at"] = _now_hms()
+                job["error"] = f"{script} 失败：{st.get('error') or st.get('tail') or '返回码非 0'}"
+                return
+        job["status"] = "done"
+        job["finished_at"] = _now_hms()
+
+    threading.Thread(target=worker, daemon=True).start()
+    return job, ""
+
+
+@app.post("/api/collect/weibo")
+def collect_weibo_job(payload: dict = Body(...)):
+    """网页端微博采集：热搜/关键词 → 微博 → 热评；采完自动重算并导出前端数据。"""
+    try:
+        hot = max(0, min(int(payload.get("hot") or 0), 20))
+        pages = max(1, min(int(payload.get("pages") or 1), 3))
+        comments = max(0, min(int(payload.get("comments") or 0), 20))
+        max_posts = max(1, min(int(payload.get("max_comment_posts") or 10), 40))
+    except Exception:
+        return JSONResponse({"error": "参数必须是数字"}, status_code=400)
+    queries = (payload.get("queries") or "").strip()
+    if not hot and not queries:
+        return JSONResponse({"error": "请填写热搜条数或关键词（至少一项）"}, status_code=400)
+    args = ["--pages", str(pages)]
+    if hot:
+        args += ["--hot", str(hot)]
+    if queries:
+        args += ["--queries", queries]
+    if comments:
+        args += ["--comments", str(comments), "--max-comment-posts", str(max_posts)]
+    steps = [("weibo_collect.py", args)] + _pipeline_steps()
+    job, err = _create_job("weibo", steps)
+    if not job:
+        return JSONResponse({"error": err}, status_code=409)
+    return JSONResponse({"job_id": job["job_id"], "steps": [s[0] for s in steps]})
+
+
+@app.post("/api/collect/tieba")
+def collect_tieba_job(payload: dict = Body(...)):
+    """网页端贴吧采集：热榜/指定吧 → 帖子正文 + 回复；采完自动重算并导出前端数据。"""
+    try:
+        hot = max(0, min(int(payload.get("hot_topics") or 0), 5))
+        threads = max(1, min(int(payload.get("threads_per") or 1), 4))
+        replies = max(5, min(int(payload.get("max_replies") or 15), 50))
+    except Exception:
+        return JSONResponse({"error": "参数必须是数字"}, status_code=400)
+    bars = (payload.get("bars") or "").strip()
+    if not hot and not bars:
+        return JSONResponse({"error": "请填写热榜话题数或吧名（至少一项）"}, status_code=400)
+    args = ["--threads-per", str(threads), "--max-replies", str(replies), "--sleep", "0.8"]
+    if hot:
+        args += ["--hot-topics", str(hot)]
+    if bars:
+        args += ["--bars", bars]
+    steps = [("tieba_collect.py", args)] + _pipeline_steps()
+    job, err = _create_job("tieba", steps)
+    if not job:
+        return JSONResponse({"error": err}, status_code=409)
+    return JSONResponse({"job_id": job["job_id"], "steps": [s[0] for s in steps]})
+
+
+@app.post("/api/session/relogin")
+def session_relogin_job():
+    """弹出可见浏览器（browser_session_auto.py），人工扫码登录微博/过贴吧验证，自动保存会话。"""
+    steps = [("browser_session_auto.py", [])]
+    job, err = _create_job("relogin", steps)
+    if not job:
+        return JSONResponse({"error": err}, status_code=409)
+    return JSONResponse({"job_id": job["job_id"], "steps": ["browser_session_auto.py"],
+                         "note": "已启动登录浏览器（本机桌面会弹出 Chromium）。请在窗口里扫码登录微博并过贴吧验证，最多等待 15 分钟；成功后会话自动保存并关闭窗口。"})
+
+
+@app.post("/api/pipeline/refresh")
+def pipeline_refresh_job():
+    """不重新采集，只重算：话题/预测/涉政/前端数据与离线 bundle。"""
+    steps = _pipeline_steps()
+    job, err = _create_job("refresh", steps)
+    if not job:
+        return JSONResponse({"error": err}, status_code=409)
+    return JSONResponse({"job_id": job["job_id"], "steps": [s[0] for s in steps]})
+
+
+@app.get("/api/job/{jid}")
+def get_job(jid: str):
+    job = _JOBS.get(jid)
+    if not job:
+        return JSONResponse({"error": "任务不存在或已过期"}, status_code=404)
+    return JSONResponse(job)
 
 
 @app.get("/api/image/assets")

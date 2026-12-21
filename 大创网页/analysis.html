@@ -60,7 +60,7 @@
 
     <div class="content">
       <div id="offline" style="display:none;padding:10px 12px;border:1px solid rgba(245,181,68,.4);background:rgba(245,181,68,.08);border-radius:6px;color:#f5b544;font-size:12px">
-        后端未连接：页面里的「现场采集」「图片研判」不可用。运行 <b>start.bat</b>（或 <b>python start.py</b>）后刷新即可。
+        后端未连接：页面里的「现场采集」「微博 / 贴吧采集与更新」「图片研判」不可用。运行 <b>start.bat</b>（或 <b>python start.py</b>）后刷新即可。
       </div>
 
       <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
@@ -150,6 +150,42 @@
               </label>
               <div id="imgqueue" style="flex:1;min-width:200px"></div>
             </div>
+          </div>
+        </section>
+
+        <section class="panel span12">
+          <div class="head"><h2>微博 / 贴吧采集与自动更新</h2><span class="n">网页操作 · 采完自动保存并重算</span>
+            <span class="right" id="upd-stat"></span></div>
+          <div class="body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px" class="dual">
+              <div>
+                <div class="mini" style="margin-bottom:6px">微博：热搜 / 关键词 → 微博 + 热评（写入 weibo_raw.json 并自动刷新首页数据）</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                  <label class="mini">热搜 <input id="wb-hot" class="ops-input" type="number" min="0" max="20" value="5" style="width:52px"></label>
+                  <label class="mini">页数 <input id="wb-pages" class="ops-input" type="number" min="1" max="3" value="1" style="width:46px"></label>
+                  <label class="mini">热评 <input id="wb-cm" class="ops-input" type="number" min="0" max="20" value="5" style="width:46px"></label>
+                  <input id="wb-q" class="ops-input" placeholder="关键词（逗号分隔，可留空）" style="flex:1;min-width:130px">
+                  <button id="wb-go" class="ops-btn">采集微博并更新</button>
+                </div>
+              </div>
+              <div>
+                <div class="mini" style="margin-bottom:6px">贴吧：热榜话题 / 指定吧 → 帖子正文 + 回复（写入 tieba_raw.json 并自动刷新首页数据）</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                  <label class="mini">热榜 <input id="tb-hot" class="ops-input" type="number" min="0" max="5" value="1" style="width:46px"></label>
+                  <label class="mini">每源帖 <input id="tb-threads" class="ops-input" type="number" min="1" max="4" value="1" style="width:46px"></label>
+                  <label class="mini">回复 <input id="tb-replies" class="ops-input" type="number" min="5" max="50" value="15" style="width:50px"></label>
+                  <input id="tb-bars" class="ops-input" placeholder="吧名（逗号分隔，可留空）" style="flex:1;min-width:120px">
+                  <button id="tb-go" class="ops-btn">采集贴吧并更新</button>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button id="rf-go" class="ops-btn ghost">重算全部数据</button>
+              <button id="lg-go" class="ops-btn ghost">重新登录（弹浏览器扫码）</button>
+              <span class="mini">采集完成后自动依次运行：topic_engine → forecast_backtest → forecast → political_channel → export_web_data；全部跑完页面自动刷新。</span>
+            </div>
+            <div id="job-log" style="margin-top:10px"></div>
+            <div class="mini" style="margin-top:8px">说明：虎扑「现场采集」是实时召回演示（不写主库）；微博 / 贴吧采集会真实入库并触发全链路重算。Cookie / 登录态失效时先运行 browser_session_auto.py、probe_platforms.py 检查。</div>
           </div>
         </section>
 
@@ -368,6 +404,83 @@ go?.addEventListener('click',async()=>{
   finally{ go.disabled=false; }
 });
 
+
+// ---------- 微博 / 贴吧采集与自动更新（后端任务队列） ----------
+const jobLog = document.getElementById('job-log'), updStat = document.getElementById('upd-stat');
+function escHtml(x){ return String(x==null?'':x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function renderJob(job, label){
+  if(!jobLog) return;
+  const steps = job.steps || [];
+  const rows = steps.map(s=>`<div class="ops-job-row">
+      <span class="tag ${s.ok?'ok':'r2'}">${s.ok?'完成':'失败'}</span>
+      <span>${escHtml(s.name)}${(s.args&&s.args.length)?(' <span class="mut">'+escHtml(s.args.join(' '))+'</span>'):''}</span>
+      <span class="mut" style="margin-left:auto">${s.seconds}s</span>
+      ${s.ok?'':`<div class="mini" style="color:var(--red);flex-basis:100%">${escHtml((s.error||s.tail||'').slice(0,180))}</div>`}
+    </div>`).join('');
+  const stTxt = job.status==='running' ? '运行中' : (job.status==='done' ? '已完成' : '失败');
+  jobLog.innerHTML = `<div class="mini" style="margin-bottom:4px">${escHtml(label)}：${stTxt}（开始 ${escHtml(job.started_at)}${job.finished_at?'，结束 '+escHtml(job.finished_at):''}，共 ${job.total_steps} 步）</div>`
+    + rows
+    + (job.error ? `<div class="mini" style="color:var(--red);margin-top:4px">${escHtml(job.error)}</div>` : '');
+}
+async function followJob(jid, label, onFinish){
+  const t0 = Date.now();
+  while(Date.now() - t0 < 15*60*1000){
+    let d;
+    try{
+      const r = await fetch('/api/job/' + jid);
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      d = await r.json();
+    }catch(e){ updStat.textContent = '任务状态查询失败：' + e.message; break; }
+    renderJob(d, label);
+    if(d.status === 'done'){
+      updStat.textContent = '已完成，2 秒后自动刷新页面…';
+      setTimeout(() => location.reload(), 2000);
+      return;
+    }
+    if(d.status === 'failed'){
+      updStat.textContent = '失败：' + (d.error || '见下方日志');
+      break;
+    }
+    updStat.textContent = `运行中… ${(d.steps||[]).length} / ${d.total_steps} 步`;
+    await new Promise(r => setTimeout(r, 1200));
+  }
+  if(onFinish) onFinish();
+}
+async function startOpsJob(url, body, btn, label){
+  if(location.protocol === 'file:'){ updStat.textContent = '静态打开不可用，请用后端访问'; return; }
+  if(btn) btn.disabled = true;
+  updStat.textContent = '提交任务…';
+  try{
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json();
+    if(!r.ok || d.error){ updStat.textContent = '失败：' + (d.error || r.status); if(btn) btn.disabled = false; return; }
+    await followJob(d.job_id, label, () => { if(btn) btn.disabled = false; });
+  }catch(e){ updStat.textContent = '后端未连接或请求失败：' + e.message; if(btn) btn.disabled = false; }
+}
+document.getElementById('wb-go')?.addEventListener('click', () => {
+  const hot = Number(document.getElementById('wb-hot').value || 0);
+  const pages = Number(document.getElementById('wb-pages').value || 1);
+  const cm = Number(document.getElementById('wb-cm').value || 0);
+  const q = (document.getElementById('wb-q').value || '').trim();
+  if(!hot && !q){ updStat.textContent = '微博：热搜条数与关键词至少填一项'; return; }
+  startOpsJob('/api/collect/weibo', { hot, queries: q, pages, comments: cm, max_comment_posts: 10 }, document.getElementById('wb-go'), '微博采集');
+});
+document.getElementById('tb-go')?.addEventListener('click', () => {
+  const hot = Number(document.getElementById('tb-hot').value || 0);
+  const bars = (document.getElementById('tb-bars').value || '').trim();
+  const th = Number(document.getElementById('tb-threads').value || 1);
+  const rp = Number(document.getElementById('tb-replies').value || 15);
+  if(!hot && !bars){ updStat.textContent = '贴吧：热榜话题数与吧名至少填一项'; return; }
+  startOpsJob('/api/collect/tieba', { hot_topics: hot, bars, threads_per: th, max_replies: rp }, document.getElementById('tb-go'), '贴吧采集');
+});
+document.getElementById('rf-go')?.addEventListener('click', () => startOpsJob('/api/pipeline/refresh', {}, document.getElementById('rf-go'), '重算全部'));
+document.getElementById('lg-go')?.addEventListener('click', () => {
+  updStat.textContent = '正在弹出登录浏览器，扫码后最多等待 15 分钟…';
+  startOpsJob('/api/session/relogin', {}, document.getElementById('lg-go'), '重新登录（弹浏览器）');
+});
+if(location.protocol === 'file:'){
+  ['wb-go','tb-go','rf-go','lg-go'].forEach(id => { const b = document.getElementById(id); if(b){ b.disabled = true; b.style.opacity = .5; } });
+}
 
 // 批量导入图片：逐张识别 + 写入媒体资产库
 const imgfiles = document.getElementById('imgfiles'), iq = document.getElementById('imgqueue');

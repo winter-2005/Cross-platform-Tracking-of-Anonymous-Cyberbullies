@@ -18,6 +18,7 @@ import html
 import json
 import os
 import re
+import sys
 import time
 
 import requests
@@ -59,6 +60,15 @@ def get_json(url, ck, timeout=20):
     if "json" not in ctype:
         raise ValueError(f"非 JSON 响应（{r.status_code}，可能是登录墙/Cookie 失效）")
     return r.json()
+
+
+def check_login(ck):
+    """用 m.weibo.cn/api/config 检查登录态；Cookie 失效时会返回 login=false。"""
+    try:
+        d = get_json("https://m.weibo.cn/api/config", ck)
+        return bool((d.get("data") or {}).get("login"))
+    except Exception:
+        return False
 
 
 def hot_search(ck, limit=10):
@@ -183,6 +193,11 @@ def main():
         print("缺少会话：先跑 browser_session.py / browser_session_auto.py 生成 browser_state.json")
         return
 
+    if not check_login(ck):
+        print("微博 Cookie 登录态已失效（login=false / 返回登录墙）。")
+        print("请先运行 python browser_session_auto.py 重新扫码登录微博，再回来采集。")
+        sys.exit(2)
+
     queries = [q.strip() for q in args.queries.split(",") if q.strip()]
     hot_items = []
     if args.hot > 0:
@@ -207,6 +222,10 @@ def main():
                 continue
             seen.add(r["native_id"])
             all_rows.append(r)
+
+    if not all_rows:
+        print("本次没有采到微博（关键词无结果或接口风控）。")
+        sys.exit(2)
 
     if args.comments > 0 and all_rows:
         todo = all_rows[:args.max_comment_posts]
