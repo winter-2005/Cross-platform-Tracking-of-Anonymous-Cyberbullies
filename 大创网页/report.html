@@ -57,7 +57,25 @@
 
     <div class="content">
       <div class="grid">
-        <section class="panel span8">
+        <section class="panel span12">
+          <div class="head"><h2>研判结论 · 重点账号（落地到人）</h2><span class="n" id="pa-n"></span>
+            <span class="right">人工可研判 · 点击看画像 / 原帖 / 去研判</span></div>
+          <div class="body">
+            <div class="mini" id="pa-sum" style="margin-bottom:8px;line-height:1.7"></div>
+            <div style="overflow-x:auto">
+              <table class="t">
+                <thead><tr><th style="width:28px">#</th><th style="width:104px">账号 / UID</th><th style="width:52px">风险</th>
+                  <th style="width:76px">人工研判</th><th style="width:58px">最高 CRI</th><th style="width:88px">风险标签</th>
+                  <th style="width:54px">属地</th><th style="width:76px">活跃/发帖</th><th style="width:110px">高频词</th>
+                  <th>命中内容摘录</th><th style="width:118px">入口</th></tr></thead>
+                <tbody id="pa-rows"></tbody>
+              </table>
+            </div>
+            <div class="mini" style="margin-top:6px">判决口径：命中为模型判定（精确率约 50%），「已确认 / 已排除」才是人工研判结论；未研判账号一律标待研判。完整内容已写入报告 §1 研判结论与 §2 画像卡片。</div>
+          </div>
+        </section>
+
+        <section class="panel span7">
           <div class="head"><h2>报告文件</h2><span class="n" id="rn"></span>
             <span class="right">docx · 数字全部从结果文件读取</span></div>
           <div class="body">
@@ -66,49 +84,37 @@
               <span class="mini" id="gen-state">按当前结果数据重跑归档脚本（约数秒，不调用外部模型）</span>
             </div>
             <div id="reps"></div>
-          </div>
-        </section>
-
-        <section class="panel span4">
-          <div class="head"><h2>指标冻结</h2><span class="n" id="mv"></span>
-            <span class="right">同一批 60 条金标</span></div>
-          <div class="body">
-            <div class="mini" style="line-height:1.8;margin-bottom:8px" id="mmeta"></div>
-            <table class="t mtx">
-              <thead><tr><th>模型</th><th class="m">阳性</th><th class="m">精确</th><th class="m">召回</th><th class="m">F1</th><th class="m">误报率</th></tr></thead>
-              <tbody id="mrows"></tbody>
-            </table>
-            <div class="mini" style="margin-top:8px;line-height:1.7">金标正例仅 2 条，精确率/召回置信区间宽；稳定结论是 BERT 误报率不可接受、召回层把误报压到个位数。</div>
-          </div>
-        </section>
-
-        <section class="panel span7">
-          <div class="head"><h2>跨平台事件对照</h2><span class="n" id="ev-n"></span>
-            <span class="right">虎扑 vs 微博 · 逐事件标注</span></div>
-          <div class="body">
-            <div class="evt evt-head"><span>事件</span><span>虎扑（命中 / 候选）</span><span>微博（命中 / 候选）</span></div>
-            <div id="evts"></div>
-            <div class="mini" style="margin-top:8px">候选来自召回层；命中为两阶段模型判定，微博侧多为新闻转述，存在误判。</div>
+            <div class="mini" style="margin-top:8px;line-height:1.7">报告结构：一、研判结论（优先处置账号 / 类型分布 / 人工研判记录）｜二、重点账号与用户画像（风险总览 + 逐账号画像卡片 + 跨平台线索）｜三、预警、热点与走向预测｜四、协同群体与账号网络｜五、典型样本｜六、方法与口径｜七、局限与下一步。</div>
           </div>
         </section>
 
         <section class="panel span5">
-          <div class="head"><h2>报告结构</h2><span class="n">6 章 · 9 表</span></div>
+          <div class="head"><h2>本页对应报告要点</h2><span class="n" id="md-n"></span></div>
           <div class="body">
             <div class="struct">
-              <div><span>一</span>摘要</div>
-              <div><span>二</span>数据与方法</div>
-              <div><span>三</span>结果（漏斗/类别/高危/网络）</div>
-              <div><span>3.5</span>微博样本与跨平台对照</div>
-              <div><span>3.6</span>指标冻结 v1</div>
-              <div><span>3.7</span>协同群体（结构解释）</div>
-              <div><span>四</span>典型样本</div>
-              <div><span>五</span>局限与改进</div>
-              <div><span>六</span>下一步</div>
-              <div><span>—</span>附录：模型与口径</div>
+              <div><span>一</span>研判结论与优先处置账号</div>
+              <div><span>1.2</span>风险类型分布</div>
+              <div><span>1.3</span>人工研判记录</div>
+              <div><span>二</span>重点账号与用户画像（画像卡片）</div>
+              <div><span>2.3</span>跨平台线索（弱候选）</div>
+              <div><span>三</span>预警 / 热门榜 / 走向预测 / 涉政</div>
+              <div><span>四</span>协同群体与账号网络</div>
+              <div><span>五</span>典型样本</div>
+              <div><span>六</span>方法与口径</div>
+              <div><span>七</span>局限与下一步</div>
             </div>
-            <div class="mini" style="margin-top:9px;line-height:1.7">报告里每一处数字都由 <code>scripts/make_report.py</code> 从结果文件读取生成，无手填；修改阈值须另立指标版本。</div>
+            <div class="mini" style="margin-top:9px;line-height:1.7">以上模块全部已写入报告 docx；页面下方可切换话题预警与热门事件，账号研判结论与研判台实时联动（每轮自动巡检会重新生成报告）。</div>
           </div>
+        </section>
+
+        <section class="panel span6">
+          <div class="head"><h2>话题预警（同步报告 §3.1）</h2><span class="n" id="al-n"></span></div>
+          <div class="body"><div id="al-list"></div></div>
+        </section>
+
+        <section class="panel span6">
+          <div class="head"><h2>热门事件（同步报告 §3.2）</h2><span class="n" id="hot-n"></span></div>
+          <div class="body"><div id="hot-list"></div></div>
         </section>
       </div>
     </div>
@@ -127,8 +133,6 @@ const D = await loadData();
   if (b) b.textContent = `微博 ${T.weibo ?? '—'} · 贴吧 ${T.tieba ?? '—'}`;
 })();
 const reports = D.reports || [];
-const metrics = D.metrics || {};
-const events = (D.events && D.events.events) || [];
 const offline = location.protocol === "file:";
 
 function esc(s) { return String(s == null ? "" : s).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c])); }
@@ -175,38 +179,69 @@ if (offline) {
   });
 }
 
-/* ---------- 指标冻结 ---------- */
-const b = metrics.bert || {}, q = metrics.qwen3guard_recall || {};
-document.getElementById("m-ver").textContent = "指标冻结 " + (metrics.version || "—");
-document.getElementById("mv").textContent = (metrics.version || "—") + " · " + (metrics.date || "");
-const dd = metrics.data || {};
-document.getElementById("mmeta").innerHTML =
-  `金标 ${dd.gold_n ?? "—"} 条 · 正例 ${dd.positives ?? "—"} 条<br>` +
-  `数据指纹 ${esc(dd.sha256_16 || "—")}（改样本必须升版本）`;
-const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
-document.getElementById("mrows").innerHTML = [
-  ["自训 BERT", b], ["Qwen3Guard 召回", q],
-].map(([name, x]) => `<tr>
-  <td>${name}</td>
-  <td class="num m">${x.positive ?? "—"}</td>
-  <td class="num m">${pct(x.precision)}</td>
-  <td class="num m">${pct(x.recall)}</td>
-  <td class="num m">${x.f1 != null ? x.f1.toFixed(3) : "—"}</td>
-  <td class="num m ${(x.fpr || 0) >= 0.3 ? "cri" : ""}">${pct(x.fpr)}</td>
-</tr>`).join("");
+/* ---------- 研判结论与重点账号（与报告 §一/§二 同源） ---------- */
+const PA = D.problem_accounts || {};
+const accs = PA.accounts || [];
+const REV = D.reviews || {};
+const paSum = PA.summary || {};
+document.getElementById("pa-n").textContent = `${accs.length} 个账号`;
+if (document.getElementById("md-n")) document.getElementById("md-n").textContent = `重点账号 ${accs.length} · 报告 ${reports.length} 份`;
+document.getElementById("pa-sum").innerHTML =
+  `<span class="chip ok">命中归并账号 ${paSum.accounts ?? accs.length}</span>　` +
+  `<span class="chip ${(paSum.high || 0) > 0 ? "warn" : ""}">高危 ${paSum.high ?? 0}</span>　` +
+  `<span class="chip">已确认 ${paSum.confirmed ?? 0}</span>　` +
+  `<span class="chip">已排除 ${paSum.rejected ?? 0}</span>　` +
+  `<span class="chip">待研判 ${paSum.pending ?? 0}</span>` +
+  `　<span class="mut" style="font-size:11px">口径：命中为模型判定，人工研判后在研判台「确认 / 排除」，结论实时同步到本页与报告 1.3。</span>`;
+function decChip(uid) {
+  const d = (REV[uid] || {}).decision || "pending";
+  return d === "confirmed" ? '<span class="tag r2">已确认</span>'
+       : d === "rejected" ? '<span class="tag ok">已排除</span>'
+       : '<span class="tag wait">待研判</span>';
+}
+document.getElementById("pa-rows").innerHTML = accs.length ? accs.map((a, i) => {
+  const labs = Object.entries(a.labels || {}).map(([k, v]) => `<span class="tag r1">${k}×${v}</span>`).join(" ") || '<span class="mut">—</span>';
+  const words = (a.top_words || []).slice(0, 3).join("、") || "—";
+  return `<tr>
+    <td class="num mut">${i + 1}</td>
+    <td><a href="${a.graph_url || "/graph.html?uid=" + a.uid}" target="_blank"><b>${esc(a.name)}</b></a><div class="mut" style="font-size:10px">UID ${esc(a.uid)}</div></td>
+    <td><span class="chip lv-${a.risk_level === "高危" ? "高" : a.risk_level === "中危" ? "中" : "低"}">${esc(a.risk_level)}</span></td>
+    <td>${decChip(a.uid)}</td>
+    <td class="num cri">${Number(a.max_cri || 0).toFixed(1)}</td>
+    <td>${labs}</td>
+    <td class="mut">${esc(a.ip || "—")}</td>
+    <td class="mut" style="font-size:11px">${a.peak_hour == null ? "—" : a.peak_hour + " 时"} / ${a.posts ?? 0} 条</td>
+    <td class="mut" style="font-size:11px">${esc(words)}</td>
+    <td class="txt" style="font-size:11.5px">${esc((a.sample || "").slice(0, 46))}${(a.sample || "").length > 46 ? "…" : ""}</td>
+    <td style="font-size:11px;white-space:nowrap">
+      <a href="${a.graph_url || "/graph.html?uid=" + a.uid}" target="_blank" style="color:var(--cyan)">画像</a>
+      ${a.thread_url ? ` · <a href="${a.thread_url}" target="_blank" rel="noopener" style="color:var(--cyan)">原帖</a>` : ""}
+      · <a href="/analysis.html" style="color:var(--cyan)">去研判</a>
+    </td>
+  </tr>`;
+}).join("") : '<tr><td colspan="11" class="mut">暂无重点账号，点击「重新生成最新报告」或先采集 / 研判</td></tr>';
 
-/* ---------- 事件对照 ---------- */
-document.getElementById("ev-n").textContent = `${events.length} 个事件`;
-document.getElementById("evts").innerHTML = events.length ? events.map(e => {
-  const hp = (e.platforms && e.platforms.hupu) || {};
-  const wb = (e.platforms && e.platforms.weibo) || {};
-  const f = (x) => `${x.hits || 0} / ${x.candidates || 0}` + (x.expected && x.expected !== x.candidates ? `<span class="p"> (应 ${x.expected})</span>` : "");
-  return `<div class="evt">
-    <span>${esc(e.event)}</span>
-    <span class="h">${f(hp)}</span>
-    <span class="h">${f(wb)}</span>
-  </div>`;
-}).join("") : '<div class="mut">暂无事件对照数据</div>';
+/* ---------- 话题预警 ---------- */
+const alerts = (D.topics && D.topics.alerts) || [];
+document.getElementById("al-n").textContent = `${alerts.length} 条`;
+document.getElementById("al-list").innerHTML = alerts.length ? alerts.slice(0, 8).map(a => `
+  <div style="display:flex;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);flex-wrap:wrap">
+    <span class="chip lv-${a.level === "红" ? "高" : a.level === "橙" ? "中" : "低"}">${esc(a.level)}</span>
+    <b style="font-size:12.5px">${esc(a.title || "")}</b>
+    <span class="mut" style="font-size:11px">HI ${Number(a.HI || 0).toFixed(1)} · 话题风险 ${Number(a.risk_topic || 0).toFixed(1)} · ${esc(a.stage || "")}</span>
+    <div class="mini" style="flex-basis:100%">${esc(a.reason || "")}</div>
+  </div>`).join("") : '<div class="mut">当前无预警话题</div>';
+
+/* ---------- 热门事件（实时热度前 8） ---------- */
+const allTopics = (D.topics && D.topics.topics) || [];
+const hot = allTopics.slice().sort((a, b) => (b.HI || 0) - (a.HI || 0)).slice(0, 8);
+document.getElementById("hot-n").textContent = `${hot.length} 个 · 全部 ${allTopics.length}`;
+document.getElementById("hot-list").innerHTML = hot.length ? hot.map((t, i) => `
+  <div style="display:flex;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)">
+    <span class="num mut" style="width:20px">${String(i + 1).padStart(2, "0")}</span>
+    <b style="font-size:12.5px;flex:1;min-width:0"><a href="${t.url || "#"}" target="_blank" rel="noopener" style="color:var(--text)">${esc((t.title || "").slice(0, 30))}</a></b>
+    <span class="mut" style="font-size:11px;white-space:nowrap">${(t.platforms || []).join("/")} · ${t.replies || 0} 回复 · HI ${Number(t.HI || 0).toFixed(1)}</span>
+  </div>`).join("") : '<div class="mut">暂无话题</div>';
 
 })();
 </script>

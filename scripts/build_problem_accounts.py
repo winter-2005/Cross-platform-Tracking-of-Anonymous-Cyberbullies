@@ -18,6 +18,7 @@ RAW = ".workbuddy/m01/hupu_raw.json"
 QUEUE = ".workbuddy/m01/queue.json"
 ALERTS = ".workbuddy/m01/alerts.json"
 REVIEWS = ".workbuddy/m01/manual_reviews.json"
+LOC = ".workbuddy/m09/loc_evidence.json"
 OUT = ".workbuddy/m01/problem_accounts.json"
 
 
@@ -35,9 +36,11 @@ def main():
     queue = {q["uid"]: q for q in load(QUEUE, []) if q.get("uid")}
     alerts = {a["uid"]: a for a in load(ALERTS, []) if a.get("uid")}
     reviews = load(REVIEWS, {})
+    loc_map = {a["uid"]: a for a in (load(LOC, {}).get("accounts") or []) if a.get("uid")}
 
     raw_name, raw_ip, raw_tid = {}, collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     raw_count = collections.Counter()
+    raw_boards, raw_hours, raw_lens = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(list)
     for r in raw:
         uid = str(r.get("author_uid") or "").strip()
         if not uid:
@@ -50,6 +53,13 @@ def main():
             raw_ip[uid][r["ip_location"]] += 1
         if r.get("tid"):
             raw_tid[uid][str(r["tid"])] += 1
+        if r.get("board"):
+            raw_boards[uid][r["board"]] += 1
+        ts = str(r.get("created_at") or "")
+        if len(ts) >= 13 and ts[10] == " " and ts[11:13].isdigit():
+            raw_hours[uid][int(ts[11:13])] += 1
+        if (r.get("text") or "").strip():
+            raw_lens[uid].append(len(r["text"].strip()))
 
     acc = {}
 
@@ -57,12 +67,30 @@ def main():
         a = acc.get(uid)
         if not a:
             p = profiles.get(uid) or {}
+            boards = p.get("boards") or (dict(raw_boards[uid]) if raw_boards[uid] else {})
+            peak = p.get("peak_hour")
+            if peak is None and raw_hours[uid]:
+                peak = raw_hours[uid].most_common(1)[0][0]
+            avg_len = p.get("avg_len")
+            if avg_len is None and raw_lens[uid]:
+                avg_len = round(sum(raw_lens[uid]) / len(raw_lens[uid]), 1)
+            loc = loc_map.get(uid) or {}
             a = {
                 "uid": uid, "platform": "虎扑",
                 "name": p.get("name") or ("用户" + uid[-4:]),
                 "posts": p.get("posts", raw_count.get(uid, 0)),
-                "peak_hour": p.get("peak_hour"), "avg_len": p.get("avg_len"),
+                "peak_hour": peak, "avg_len": avg_len,
                 "top_words": p.get("top_words") or [],
+                "boards": boards,
+                "neighbors": p.get("neighbors"),
+                "loc": {
+                    "province": loc.get("province") or "",
+                    "confidence": loc.get("confidence"),
+                    "evidence_n": loc.get("evidence_n"),
+                    "total_tags": loc.get("total_tags"),
+                    "consistent": loc.get("consistent"),
+                    "note": loc.get("note") or "",
+                },
                 "labels": {}, "risk_rows": [], "max_cri": 0.0,
                 "verified_count": 0, "hit_count": 0,
                 "ip": (raw_ip[uid].most_common(1)[0][0] if raw_ip[uid] else ""),
