@@ -35,6 +35,7 @@ from sklearn.metrics import roc_auc_score
 RAW = ".workbuddy/m01/hupu_raw.json"
 RAW_WB = ".workbuddy/m01/weibo_raw.json"
 OUT = ".workbuddy/m06/style.json"
+VECTORS_OUT = ".workbuddy/m06/style_vectors.json"
 MIN_POSTS = 3
 CAND_THRESHOLD = 0.35
 DIM_TOTAL = 166
@@ -397,6 +398,23 @@ def main():
             name_of.setdefault(d["uid"], d["name"])
             by_uid[d["uid"]].append(i)
     avec = {u: unit(X_norm[idx].mean(axis=0)) for u, idx in by_uid.items()}
+
+    # 导出作者级 166 维向量，供 account_match.py（M7 跨平台候选）直接复用，不再各自造风格特征
+    vec_out = {"generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"), "dim": DIM_TOTAL,
+               "normalization": "平台内 z-score → 整向量 L2；作者向量 = 帖向量均值后 L2",
+               "authors": {"hupu": {}, "weibo": {}}}
+    for u, idx in by_uid.items():
+        if len(idx) < 2:
+            continue
+        key = plat_of.get(u, "")
+        if key not in vec_out["authors"]:
+            continue
+        vec_out["authors"][key][u] = {
+            "name": name_of.get(u, ""), "posts": len(idx),
+            "vector": [round(float(x), 4) for x in avec[u]],
+        }
+    json.dump(vec_out, open(VECTORS_OUT, "w", encoding="utf-8"), ensure_ascii=False)
+    print(f"作者向量: {VECTORS_OUT}（虎扑 {len(vec_out['authors']['hupu'])} / 微博 {len(vec_out['authors']['weibo'])}）")
 
     h_ids = [u for u, idx in by_uid.items() if plat_of.get(u) == "hupu" and len(idx) >= 2]
     w_ids = [u for u, idx in by_uid.items() if plat_of.get(u) == "weibo" and len(idx) >= 2]

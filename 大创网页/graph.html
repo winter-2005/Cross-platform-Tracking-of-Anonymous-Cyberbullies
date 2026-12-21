@@ -429,10 +429,10 @@ document.getElementById("ac").innerHTML = (acc.length ? acc.map(p => `
       <span class="tag">微博</span><b>${p.weibo.name}</b><span class="mut">(${p.weibo.posts} 帖)</span>
       <span class="cri" style="margin-left:auto">综合 ${p.score}</span>
     </div>
-    <div class="meta">文风相似 ${p.style_sim} · 昵称相似 ${p.name_sim}</div>
+    <div class="meta">风格指纹相似 ${p.style_sim} · 昵称相似 ${p.name_sim}</div>
     ${(p.reasons && p.reasons.length) ? `<div class="meta">依据：${p.reasons.join(" / ")}</div>` : ""}
   </div>`).join("") : `<div class="mut">暂无可计算的候选对</div>`) +
-  `<div class="mini" style="margin-top:8px;line-height:1.7">口径：两平台账号体系不互通，本页只输出“文风 + 昵称”的候选与分数；${(D.account_candidates && D.account_candidates.note) || "分数低或为 0 表示没有可靠锚点，不作为同一人结论。"}</div>`;
+  `<div class="mini" style="margin-top:8px;line-height:1.7">口径：两平台账号体系不互通，本页只输出“166 维风格指纹 + 昵称”的候选与分数；${(D.account_candidates && D.account_candidates.note) || "分数低或为 0 表示没有可靠锚点，不作为同一人结论。"}</div>`;
 
 
 /* ---------- 关键人位置 ---------- */
