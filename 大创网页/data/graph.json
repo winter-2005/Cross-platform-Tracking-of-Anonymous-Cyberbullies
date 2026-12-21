@@ -6,7 +6,7 @@
    "posts": 12,
    "value": 109,
    "symbolSize": 20.211797444685416,
-   "category": 1,
+   "category": 4,
    "step": 1
   },
   {
@@ -15,8 +15,8 @@
    "posts": 5,
    "value": 87,
    "symbolSize": 18.937232326450363,
-   "category": 2,
-   "step": 12
+   "category": 1,
+   "step": 6
   },
   {
    "id": "52501701678707",
@@ -24,8 +24,17 @@
    "posts": 5,
    "value": 86,
    "symbolSize": 18.875291684921685,
+   "category": 3,
+   "step": 6
+  },
+  {
+   "id": "135989362083025",
+   "name": "用户3025",
+   "posts": 5,
+   "value": 81,
+   "symbolSize": 18.55947848934732,
    "category": 4,
-   "step": 12
+   "step": 3
   },
   {
    "id": "103388303055668",
@@ -33,8 +42,8 @@
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 2,
-   "step": 12
+   "category": 1,
+   "step": 6
   },
   {
    "id": "105402052851469",
@@ -42,8 +51,8 @@
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 2,
-   "step": 11
+   "category": 1,
+   "step": 6
   },
   {
    "id": "113400267972364",
@@ -51,8 +60,8 @@
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 2,
-   "step": 12
+   "category": 1,
+   "step": 6
   },
   {
    "id": "19961417474588",
@@ -60,8 +69,8 @@
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 2,
-   "step": 11
+   "category": 1,
+   "step": 6
   },
   {
    "id": "222385565357635",
@@ -69,8 +78,8 @@
    "posts": 3,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 2,
-   "step": 13
+   "category": 1,
+   "step": 6
   },
   {
    "id": "258796999337945",
@@ -78,8 +87,8 @@
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 2,
-   "step": 12
+   "category": 1,
+   "step": 6
   },
   {
    "id": "104825346299921",
@@ -87,8 +96,8 @@
    "posts": 2,
    "value": 57,
    "symbolSize": 16.868784548081784,
-   "category": 2,
-   "step": 12
+   "category": 1,
+   "step": 6
   },
   {
    "id": "173237934121278",
@@ -96,17 +105,8 @@
    "posts": 3,
    "value": 54,
    "symbolSize": 16.631571979161265,
-   "category": 2,
-   "step": 9
-  },
-  {
-   "id": "135989362083025",
-   "name": "用户3025",
-   "posts": 2,
-   "value": 52,
-   "symbolSize": 16.46937874490575,
    "category": 1,
-   "step": 3
+   "step": 6
   },
   {
    "id": "149776038850800",
@@ -114,8 +114,8 @@
    "posts": 4,
    "value": 50,
    "symbolSize": 16.30371685076448,
-   "category": 4,
-   "step": 11
+   "category": 3,
+   "step": 6
   },
   {
    "id": "14720556820566",
@@ -123,8 +123,8 @@
    "posts": 2,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 3,
-   "step": 8
+   "category": 2,
+   "step": 6
   },
   {
    "id": "229153196356480",
@@ -132,8 +132,8 @@
    "posts": 2,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 3,
-   "step": 8
+   "category": 2,
+   "step": 6
   },
   {
    "id": "120687505148305",
@@ -141,8 +141,8 @@
    "posts": 4,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 4,
-   "step": 11
+   "category": 3,
+   "step": 6
   },
   {
    "id": "150401451951404",
@@ -150,8 +150,8 @@
    "posts": 8,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 4,
-   "step": 7
+   "category": 3,
+   "step": 6
   },
   {
    "id": "64068691909361",
@@ -159,8 +159,26 @@
    "posts": 2,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 2,
-   "step": 10
+   "category": 1,
+   "step": 6
+  },
+  {
+   "id": "216587176987581",
+   "name": "用户7581",
+   "posts": 2,
+   "value": 44,
+   "symbolSize": 15.783622996542382,
+   "category": 4,
+   "step": 7
+  },
+  {
+   "id": "40285047838372",
+   "name": "用户8372",
+   "posts": 2,
+   "value": 44,
+   "symbolSize": 15.783622996542382,
+   "category": 4,
+   "step": 6
   },
   {
    "id": "109243699678658",
@@ -168,7 +186,7 @@
    "posts": 2,
    "value": 43,
    "symbolSize": 15.693222345537931,
-   "category": 1,
+   "category": 4,
    "step": 3
   },
   {
@@ -177,8 +195,8 @@
    "posts": 3,
    "value": 42,
    "symbolSize": 15.601657846011857,
-   "category": 3,
-   "step": 12
+   "category": 2,
+   "step": 6
   },
   {
    "id": "167732088458076",
@@ -186,8 +204,8 @@
    "posts": 4,
    "value": 42,
    "symbolSize": 15.601657846011857,
-   "category": 3,
-   "step": 9
+   "category": 2,
+   "step": 6
   },
   {
    "id": "50802281575610",
@@ -195,8 +213,8 @@
    "posts": 4,
    "value": 41,
    "symbolSize": 15.50888625581146,
-   "category": 4,
-   "step": 7
+   "category": 3,
+   "step": 6
   },
   {
    "id": "58603478692340",
@@ -204,8 +222,8 @@
    "posts": 3,
    "value": 41,
    "symbolSize": 15.50888625581146,
-   "category": 3,
-   "step": 10
+   "category": 2,
+   "step": 6
   },
   {
    "id": "203895222473773",
@@ -213,8 +231,8 @@
    "posts": 2,
    "value": 36,
    "symbolSize": 15.025204499948194,
-   "category": 4,
-   "step": 12
+   "category": 3,
+   "step": 6
   },
   {
    "id": "51854123476106",
@@ -222,8 +240,8 @@
    "posts": 2,
    "value": 35,
    "symbolSize": 14.924111951694112,
-   "category": 3,
-   "step": 8
+   "category": 2,
+   "step": 6
   },
   {
    "id": "80174499202860",
@@ -231,8 +249,8 @@
    "posts": 2,
    "value": 32,
    "symbolSize": 14.610925536017415,
-   "category": 2,
-   "step": 6
+   "category": 1,
+   "step": 5
   },
   {
    "id": "100593930408380",
@@ -240,7 +258,7 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "category": 4,
    "step": 3
   },
   {
@@ -249,26 +267,8 @@
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "category": 4,
    "step": 3
-  },
-  {
-   "id": "102979578684955",
-   "name": "用户4955",
-   "posts": 1,
-   "value": 29,
-   "symbolSize": 14.281134971529434,
-   "category": 1,
-   "step": 3
-  },
-  {
-   "id": "109366219769256",
-   "name": "用户9256",
-   "posts": 1,
-   "value": 29,
-   "symbolSize": 14.281134971529434,
-   "category": 1,
-   "step": 4
   },
   {
    "id": "111421103343573",
@@ -3156,7 +3156,7 @@
    "source": "135989362083025",
    "target": "79730222460518",
    "value": 1,
-   "step": 5
+   "step": 4
   },
   {
    "source": "100593930408380",
@@ -3166,21 +3166,9 @@
   },
   {
    "source": "100593930408380",
-   "target": "102979578684955",
-   "value": 1,
-   "step": 3
-  },
-  {
-   "source": "100593930408380",
    "target": "109243699678658",
    "value": 1,
    "step": 3
-  },
-  {
-   "source": "100593930408380",
-   "target": "109366219769256",
-   "value": 1,
-   "step": 4
   },
   {
    "source": "100593930408380",
@@ -3190,261 +3178,231 @@
   },
   {
    "source": "101170763816218",
-   "target": "102979578684955",
-   "value": 1,
-   "step": 3
-  },
-  {
-   "source": "101170763816218",
    "target": "109243699678658",
    "value": 1,
    "step": 3
   },
   {
    "source": "101170763816218",
-   "target": "109366219769256",
-   "value": 1,
-   "step": 4
-  },
-  {
-   "source": "101170763816218",
-   "target": "135989362083025",
-   "value": 1,
-   "step": 3
-  },
-  {
-   "source": "102979578684955",
-   "target": "109243699678658",
-   "value": 1,
-   "step": 3
-  },
-  {
-   "source": "102979578684955",
-   "target": "109366219769256",
-   "value": 1,
-   "step": 4
-  },
-  {
-   "source": "102979578684955",
    "target": "135989362083025",
    "value": 1,
    "step": 3
   },
   {
    "source": "109243699678658",
-   "target": "109366219769256",
-   "value": 1,
-   "step": 4
-  },
-  {
-   "source": "109243699678658",
    "target": "135989362083025",
    "value": 1,
    "step": 3
-  },
-  {
-   "source": "109366219769256",
-   "target": "135989362083025",
-   "value": 1,
-   "step": 4
   },
   {
    "source": "64068691909361",
    "target": "80174499202860",
    "value": 1,
-   "step": 13
+   "step": 6
   },
   {
    "source": "104825346299921",
    "target": "64068691909361",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "105402052851469",
    "target": "19961417474588",
    "value": 1,
-   "step": 11
+   "step": 6
   },
   {
    "source": "173237934121278",
    "target": "176027366054843",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "173237934121278",
    "target": "222385565357635",
    "value": 1,
-   "step": 13
+   "step": 6
   },
   {
    "source": "173237934121278",
    "target": "258796999337945",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "176027366054843",
    "target": "222385565357635",
    "value": 1,
-   "step": 13
+   "step": 6
   },
   {
    "source": "176027366054843",
    "target": "258796999337945",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "222385565357635",
    "target": "258796999337945",
    "value": 2,
-   "step": 13
+   "step": 6
   },
   {
    "source": "104825346299921",
    "target": "176027366054843",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "104825346299921",
    "target": "19961417474588",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "176027366054843",
    "target": "19961417474588",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "103388303055668",
    "target": "105402052851469",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "103388303055668",
    "target": "113400267972364",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "105402052851469",
    "target": "113400267972364",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "14720556820566",
    "target": "229153196356480",
    "value": 2,
-   "step": 8
+   "step": 6
   },
   {
    "source": "167732088458076",
    "target": "58603478692340",
    "value": 1,
-   "step": 10
+   "step": 6
   },
   {
    "source": "51854123476106",
    "target": "58603478692340",
    "value": 1,
-   "step": 10
+   "step": 6
   },
   {
    "source": "152084212203614",
    "target": "167732088458076",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "14720556820566",
    "target": "51854123476106",
    "value": 1,
-   "step": 8
+   "step": 6
   },
   {
    "source": "229153196356480",
    "target": "51854123476106",
    "value": 1,
-   "step": 8
+   "step": 6
   },
   {
    "source": "120687505148305",
    "target": "149776038850800",
    "value": 1,
-   "step": 11
+   "step": 6
   },
   {
    "source": "120687505148305",
    "target": "50802281575610",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "120687505148305",
    "target": "52501701678707",
    "value": 2,
-   "step": 12
+   "step": 6
   },
   {
    "source": "149776038850800",
    "target": "50802281575610",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "149776038850800",
    "target": "52501701678707",
    "value": 2,
-   "step": 12
+   "step": 6
   },
   {
    "source": "50802281575610",
    "target": "52501701678707",
    "value": 2,
-   "step": 12
+   "step": 6
   },
   {
    "source": "120687505148305",
    "target": "203895222473773",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "203895222473773",
    "target": "52501701678707",
    "value": 2,
-   "step": 12
+   "step": 6
   },
   {
    "source": "150401451951404",
    "target": "203895222473773",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "150401451951404",
    "target": "50802281575610",
    "value": 1,
-   "step": 11
+   "step": 6
   },
   {
    "source": "150401451951404",
    "target": "52501701678707",
    "value": 1,
-   "step": 12
+   "step": 6
   },
   {
    "source": "203895222473773",
    "target": "50802281575610",
    "value": 1,
-   "step": 12
+   "step": 6
+  },
+  {
+   "source": "135989362083025",
+   "target": "216587176987581",
+   "value": 1,
+   "step": 9
+  },
+  {
+   "source": "216587176987581",
+   "target": "40285047838372",
+   "value": 1,
+   "step": 8
   }
  ],
  "categories": [
@@ -3473,60 +3431,40 @@
    },
    {
     "label": "2026-12-09",
-    "nodes": 36,
-    "edges": 445
-   },
-   {
-    "label": "2026-12-10",
-    "nodes": 37,
-    "edges": 450
+    "nodes": 35,
+    "edges": 441
    },
    {
     "label": "2026-12-11",
-    "nodes": 37,
-    "edges": 451
+    "nodes": 35,
+    "edges": 442
    },
    {
     "label": "2026-12-12",
-    "nodes": 38,
-    "edges": 451
+    "nodes": 36,
+    "edges": 442
    },
    {
-    "label": "2026-12-13 02",
-    "nodes": 40,
-    "edges": 451
-   },
-   {
-    "label": "2026-12-13 03",
-    "nodes": 43,
-    "edges": 454
-   },
-   {
-    "label": "2026-12-13 08",
-    "nodes": 45,
-    "edges": 454
-   },
-   {
-    "label": "2026-12-13 09",
-    "nodes": 47,
-    "edges": 456
-   },
-   {
-    "label": "2026-12-13 10",
-    "nodes": 51,
-    "edges": 459
-   },
-   {
-    "label": "2026-12-13 11",
+    "label": "2026-12-13",
     "nodes": 59,
-    "edges": 480
+    "edges": 475
    },
    {
-    "label": "2026-12-13 12",
+    "label": "2026-12-19",
     "nodes": 60,
-    "edges": 484
+    "edges": 475
+   },
+   {
+    "label": "2026-12-21 13",
+    "nodes": 60,
+    "edges": 476
+   },
+   {
+    "label": "2026-12-21 19",
+    "nodes": 60,
+    "edges": 477
    }
   ],
-  "max_date": "2026-12-13"
+  "max_date": "2026-12-21"
  }
 }

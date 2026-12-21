@@ -19,11 +19,13 @@ import json
 import os
 import re
 from datetime import datetime
+from urllib.parse import quote
 
 from risk import risk_hupu, topic_risk
 
 RAW = ".workbuddy/m01/hupu_raw.json"
 WEIBO = ".workbuddy/m01/weibo_raw.json"
+TIEBA = ".workbuddy/m01/tieba_raw.json"
 LABELS = ".workbuddy/m01/hupu_labels_all.csv"
 OUT = ".workbuddy/m05/topics.json"
 HISTORY = ".workbuddy/m05/hi_history.jsonl"
@@ -54,7 +56,7 @@ def parse(ts):
     """兼容虎扑 'YYYY-MM-DD HH:MM:SS' 与微博 'Tue Dec 08 12:13:04 +0800 2026'。"""
     if not ts:
         return None
-    for fmt in ("%Y-%m-%d %H:%M:%S", "%a %b %d %H:%M:%S %z %Y"):
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%a %b %d %H:%M:%S %z %Y", "%Y-%m-%d"):
         try:
             dt = datetime.strptime(ts, fmt)
             return dt.replace(tzinfo=None)
@@ -135,6 +137,7 @@ def main():
 
     hupu_rows = json.load(open(RAW, encoding="utf-8"))
     weibo_rows = json.load(open(WEIBO, encoding="utf-8")) if os.path.exists(WEIBO) else []
+    tieba_rows = json.load(open(TIEBA, encoding="utf-8")) if os.path.exists(TIEBA) else []
     aliases = load_aliases()
 
     labels = {}
@@ -148,7 +151,7 @@ def main():
     # 分组：虎扑按 tid（命中别名则归并）· 微博按 query（命中别名则归并）
     groups = collections.defaultdict(lambda: {
         "rows": [], "platforms": set(), "boards": set(),
-        "alias": None, "hupu_title": "", "weibo_q": "",
+        "alias": None, "hupu_title": "", "hupu_tid": "", "weibo_q": "", "tieba_title": "", "tieba_tid": "",
     })
     for r in hupu_rows:
         al = match_alias(r.get("title"), aliases)
@@ -159,6 +162,8 @@ def main():
         g["boards"].add(r.get("board") or "")
         if al:
             g["alias"] = al
+            if not g["hupu_tid"] and r.get("tid"):
+                g["hupu_tid"] = str(r.get("tid"))
         elif not g["hupu_title"]:
             g["hupu_title"] = r.get("title") or ""
     for r in weibo_rows:
@@ -173,8 +178,21 @@ def main():
             g["alias"] = al
         elif not g["weibo_q"]:
             g["weibo_q"] = q
+    for r in tieba_rows:
+        al = match_alias(r.get("title"), aliases)
+        key = f"alias:{al}" if al else f"tieba:{r.get('tid')}"
+        g = groups[key]
+        g["rows"].append(("tieba", r))
+        g["platforms"].add("贴吧")
+        g["boards"].add(r.get("board") or "贴吧")
+        if al:
+            g["alias"] = al
+        else:
+            if not g["tieba_title"]:
+                g["tieba_title"] = r.get("title") or ""
+                g["tieba_tid"] = str(r.get("tid") or "")
 
-    all_times = [parse(r.get("created_at")) for r in hupu_rows + weibo_rows]
+    all_times = [parse(r.get("created_at")) for r in hupu_rows + weibo_rows + tieba_rows]
     all_times = [t for t in all_times if t]
     if not all_times:
         print("无有效时间，退出")
@@ -233,8 +251,12 @@ def main():
             title = g["alias"]
         elif g["hupu_title"]:
             title = clean_title(g["hupu_title"])
+        elif g["weibo_q"]:
+            title = f"微博·{g['weibo_q']}"
+        elif g["tieba_title"]:
+            title = clean_title(g["tieba_title"])
         else:
-            title = f"微博·{g['weibo_q'] or '话题'}"
+            title = "话题"
         boards = [b for b in g["boards"] if b]
         platforms = sorted(g["platforms"])
 
@@ -244,6 +266,7 @@ def main():
             "board": "跨平台" if len(platforms) > 1 else (boards[0] if boards else ""),
             "platforms": platforms,
             "merged": key.startswith("alias:"),
+            "hupu_tid": g.get("hupu_tid", ""),
             "replies": n,
             "eff_replies": eff,
             "spam_trimmed": trimmed,
@@ -329,7 +352,7 @@ def main():
         return [t["tid"] for t in sorted(xs, key=lambda x: -x["HI"])[:10]]
 
     platform_lb = {}
-    for p in ("虎扑", "微博"):
+    for p in ("虎扑", "微博", "贴吧"):
         ids = by_platform(p)
         if ids:
             platform_lb[p] = ids
@@ -347,6 +370,32 @@ def main():
 
     for t in topics:
         t["raw"] = t.pop("_raw")
+        tid = str(t.get("tid") or "")
+        if tid.startswith("alias:"):
+            if t.get("hupu_tid"):
+                t["url"] = f"https://bbs.hupu.com/{t['hupu_tid']}.html"
+                t["source"] = "虎扑原帖（跨平台话题）"
+            elif "微博" in (t.get("platforms") or []):
+                t["url"] = "https://m.weibo.cn/search?containerid=100103type%3D1%26q%3D" + quote(t["title"])
+                t["source"] = "跨平台话题 · 微博搜索"
+            elif "贴吧" in (t.get("platforms") or []):
+                t["url"] = "https://tieba.baidu.com/f/search/res?ie=utf-8&qw=" + quote(t["title"])
+                t["source"] = "跨平台话题 · 贴吧搜索"
+            else:
+                t["url"] = "https://bbs.hupu.com/search?q=" + quote(t["title"])
+                t["source"] = "跨平台话题 · 虎扑搜索"
+        elif tid.startswith("weibo:"):
+            t["url"] = "https://m.weibo.cn/search?containerid=100103type%3D1%26q%3D" + quote(tid.split(":", 1)[1].strip())
+            t["source"] = "微博搜索"
+        elif tid.startswith("tieba:"):
+            t["url"] = "https://tieba.baidu.com/p/" + tid.split(":", 1)[1].strip()
+            t["source"] = "贴吧原帖"
+        elif tid.isdigit():
+            t["url"] = f"https://bbs.hupu.com/{tid}.html"
+            t["source"] = "虎扑原帖"
+        else:
+            t["url"] = ""
+            t["source"] = ""
 
     out = {
         "weights": {"HI": HI_WEIGHTS, "risk": {"max": 0.5, "p90": 0.3, "hi": 0.2}},
@@ -355,7 +404,7 @@ def main():
         "topics": topics,
         "alerts": alerts,
         "leaderboards": leaderboards,
-        "generated_from": len(hupu_rows) + len(weibo_rows),
+        "generated_from": len(hupu_rows) + len(weibo_rows) + len(tieba_rows),
         "topic_merge": {"alias_groups": len(aliases), "merged_topics": sum(1 for t in topics if t["merged"])},
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

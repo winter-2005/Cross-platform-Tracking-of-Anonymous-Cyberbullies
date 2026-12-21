@@ -25,7 +25,7 @@
     </div>
     <nav class="nav" id="nav" aria-label="主导航"></nav>
     <div class="foot">
-      <div><span class="dot"></span>采集在线</div>
+      <div><span class="dot"></span><span id="f-src">采集在线</span></div>
       <div id="f-model">QG-0.6B / GLM-4.7</div>
       <div id="f-time">—</div>
     </div>
@@ -38,12 +38,16 @@
         <h1>今日态势</h1>
       </div>
       <div class="right">
-        <span class="chip ok">数据批次 2026-12-14</span>
-        <span class="chip" id="c-snap">快照 —</span>
+        <span class="chip ok" id="d-batch">数据 —</span>
+        <span class="chip" id="c-auto">自动巡检 —</span>
       </div>
     </div>
 
     <div class="content">
+      <div id="fresh-bar" style="display:none;margin-bottom:10px;padding:8px 12px;border:1px solid rgba(76,194,255,.4);background:rgba(76,194,255,.08);border-radius:6px;font-size:12px;align-items:center;gap:10px">
+        <span id="fresh-msg"></span>
+        <button class="ops-btn" style="padding:3px 10px;font-size:11px;margin-left:auto" onclick="location.reload()">立即刷新</button>
+      </div>
       <div class="kpis" id="kpis"></div>
 
       <div class="grid">
@@ -58,7 +62,7 @@
               <button data-lb="daily">日榜</button>
             </div>
             <table class="t">
-              <thead><tr><th style="width:30px">#</th><th>话题</th><th style="width:44px">回复</th>
+              <thead><tr><th style="width:30px">#</th><th>话题（点击打开原界面）</th><th style="width:74px">最近时间</th><th style="width:44px">回复</th>
                 <th style="width:96px">HI</th><th style="width:86px">构成</th><th style="width:42px">AI</th>
                 <th style="width:48px">阶段</th></tr></thead>
               <tbody id="topic-rows"></tbody>
@@ -138,6 +142,20 @@
             <div class="mini" style="margin-top:6px">命中为模型判定，微博侧多为新闻转述</div>
           </div>
         </section>
+
+        <section class="panel span12">
+          <div class="head"><h2>重点账号（落地到人）</h2><span class="n" id="pa-n"></span>
+            <span class="right">从命中内容汇总到账号 · 可点击看画像/原帖/去研判</span></div>
+          <div class="body" style="overflow-x:auto">
+            <table class="t">
+              <thead><tr><th style="width:116px">账号</th><th style="width:70px">判定</th><th style="width:80px">人工研判</th>
+                <th style="width:70px">最高 CRI</th><th style="width:110px">命中标签</th><th style="width:58px">属地</th>
+                <th>命中内容（节选）</th><th style="width:120px">入口</th></tr></thead>
+              <tbody id="pa-rows"></tbody>
+            </table>
+            <div class="mini" style="margin-top:6px">判定 = 模型命中（精确率约 50%），仅「人工研判=已确认」才是人工结论；完整名单在研判台人工复核，报告同步写入账号与画像。不提供真实身份还原。</div>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -162,11 +180,23 @@ const clusters = (D.clusters && D.clusters.clusters) || [];
 const events = (D.events && D.events.events) || [];
 const verified = risk.filter(r => r.verified).length;
 
-document.getElementById("f-time").textContent = "更新 2026-12-15 20:16";
+const T = D.today || {};
+const AS = D.auto_status || {};
+document.getElementById("f-time").textContent = "更新 " + (T.updated_at || "—");
+const db = document.getElementById("d-batch");
+if (db) db.textContent = `数据 ${T.hupu ?? "—"}+${T.weibo ?? "—"}+${T.tieba ?? "—"} 条`;
+const fsrc = document.getElementById("f-src");
+if (fsrc) fsrc.textContent = `虎扑 ${T.hupu ?? "—"} · 微博 ${T.weibo ?? "—"} · 贴吧 ${T.tieba ?? "—"}`;
+const ca = document.getElementById("c-auto");
+if (ca) {
+  ca.className = AS.enabled ? "chip ok" : "chip";
+  ca.textContent = AS.enabled ? `自动巡检 每 ${AS.interval_min || 15} 分钟 · 第 ${AS.cycle || 0} 轮${AS.running ? "（运行中）" : ""}` : "自动巡检 未启用";
+}
 
 // KPI
 const kpis = [
-  ["采集内容", fmt(fu["采集"]), "条回复 · 含作者/时间", ""],
+  ["采集内容", fmt(T.total != null ? T.total : fu["采集"]),
+   T.total != null ? `虎扑 ${fmt(T.hupu)} · 微博 ${fmt(T.weibo)} · 贴吧 ${fmt(T.tieba)}` : "条回复 · 含作者/时间", ""],
   ["召回候选", fmt(fu["候选"]), `候选率 ${(fu["候选"]/fu["采集"]*100||0).toFixed(1)}%`, ""],
   ["行为命中", fmt(risk.length), "R1–R5 · 模型判定", ""],
   ["已人工核验", fmt(verified), "仅这些进入预警", "amber"],
@@ -206,10 +236,15 @@ function lbList(mode) {
 function renderTopics() {
   const list = lbList(lbMode).slice(0, 12);
   document.getElementById("t-n").textContent = `${topics.length} 个话题 · ${{real_time:"", realtime:"实时榜", rising:"上升榜", platform:"平台榜", daily:"日榜"}[lbMode] || ""}`;
+  const tlink = t => {
+    const label = ((t.title || "").replace(/"/g, "")).slice(0, 40);
+    return t.url ? `<a href="${t.url}" target="_blank" rel="noopener" title="打开原界面（${(t.source || "原页面")}）">${label}</a>` : label;
+  };
   document.getElementById("topic-rows").innerHTML = list.map((t, i) => `
     <tr>
       <td class="num mut">${String(i + 1).padStart(2, "0")}</td>
-      <td class="ell" title="${(t.title || "").replace(/"/g, "")}">${lbMode === "platform" ? `<span class="mut" style="font-size:10.5px">${t.board}</span> ` : ""}${(t.title || "").slice(0, 40)}</td>
+      <td class="ell" title="${(t.title || "").replace(/"/g, "")}">${lbMode === "platform" ? `<span class="mut" style="font-size:10.5px">${t.board}</span> ` : ""}${tlink(t)}</td>
+      <td class="num mut" style="font-size:11px">${t.url ? `<a href="${t.url}" target="_blank" rel="noopener" title="打开原界面（${(t.source || "原页面")}）">${(t.last || "—").slice(5, 16)}</a>` : (t.last || "—").slice(5, 16)}</td>
       <td class="num">${t.replies}</td>
       <td><div style="display:flex;align-items:center;gap:6px">
         <div class="bar ${t.HI >= 75 ? "red" : t.HI >= 60 ? "amber" : ""}" style="flex:1"><i style="width:${(t.HI / maxHI * 100).toFixed(0)}%"></i></div>
@@ -217,7 +252,7 @@ function renderTopics() {
       <td>${compBar(t)}</td>
       <td class="num ${t.AI >= 30 ? "cri" : ""}">${t.AI.toFixed(0)}</td>
       <td class="mut">${t.stage}</td>
-    </tr>`).join("") || `<tr><td colspan="7" class="mut">暂无话题，先采集</td></tr>`;
+    </tr>`).join("") || `<tr><td colspan="8" class="mut">暂无话题，先采集</td></tr>`;
   const notes = {
     realtime: `按 HI 排序 · 权重版本 ${(D.topics && D.topics.weights_version) || "—"}`,
     rising: (LB.cold_start && LB.cold_start.note) || "按近 1 小时增速排序",
@@ -326,6 +361,56 @@ document.getElementById("events").innerHTML = events.length ? events.map(e => {
     <span class="p">虎扑 ${h.hits || 0}/${h.candidates || 0}</span>
     <span class="p">微博 ${w.hits || 0}/${w.candidates || 0}</span></div>`;
 }).join("") : '<div class="mut">暂无对照数据</div>';
+
+// 重点账号（落地到人）
+const PA = D.problem_accounts || {};
+const accounts = PA.accounts || [];
+const RVD = D.reviews || {};
+function rvChip(uid) {
+  const d = (RVD[uid] || {}).decision || "pending";
+  return d === "confirmed" ? '<span class="tag r2">已确认</span>'
+       : d === "rejected" ? '<span class="tag ok">已排除</span>'
+       : '<span class="tag wait">待研判</span>';
+}
+document.getElementById("pa-n").textContent = accounts.length
+  ? `${accounts.length} 个账号 · 高危 ${(PA.summary || {}).high || 0} · 已确认 ${(PA.summary || {}).confirmed || 0} / 已排除 ${(PA.summary || {}).rejected || 0} / 待研判 ${(PA.summary || {}).pending || 0}`
+  : "暂无";
+document.getElementById("pa-rows").innerHTML = accounts.slice(0, 12).map(a => {
+  const labels = Object.entries(a.labels || {}).map(([k, v]) => `<span class="tag">${k}×${v}</span>`).join(" ") || '<span class="mut">—</span>';
+  return `<tr>
+    <td><a href="${a.graph_url}" target="_blank" title="打开账号画像"><b>${a.name}</b></a><div class="mut" style="font-size:10.5px">UID ${a.uid}</div></td>
+    <td><span class="chip lv-${a.risk_level === "高危" ? "高" : a.risk_level === "中危" ? "中" : "低"}">${a.risk_level}</span></td>
+    <td>${rvChip(a.uid)}</td>
+    <td class="num cri">${Number(a.max_cri || 0).toFixed(1)}</td>
+    <td>${labels}</td>
+    <td class="mut">${a.ip || "—"}</td>
+    <td class="txt" style="font-size:11.5px">${(a.sample || "").slice(0, 54)}${(a.sample || "").length > 54 ? "…" : ""}</td>
+    <td style="font-size:11px;white-space:nowrap">
+      <a href="${a.graph_url}" target="_blank" style="color:var(--cyan)">画像</a>
+      ${a.thread_url ? ` · <a href="${a.thread_url}" target="_blank" rel="noopener" style="color:var(--cyan)">原帖</a>` : ""}
+      · <a href="/analysis.html" style="color:var(--cyan)">去研判</a>
+    </td>
+  </tr>`;
+}).join("") || '<tr><td colspan="8" class="mut">暂无账号数据</td></tr>';
+
+// 后台自动巡检状态轮询：有新一批数据完成时提示刷新
+const autoAt = AS.last_finish || "";
+if (location.protocol !== "file:") {
+  setInterval(async () => {
+    try {
+      const r = await fetch("/api/auto/status"); if (!r.ok) return;
+      const a = await r.json();
+      const el = document.getElementById("c-auto");
+      if (el) { el.className = a.enabled ? "chip ok" : "chip";
+        el.textContent = a.enabled ? `自动巡检 每 ${a.interval_min || 15} 分钟 · 第 ${a.cycle || 0} 轮${a.running ? "（运行中）" : ""}` : "自动巡检 未启用"; }
+      if (a.last_finish && a.last_finish !== autoAt) {
+        const bar = document.getElementById("fresh-bar");
+        if (bar) { bar.style.display = "flex";
+          document.getElementById("fresh-msg").textContent = `后台巡检已更新数据（${a.last_finish}：${a.summary || ""}），点击「立即刷新」查看最新榜单与账号。`; }
+      }
+    } catch (e) {}
+  }, 8000);
+}
 
 // 话题别名管理
 const alSave = document.getElementById("al-save"), alStat = document.getElementById("al-stat");

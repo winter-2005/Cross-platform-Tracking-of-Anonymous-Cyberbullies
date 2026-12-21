@@ -607,14 +607,18 @@ def sec4(doc):
     doc.bullet("**账号网络**：节点/边/社区数/画像覆盖/最大簇摘要，引导去图谱页。")
     doc.bullet("**话题别名（跨平台归并）**：展示当前别名组（如「韦德儿子」合并虎扑/微博话题）。操作：填「规范事件名」+「关键词（逗号分隔）」→ 点「保存并重算」，后端调 `/api/topic/aliases` 并自动重跑 topic_engine + forecast，完成后页面刷新状态。演示时若不想等，可只展示已有别名组。")
     doc.bullet("**跨平台事件**：同一事件在虎扑/微博的命中/候选对照行。")
+    doc.bullet("**重点账号（落地到人）**：把命中内容归并到账号，列出风险等级、人工研判结论、最高 CRI、命中标签、属地与命中节选；提供「画像 / 原帖 / 去研判」入口（画像会带 ?uid= 打开图谱页并展示该账号档案与命中记录）。")
+    doc.bullet("**实时与链接**：热门事件榜的标题与「最近时间」都可点击直接打开原界面（虎扑原帖 / 微博搜索 / 贴吧原帖 / 跨平台话题原帖）；顶栏数据条数、「自动巡检 第 N 轮」、更新时间与侧栏三平台条数均随自动巡检实时变化；后台巡检完成后页面顶部出现「立即刷新」提示。")
 
     doc.h2("4.2  研判台（analysis.html）")
     doc.p("**用途**：单条内容研判与现场采集、图片研判的操作台。")
     doc.bullet("**风险榜单**：全部 / 高危 / 中危筛选按钮；表格列话题、平台、命中标签、风险分、等级等。")
     doc.bullet("**筛选漏斗**：采集总数 → 召回候选 → 判定命中 → 高危的逐级数量（KPI 卡片）。")
     doc.bullet("**预警与待核**：当前告警与等待人工核验的高风险项。")
-    doc.bullet("**现场采集**：下拉选板块（步行街主干道 / 影视区 / 篮球场 / 足球场）+ 帖子数（1–3）→ 点「开始采集」。会实时抓取虎扑该板块热帖并跑召回/判定（受网络与 GLM 限流影响，约 10–30 秒或更久），进度条显示 采集数/候选数/耗时，结果写回本地数据文件。")
-    doc.bullet("**微博 / 贴吧采集与自动更新**（网页主操作入口）：两块表单——微博填「热搜 / 页数 / 热评 / 关键词」，贴吧填「热榜 / 每源帖 / 回复 / 吧名」，点「采集微博并更新」或「采集贴吧并更新」即可；面板会逐步显示任务日志（采集脚本 → topic_engine → forecast_backtest → forecast → political_channel → export_web_data），全部完成后页面自动刷新，采集内容已自动写入 weibo_raw.json / tieba_raw.json，首页榜单、预测、报告数据同步更新。另有「重算全部数据」按钮（不重新采集，只重跑流水）。")
+    doc.bullet("**虎扑现场采集**：选板块（步行街主干道 / 影视区 / 篮球场 / 足球场）+ 帖子数（1–3）→ 点「开始采集」。真实抓取虎扑该板块热帖并跑本地召回 → 回复真实合并入库 hupu_raw.json → 自动重算话题/热度/预测/涉政/重点账号/报告/前端数据 → 4 秒后页面自动刷新；状态栏显示「新增入库 X 条、累计 Y 条、候选 Z 条、重算完成」。")
+    doc.bullet("**一键话题采集（全平台）**：在采集面板顶部填话题关键词、勾选虎扑 / 微博 / 贴吧、填每平台帖数与回复数 →「一键采集全平台并更新」；后台依次搜索三平台、抓正文与回复并入库，随后自动重算全链路，按钮下方逐平台回显「成功/失败 · 新增 N 条 · 详情」与合计新增。")
+    doc.bullet("**预警与待核（人工研判）**：每个账号条目前有「确认有问题 / 排除误报」按钮，处理后显示状态标签并可「撤销」；点击后写入 manual_reviews.json、刷新「重点账号」并给出「查看 xxx 画像 →」链接（跳图谱页 ?uid=）。研判结论同步体现在首页重点账号表、图谱画像与最新研判报告中。")
+    doc.bullet("**微博 / 贴吧采集与自动更新**（网页主操作入口）：两块表单——微博填「热搜 / 页数 / 热评 / 关键词」，贴吧填「热榜 / 每源帖 / 回复 / 吧名」，点「采集微博并更新」或「采集贴吧并更新」即可；面板逐步显示任务日志（采集脚本 → topic_engine → forecast_backtest → forecast → political_channel → build_problem_accounts → make_report → export_web_data），全部完成后页面自动刷新。另有「重算全部数据」「重新登录（弹浏览器扫码）」「立即巡检（三平台热榜）」按钮。")
     doc.bullet("**图片研判**：拖入或选择一张图片 → 调用视觉模型（glm-4.6v-flash）输出描述 / 图中文字 / 有害线索 / 融合后的 R1–R5 提示；可勾选保存到媒体资产。支持批量导入目录生成队列（断点续跑，失败可重试）与「同步」按钮（写入 Supabase media_assets 表）。")
     doc.bullet("**账号共现网络**：权重前 60 节点缩略图，点击节点显示画像卡（与图谱页一致）。")
     doc.bullet("**口径与限制**：页面底部说明数据来源与指标口径（答辩被问时可直接指给评委看）。")
@@ -623,7 +627,8 @@ def sec4(doc):
     doc.bullet("**分来源统计**：虎扑 / 微博 / 遗留库 的总量、涉政数、涉政率、候选数、复核数；涉政与违规分开报。")
     doc.bullet("**涉政-违法**：人工复核中确认 R2/R3/R5 的条目（涉政 + 违法双标记）。")
     doc.bullet("**分流规则与指标**：说明涉政单列口径；`political_recall` 与 `political_false_positive` 在未人工标金标前显示为 —（null）并附说明，体现「不硬报数」。")
-    doc.bullet("**涉政-观察**：抽到的涉政内容列表，含复核状态。")
+    doc.bullet("**最近复核结果（人工可改判）**：按复核时间倒序展示每次复核结论（模型复核 / 人工改判、角色、证据、时间），每条带「改判为违法（选 R2/R3/R5）」与「改判为不违法」按钮，点完立即重算分来源统计、涉政-违法与观察列表。")
+    doc.bullet("**涉政-观察**：涉政频道里抽到的样本列表（未复核 + 复核后不构成违法），复核后的条目会带结论标签置顶显示、可直接改判，不再固定不变。")
     doc.bullet("**抽样复核**：点「复核下 3 条涉政」调用 `/api/political/review` → 对未复核涉政内容跑两阶段判定（限流/超时会中文提示稍后再试）。演示可先讲规则，再点一次按钮（网络允许时）。")
 
     doc.h2("4.4  账号网络 / 图谱（graph.html）")
@@ -661,7 +666,9 @@ def sec5(doc):
     doc.bullet("**自动过程**：点击后按钮进入任务状态，面板下方逐步出现日志：采集脚本 → `topic_engine`（话题/热度/榜单/预警）→ `forecast_backtest` → `forecast`（走向预测）→ `political_channel`（涉政统计）→ `export_web_data`（risk/graph/funnel + bundle.js）。每步显示耗时与结果。")
     doc.bullet("**自动保存与刷新**：采集结果自动按 `native_id` 合并写入 `.workbuddy/m01/weibo_raw.json`（或 `tieba_raw.json`），无需手动保存；全部步骤完成后顶部提示「已完成，2 秒后自动刷新页面」，刷新后总览/研判台/图谱/报告页读到的都是最新数据。")
     doc.bullet("**失败会明说**：任何一步失败，日志会标红显示失败步骤与原因，不会假装成功。例如微博登录态失效时会提示「请先运行 browser_session_auto.py 重新扫码登录微博」；已有任务在跑时再次点击会提示等待。")
-    doc.bullet("**重算全部数据**：不重新采集，只重跑 5 步流水（话题/预测/涉政/前端数据），约 5 秒；适合改完别名、调整参数或只想刷新展示时使用。")
+    doc.bullet("**一键话题采集（全平台）**：填关键词、勾选平台、填每平台帖数与回复 →「一键采集全平台并更新」；完成后逐平台回显成功/失败与新增条数，并自动跑完整流水。")
+    doc.bullet("**重算全部数据**：不重新采集，只重跑流水（话题/预测/涉政/重点账号/报告/前端数据），约 6 秒；适合改完别名、调整参数或只想刷新展示时使用。")
+    doc.bullet("**立即巡检（三平台热榜）**：不等后台 15 分钟周期，马上执行一轮「虎扑热帖 + 贴吧热榜 + 微博热搜 → 全链路重算」，实时显示每平台状态，完成后自动刷新。")
     doc.bullet("**重新登录（弹浏览器扫码）**：微博 / 贴吧登录态过期时点此按钮——本机桌面会弹出 Chromium（browser_session_auto.py），在弹出的窗口里扫码登录微博并过贴吧验证即可，脚本每 5 秒自检、成功后自动保存会话并关闭（最多等 15 分钟）；任务结束后刷新页面就能继续采集。")
     doc.h3("网页按钮 ↔ 后端接口 ↔ 落盘文件")
     doc.table(
@@ -669,7 +676,9 @@ def sec5(doc):
         [
             ["采集微博并更新", "POST /api/collect/weibo", "weibo_collect.py → 5 步流水", "weibo_raw.json、weibo_hot.json、topics/forecast/快照数据、bundle.js"],
             ["采集贴吧并更新", "POST /api/collect/tieba", "tieba_collect.py → 5 步流水", "tieba_raw.json、topics/forecast 等、bundle.js"],
-            ["重算全部数据", "POST /api/pipeline/refresh", "仅 5 步流水", "topics.json、forecast*.json、political.json、risk/graph/funnel、bundle.js"],
+            ["一键采集全平台并更新", "POST /api/collect/topic", "topic_collect.py（三平台搜索/抓取/入库）→ 全流水", "hupu_raw / weibo_raw / tieba_raw + topics/forecast/political/problem_accounts/报告/bundle"],
+            ["重算全部数据", "POST /api/pipeline/refresh", "仅重算流水（含 build_problem_accounts、make_report）", "topics.json、forecast*.json、political.json、problem_accounts.json、报告、risk/graph/funnel、bundle.js"],
+            ["立即巡检（三平台热榜）", "POST /api/auto/run + GET /api/auto/status", "虎扑热帖 + 贴吧热榜 + 微博热搜 → 全流水", "各 raw 文件、topics/forecast/...、auto_status.json"],
             ["重新登录（弹浏览器扫码）", "POST /api/session/relogin", "browser_session_auto.py：弹 Chromium 等待扫码/过验证（≤15 分钟）", "browser_state.json（微博/贴吧会话）"],
             ["任务进度（自动轮询）", "GET /api/job/{job_id}", "返回每一步 ok/耗时/日志", "—"],
         ],
@@ -729,7 +738,13 @@ python scripts/make_report.py # 生成当天研判报告 docx
 python scripts/export_web_data.py  # 导出 risk/graph/funnel + bundle.js""")
     doc.p("若改动涉及账号网络 / 画像 / 风格指纹，再按需重跑：`graph_hupu.py`、`groups.py`、`cluster_explain.py`、`language_style.py`、`account_profile.py`、`style_fingerprint.py`、`account_match.py`，最后 `scripts/export_web_data.py`。")
 
-    doc.h2("5.6  定时快照与动态阈值")
+    doc.h2("5.7  后台自动巡检（启动即运行）")
+    doc.p("系统为实时监测而设计：**服务启动后后台线程自动运行**，默认启动约 6 秒后执行第一轮，此后每 15 分钟一轮（环境变量 AUTO_REFRESH_MIN 调间隔、AUTO_MONITOR=0 关闭、AUTO_FIRST_DELAY 调首轮延迟）。每轮依次：")
+    doc.bullet("虎扑热帖增量（scripts/hupu_hot_refresh.py：bxj / yingshi / all-nba 当前热帖 → 合并 hupu_raw.json）；贴吧热榜（tieba_collect.py --hot-topics 1）；微博热搜（weibo_collect.py --hot 5，登录失效时该源失败并记录原因，不影响其它源）。")
+    doc.bullet("随后自动执行完整流水：topic_engine → forecast_backtest → forecast → political_channel → build_problem_accounts → make_report → export_web_data，因此话题榜、HI/专业指数、预警、走向预测、涉政统计、重点账号、研判报告与页面数据都随巡检更新。")
+    doc.bullet("巡检状态写入 .workbuddy/m01/auto_status.json；首页顶栏显示「自动巡检 每 15 分钟 · 第 N 轮（运行中）」与「数据更新 时间」，巡检完成后出现横幅「后台巡检已更新数据 · 立即刷新」。也可在研判台/接口手动触发。验收自检设置 AUTO_MONITOR=0 避免并发改写。")
+
+    doc.h2("5.8  定时快照与动态阈值")
     doc.bullet("命令行手动采一次：`python snapshot_job.py --once`（固定话题集，保证相邻快照可比；输出 `.workbuddy/m05/snapshots.jsonl`）。")
     doc.bullet("后端内置小时快照调度默认关闭；需要时设置环境变量再启动：`SNAPSHOT_SCHEDULE=1`、`SNAPSHOT_UNTIL=\"2026-12-22 08:00\"`（到点自动停）。`GET /api/snapshot/status` 看运行状态。")
     doc.bullet("动态阈值：话题 HI 历史 P95（样本不足 20 回退截面 P95）。")

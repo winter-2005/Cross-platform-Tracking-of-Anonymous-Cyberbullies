@@ -72,6 +72,7 @@ def main():
     t0 = time.time()
     env = dict(os.environ)
     env["SNAPSHOT_SCHEDULE"] = "0"
+    env["AUTO_MONITOR"] = "0"   # 验收只测本地展示与接口，避免后台巡检并发改写数据
     proc = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "backend_api:app", "--host", "127.0.0.1", "--port", str(port)],
         cwd=os.path.dirname(os.path.abspath(__file__)),

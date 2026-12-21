@@ -230,12 +230,41 @@ def collect_live(payload: dict = Body(...)):
         uniq.append(c)
     cands = uniq
 
+    # 真实入库：按 native_id 合并进 hupu_raw.json（保留存量更完整字段），再自动重算流水
+    raw_path = ".workbuddy/m01/hupu_raw.json"
+    old = []
+    if os.path.exists(raw_path):
+        try:
+            old = json.load(open(raw_path, encoding="utf-8"))
+        except Exception:
+            old = []
+    by = {r.get("native_id"): r for r in old if r.get("native_id")}
+    new_rows = 0
+    for r in rows:
+        k = r.get("native_id")
+        if not k:
+            continue
+        if k not in by:
+            r.setdefault("source", "live-collect")
+            by[k] = r
+            new_rows += 1
+    merged = list(by.values())
+    os.makedirs(".workbuddy/m01", exist_ok=True)
+    json.dump(merged, open(raw_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    steps = []
+    for script, args in _pipeline_steps():
+        steps.append(_run_py_step(script, args))
+        if not steps[-1]["ok"]:
+            break
     out = {
         "board": board, "threads": len(tids), "collected": len(rows),
         "candidates": len(cands), "rate": round(len(cands) / len(rows), 3),
         "top": cands[:20],
+        "saved_new": new_rows, "hupu_total": len(merged),
+        "updated": all(x["ok"] for x in steps) and len(steps) == len(_pipeline_steps()),
+        "steps": [{"name": x["name"], "ok": x["ok"], "seconds": x["seconds"]} for x in steps],
+        "next": "已入库并自动重算话题/热度/预测/涉政/重点账号/前端数据",
     }
-    os.makedirs(".workbuddy/m01", exist_ok=True)
     with open(f".workbuddy/m01/live_{int(time.time())}.json", "w", encoding="utf-8") as f:
         json.dump({"summary": out, "rows": rows}, f, ensure_ascii=False)
     return JSONResponse(out)
@@ -282,6 +311,8 @@ def _pipeline_steps():
         ("forecast_backtest.py", []),
         ("forecast.py", []),
         ("political_channel.py", []),
+        ("scripts/build_problem_accounts.py", []),
+        ("scripts/make_report.py", []),
         ("scripts/export_web_data.py", []),
     ]
 
@@ -310,6 +341,11 @@ def _create_job(kind, steps):
                 return
         job["status"] = "done"
         job["finished_at"] = _now_hms()
+        if kind == "topic":
+            try:
+                job["result"] = json.load(open(".workbuddy/m01/topic_collect_last.json", encoding="utf-8"))
+            except Exception:
+                job["result"] = None
 
     threading.Thread(target=worker, daemon=True).start()
     return job, ""
@@ -393,6 +429,257 @@ def get_job(jid: str):
     if not job:
         return JSONResponse({"error": "任务不存在或已过期"}, status_code=404)
     return JSONResponse(job)
+
+
+REVIEW_PATH = ".workbuddy/m01/manual_reviews.json"
+PROBLEM_PATH = ".workbuddy/m01/problem_accounts.json"
+AUTO_STATUS_PATH = ".workbuddy/m01/auto_status.json"
+
+
+def _load_reviews():
+    try:
+        return json.load(open(REVIEW_PATH, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+@app.get("/api/reviews")
+def get_reviews():
+    return JSONResponse({"reviews": _load_reviews()})
+
+
+@app.post("/api/review")
+def post_review(payload: dict = Body(...)):
+    """人工研判：确认问题 / 排除误报 / 撤销，落 manual_reviews.json 并刷新重点账号。"""
+    uid = str(payload.get("uid") or "").strip()
+    action = str(payload.get("action") or "").strip()
+    if not uid or action not in ("confirm", "reject", "reset"):
+        return JSONResponse({"error": "需要 uid 与 action=confirm|reject|reset"}, status_code=400)
+    rv = _load_reviews()
+    if action == "reset":
+        rv.pop(uid, None)
+    else:
+        rv[uid] = {"decision": {"confirm": "confirmed", "reject": "rejected"}[action],
+                   "at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                   "note": str(payload.get("note") or "")[:200]}
+    os.makedirs(os.path.dirname(REVIEW_PATH), exist_ok=True)
+    json.dump(rv, open(REVIEW_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    step = _run_py_step("scripts/build_problem_accounts.py", [])
+    acc = None
+    try:
+        data = json.load(open(PROBLEM_PATH, encoding="utf-8"))
+        acc = next((a for a in data.get("accounts", []) if a.get("uid") == uid), None)
+        summary = data.get("summary")
+    except Exception:
+        summary = None
+    return JSONResponse({"ok": step["ok"], "uid": uid, "decision": (rv.get(uid) or {}).get("decision", "pending"),
+                         "reviews": rv, "account": acc, "problem_summary": summary})
+
+
+@app.post("/api/political/manual")
+def political_manual(payload: dict = Body(...)):
+    """涉政复核结果人工改判：action=violation（需 labels R2/R3/R5）或 clear（判为不违法）。"""
+    nid = str(payload.get("native_id") or "").strip()
+    action = str(payload.get("action") or "").strip()
+    labels = [x for x in (payload.get("labels") or []) if x in ("R2", "R3", "R5")]
+    if not nid or action not in ("violation", "clear"):
+        return JSONResponse({"error": "需要 native_id 与 action=violation|clear"}, status_code=400)
+    path = ".workbuddy/m08/political_review.json"
+    if not os.path.exists(path):
+        return JSONResponse({"error": "尚无复核记录"}, status_code=404)
+    review = json.load(open(path, encoding="utf-8"))
+    if nid not in review:
+        return JSONResponse({"error": "该条尚未复核，先点「复核下 3 条涉政」"}, status_code=404)
+    item = review[nid]
+    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    if action == "violation":
+        if not labels:
+            labels = ["R2"]
+        item.update({"labels": labels, "violation": True, "manual": True, "reviewed_at": now})
+        if not item.get("role"):
+            item["role"] = "A"
+        if not item.get("intensity"):
+            item["intensity"] = 2
+    else:
+        item.update({"labels": [], "violation": False, "manual": True, "reviewed_at": now})
+        if not item.get("role"):
+            item["role"] = "E"
+    json.dump(review, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    try:
+        import importlib
+        import political_channel
+        importlib.reload(political_channel)
+        political_channel.build()
+    except Exception as e:
+        return JSONResponse({"error": f"已保存改判但重建频道失败：{e}"}, status_code=500)
+    return JSONResponse({"ok": True, "native_id": nid, "violation": bool(item.get("violation")),
+                         "labels": item.get("labels") or [], "manual": True})
+
+
+@app.post("/api/collect/topic")
+def collect_topic_job(payload: dict = Body(...)):
+    """一键话题采集：同一关键词到所有勾选平台（虎扑/微博/贴吧）采集 → 自动入库与全链路重算。"""
+    q = str(payload.get("query") or "").strip()
+    if not q:
+        return JSONResponse({"error": "请填写话题关键词"}, status_code=400)
+    allowed = {"hupu", "weibo", "tieba"}
+    plats = payload.get("platforms") or ["hupu", "weibo", "tieba"]
+    if isinstance(plats, str):
+        plats = [x.strip().lower() for x in plats.split(",")]
+    plats = [p for p in plats if p in allowed] or ["hupu", "weibo", "tieba"]
+    try:
+        threads = max(1, min(int(payload.get("threads") or 2), 4))
+        replies = max(5, min(int(payload.get("replies") or 10), 40))
+        pages = max(1, min(int(payload.get("pages") or 1), 3))
+        comments = max(0, min(int(payload.get("comments") or 2), 10))
+    except Exception:
+        return JSONResponse({"error": "参数必须是数字"}, status_code=400)
+    args = ["--query", q, "--platforms", ",".join(plats), "--threads", str(threads),
+            "--replies", str(replies), "--pages", str(pages), "--comments", str(comments)]
+    steps = [("topic_collect.py", args)] + _pipeline_steps()
+    job, err = _create_job("topic", steps)
+    if not job:
+        return JSONResponse({"error": err}, status_code=409)
+    return JSONResponse({"job_id": job["job_id"], "query": q, "platforms": plats,
+                         "steps": [s[0] for s in steps]})
+
+
+# ---------- 后台自动巡检（启动即运行，周期采集热榜并重算） ----------
+_AUTO_STATE = {"enabled": False, "running": False,
+               "interval_min": int(os.getenv("AUTO_REFRESH_MIN", "15") or 15),
+               "first_delay": int(os.getenv("AUTO_FIRST_DELAY", "6") or 6)}
+_AUTO_LOCK = threading.Lock()
+
+
+def _load_auto_status():
+    try:
+        st = json.load(open(AUTO_STATUS_PATH, encoding="utf-8"))
+    except Exception:
+        st = {"enabled": _AUTO_STATE["enabled"], "cycle": 0, "last_start": "", "last_finish": "",
+              "sources": {}, "pipeline": {}, "summary": "尚未运行"}
+    st["enabled"] = bool(_AUTO_STATE["enabled"])
+    st["running"] = bool(_AUTO_STATE["running"])
+    st["interval_min"] = _AUTO_STATE["interval_min"]
+    return st
+
+
+def _write_auto_status(st):
+    os.makedirs(os.path.dirname(AUTO_STATUS_PATH), exist_ok=True)
+    json.dump(st, open(AUTO_STATUS_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def _src_detail(step):
+    tail = (step.get("tail") or "").strip()
+    err = (step.get("error") or "").strip()
+    if step.get("ok"):
+        # 取输出里的中文结果行（优先含「新增 / 汇总 / 刷新」的行）
+        parts = [x.strip() for x in tail.replace(" / ", "\n").splitlines() if x.strip()]
+        pick = [x for x in parts if any(k in x for k in ("新增", "刷新", "汇总", "取 ", "累计"))]
+        return (pick[-1] if pick else (parts[-1] if parts else "完成"))[:160]
+    return (tail or err or "失败")[:160]
+
+
+def _auto_cycle(manual=False):
+    if not _AUTO_LOCK.acquire(blocking=False):
+        return {"skipped": True, "reason": "上一轮自动巡检仍在运行"}
+    _AUTO_STATE["running"] = True
+    prev = {}
+    try:
+        prev = json.load(open(AUTO_STATUS_PATH, encoding="utf-8"))
+    except Exception:
+        pass
+    cycle = int(prev.get("cycle") or 0) + 1
+    st = {"enabled": True, "running": True, "manual": bool(manual), "cycle": cycle,
+          "interval_min": _AUTO_STATE["interval_min"],
+          "started_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+          "last_start": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+          "last_finish": prev.get("last_finish", ""), "sources": {}, "pipeline": {},
+          "summary": "巡检中…"}
+    _write_auto_status(st)
+    try:
+        src_steps = [
+            ("hupu", "scripts/hupu_hot_refresh.py",
+             ["--boards", "bxj,yingshi,all-nba", "--threads", "1", "--sleep", "0.4"]),
+            ("tieba", "tieba_collect.py",
+             ["--hot-topics", "1", "--threads-per", "1", "--max-replies", "8", "--sleep", "0.5"]),
+            ("weibo", "weibo_collect.py",
+             ["--hot", "5", "--pages", "1", "--comments", "2", "--max-comment-posts", "3"]),
+        ]
+        for key, script, args in src_steps:
+            step = _run_py_step(script, args)
+            st["sources"][key] = {"ok": step["ok"], "seconds": step["seconds"],
+                                  "detail": _src_detail(step)}
+            _write_auto_status(st)
+        pipe_ok = True
+        for script, args in _pipeline_steps():
+            step = _run_py_step(script, args)
+            st["pipeline"].setdefault("steps", []).append(
+                {"name": script, "ok": step["ok"], "seconds": step["seconds"]})
+            if not step["ok"]:
+                pipe_ok = False
+                break
+        st["pipeline"]["ok"] = pipe_ok
+        st["running"] = False
+        st["last_finish"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        ok_plats = [k for k, v in st["sources"].items() if v.get("ok")]
+        st["summary"] = (f"巡检完成：{len(ok_plats)}/{len(st['sources'])} 个平台采集成功"
+                         f"{'，流水已更新' if pipe_ok else '，流水有失败'}")
+        nxt = datetime.fromtimestamp(time.time() + _AUTO_STATE["interval_min"] * 60)
+        st["next_at"] = nxt.strftime("%H:%M")
+        _write_auto_status(st)
+        return {"ok": True, "cycle": cycle, "summary": st["summary"]}
+    except Exception as e:
+        st["running"] = False
+        st["last_finish"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        st["summary"] = f"巡检异常：{type(e).__name__}: {e}"
+        _write_auto_status(st)
+        return {"ok": False, "error": st["summary"]}
+    finally:
+        _AUTO_STATE["running"] = False
+        _AUTO_LOCK.release()
+
+
+def _auto_loop():
+    time.sleep(max(2, _AUTO_STATE["first_delay"]))
+    while True:
+        try:
+            if not _AUTO_STATE["running"]:
+                _auto_cycle()
+        except Exception as e:
+            print("[auto] 巡检异常:", type(e).__name__, e)
+        time.sleep(max(60, _AUTO_STATE["interval_min"] * 60))
+
+
+@app.get("/api/auto/status")
+def auto_status():
+    return JSONResponse(_load_auto_status())
+
+
+@app.post("/api/auto/run")
+def auto_run():
+    if _AUTO_STATE["running"]:
+        return JSONResponse({"error": "自动巡检正在运行，请稍候"}, status_code=409)
+    threading.Thread(target=_auto_cycle, kwargs={"manual": True}, daemon=True).start()
+    return JSONResponse({"started": True, "note": "后台巡检已启动：虎扑热帖 + 贴吧热榜 + 微博热搜（若登录有效）+ 全链路重算"})
+
+
+def _today_stats():
+    def cnt(p):
+        try:
+            return len(json.load(open(p, encoding="utf-8")))
+        except Exception:
+            return 0
+    st = _load_auto_status()
+    h, w, t = cnt(".workbuddy/m01/hupu_raw.json"), cnt(".workbuddy/m01/weibo_raw.json"), cnt(".workbuddy/m01/tieba_raw.json")
+    topics = cnt(".workbuddy/m05/topics.json") and (len((json.load(open(".workbuddy/m05/topics.json", encoding="utf-8")).get("topics") or [])))
+    return {
+        "hupu": h, "weibo": w, "tieba": t, "total": h + w + t,
+        "topics": topics or 0,
+        "alerts": len((json.load(open(".workbuddy/m05/topics.json", encoding="utf-8")).get("alerts") or [])),
+        "updated_at": st.get("last_finish") or datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "auto_cycle": st.get("cycle", 0),
+        "auto_summary": st.get("summary", ""),
+    }
 
 
 @app.get("/api/image/assets")
@@ -567,6 +854,13 @@ def webdata():
     except Exception:
         out["graphStats"] = None
     out["reports"] = _report_files()
+    try:
+        out["problem_accounts"] = json.load(open(PROBLEM_PATH, encoding="utf-8"))
+    except Exception:
+        out["problem_accounts"] = {"summary": {}, "accounts": []}
+    out["reviews"] = _load_reviews()
+    out["auto_status"] = _load_auto_status()
+    out["today"] = _today_stats()
     return JSONResponse(out)
 
 
@@ -1706,3 +2000,17 @@ if __name__ == "__main__":
     
     # 禁用 access log 以减少控制台刷屏
     uvicorn.run(app, host="127.0.0.1", port=8000, log_level="info")
+
+
+@app.on_event("startup")
+def _start_auto_monitor():
+    """启动即运行后台巡检：默认每 15 分钟（AUTO_REFRESH_MIN）；AUTO_MONITOR=0 可关。"""
+    _AUTO_STATE["interval_min"] = int(os.getenv("AUTO_REFRESH_MIN", "15") or 15)
+    _AUTO_STATE["first_delay"] = int(os.getenv("AUTO_FIRST_DELAY", "6") or 6)
+    if os.getenv("AUTO_MONITOR", "1") == "0":
+        _AUTO_STATE["enabled"] = False
+        print("[auto] 后台自动巡检已禁用（AUTO_MONITOR=0）")
+        return
+    _AUTO_STATE["enabled"] = True
+    print(f"[auto] 后台自动巡检已启动：启动后 {_AUTO_STATE['first_delay']}s 首次执行，此后每 {_AUTO_STATE['interval_min']} 分钟")
+    threading.Thread(target=_auto_loop, daemon=True).start()

@@ -263,10 +263,10 @@ def main():
 
     authors = len({r["author_uid"] for r in merged_rows if r["author_uid"]})
     with_comments = sum(1 for r in merged_rows if r.get("hot_comments"))
-    print(f"\n本次搜到 {len(all_rows)} 条（新增 {added}）| 累计 {len(merged_rows)} 条微博 | 作者 {authors} "
-          f"| 带热评 {with_comments} 条 | 输出 {OUT}")
     for r in all_rows[:3]:
         print(f"  {r['author_name']}: {r['text'][:40]}")
+    print(f"\n本次搜到 {len(all_rows)} 条（新增 {added}）| 累计 {len(merged_rows)} 条微博 | 作者 {authors} "
+          f"| 带热评 {with_comments} 条 | 输出 {OUT}")
 
 
 if __name__ == "__main__":

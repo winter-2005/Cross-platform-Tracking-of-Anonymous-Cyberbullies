@@ -315,16 +315,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hot-topics", type=int, default=0, help="采集热榜前 N 个话题下的帖子")
     ap.add_argument("--bars", default="", help="指定吧名，逗号分隔，如 电影,抗压背锅")
+    ap.add_argument("--query", default="", help="按关键词搜索帖子（贴吧搜索页 → 帖子 → 正文/回复）")
     ap.add_argument("--threads-per", type=int, default=3, help="每个话题/吧最多取几个帖子")
     ap.add_argument("--max-replies", type=int, default=20, help="每个帖子最多取多少条回复楼层")
     ap.add_argument("--sleep", type=float, default=1.2, help="翻页间隔秒数")
     args = ap.parse_args()
 
-    if not args.hot_topics and not args.bars.strip():
+    if not args.hot_topics and not args.bars.strip() and not args.query.strip():
         args.hot_topics = 2
     pairs = cookie_pairs()
     print(f"贴吧采集：注入 Cookie {len(pairs)} 项 | 热榜话题 {args.hot_topics} | 吧 {args.bars or '-'} "
-          f"| 每源帖子 {args.threads_per} | 每帖回复上限 {args.max_replies}", flush=True)
+          f"| 搜索 {args.query or '-'} | 每源帖子 {args.threads_per} | 每帖回复上限 {args.max_replies}", flush=True)
 
     new_rows = []
     errors = []
@@ -343,6 +344,18 @@ def main():
                 for tid in tids:
                     targets.append((tid, t["topic_name"][:12], "hottopic"))
                 time.sleep(args.sleep)
+        # 关键词搜索 → 搜索页 → 帖子链接
+        if args.query.strip():
+            q = args.query.strip()
+            print(f"  搜索: {q}", flush=True)
+            u = "https://tieba.baidu.com/f/search/res?ie=utf-8&qw=" + urllib.parse.quote(q)
+            tids = list_thread_links(pg, u, args.threads_per)
+            if not tids:
+                print("  搜索页未取到帖子链接（可能无结果或触发了验证）", flush=True)
+            for tid in tids:
+                targets.append((tid, f"搜索:{q[:10]}", "query"))
+            time.sleep(args.sleep)
+
         # 指定吧 → 列表页 → 帖子链接
         for bar in [b.strip() for b in args.bars.split(",") if b.strip()]:
             print(f"  贴吧: {bar}", flush=True)

@@ -38,8 +38,8 @@
     <nav class="nav" id="nav" aria-label="主导航"></nav>
     <div class="foot">
       <div><span class="dot"></span>本地数据</div>
-      <div>虎扑 1,846 条</div>
-      <div>微博 243 条</div>
+      <div id="side-src1">虎扑 — 条</div>
+      <div id="side-src2">微博 — · 贴吧 —</div>
     </div>
   </aside>
 
@@ -121,6 +121,11 @@
 (async () => {
 
 const D = await loadData();
+(() => { const T = D.today || {};
+  const a = document.getElementById('side-src1'), b = document.getElementById('side-src2');
+  if (a) a.textContent = `虎扑 ${T.hupu ?? '—'} 条`;
+  if (b) b.textContent = `微博 ${T.weibo ?? '—'} · 贴吧 ${T.tieba ?? '—'}`;
+})();
 const reports = D.reports || [];
 const metrics = D.metrics || {};
 const events = (D.events && D.events.events) || [];

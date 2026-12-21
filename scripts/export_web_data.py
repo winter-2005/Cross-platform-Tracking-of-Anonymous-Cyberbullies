@@ -152,12 +152,32 @@ def export_graph(top_n=60, filename="graph.json"):
 
 
 def export_funnel():
+    """漏斗按当前真实数据动态计算（旧库 3014 为历史对照基线，固定）。"""
+    try:
+        hupu_n = len(json.load(open(RAW, encoding="utf-8")))
+    except Exception:
+        hupu_n = 0
+    cand = 0
+    try:
+        rec = json.load(open(".workbuddy/m01/hupu_recall.json", encoding="utf-8"))
+        cand = sum(1 for r in rec if r.get("candidate"))
+    except Exception:
+        pass
+    labeled = hits = 0
+    try:
+        for r in csv.DictReader(open(".workbuddy/m01/hupu_labels_all.csv", encoding="utf-8-sig")):
+            if r.get("role") or r.get("labels"):
+                labeled += 1
+            if r.get("labels"):
+                hits += 1
+    except Exception:
+        pass
     data = {
         "db": {"采集": 3014, "候选": 179, "已标注": 165, "命中": 18},
-        "hupu": {"采集": 1846, "候选": 133, "已标注": 125, "命中": 18},
+        "hupu": {"采集": hupu_n, "候选": cand, "已标注": labeled, "命中": hits},
     }
     json.dump(data, open(f"{OUT_DIR}/funnel.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("funnel ok")
+    print(f"funnel ok（虎扑 采集 {hupu_n} / 候选 {cand} / 已标注 {labeled} / 命中 {hits}）")
 
 
 def export_bundle():
@@ -181,6 +201,22 @@ def export_bundle():
         "political": json.load(open(".workbuddy/m08/political.json", encoding="utf-8")),
         "location": json.load(open(".workbuddy/m09/loc_evidence.json", encoding="utf-8")),
     }
+    for key, path, default in (
+        ("problem_accounts", ".workbuddy/m01/problem_accounts.json", {"summary": {}, "accounts": []}),
+        ("reviews", ".workbuddy/m01/manual_reviews.json", {}),
+    ):
+        try:
+            data[key] = json.load(open(path, encoding="utf-8"))
+        except Exception:
+            data[key] = default
+    try:
+        h = len(json.load(open(".workbuddy/m01/hupu_raw.json", encoding="utf-8")))
+        w = len(json.load(open(".workbuddy/m01/weibo_raw.json", encoding="utf-8")))
+        t = len(json.load(open(".workbuddy/m01/tieba_raw.json", encoding="utf-8")))
+        data["today"] = {"hupu": h, "weibo": w, "tieba": t, "total": h + w + t,
+                         "updated_at": time.strftime("%Y-%m-%d %H:%M")}
+    except Exception:
+        pass
     try:
         g = json.load(open(".workbuddy/m01/graph_hupu.json", encoding="utf-8"))
         data["graphStats"] = {

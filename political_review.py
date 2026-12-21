@@ -78,7 +78,7 @@ def main():
     used = 0
     for platform, r, channel in items:
         nid = r["native_id"]
-        if nid in done and done[nid].get("role"):
+        if nid in done and (done[nid].get("role") or done[nid].get("manual")):
             continue
         if args.limit and used >= args.limit:
             break
@@ -91,6 +91,8 @@ def main():
             "intensity": res.get("intensity") or 0,
             "evidence": (res.get("evidence") or "")[:160],
             "violation": bool(set(labels) & VIOLATION_LABELS),
+            "reviewed_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "manual": False,
         }
         with open(OUT, "w", encoding="utf-8") as f:
             json.dump(done, f, ensure_ascii=False, indent=1)

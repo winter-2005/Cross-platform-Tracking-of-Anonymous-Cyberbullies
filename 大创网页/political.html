@@ -88,9 +88,21 @@
         </section>
 
         <section class="panel span12">
+          <div class="head"><h2>最近复核结果（人工可改判）</h2><span class="n" id="rr-n"></span>
+            <span class="right">按复核时间倒序 · 判错可直接改判</span></div>
+          <div class="body">
+            <div class="mini" style="margin-bottom:8px;line-height:1.7">这里显示每次「复核下 3 条涉政」的结论：模型判出 R2/R3/R5 → 记入「涉政-违法」；其余 → 记入「涉政-观察」。若结论不对，可用下方按钮人工改判为违法（选 R2/R3/R5）或改判为不违法，改判后会立即重算分来源统计与违法列表。</div>
+            <div id="rr-list"></div>
+          </div>
+        </section>
+
+        <section class="panel span12">
           <div class="head"><h2>涉政-观察</h2><span class="n" id="w-n"></span>
-            <span class="right">已复核的不构成违法 + 未复核样本</span></div>
-          <div class="body" id="w-list"></div>
+            <span class="right">抽到的涉政样本与复核结果 · 最近复核置顶</span></div>
+          <div class="body">
+            <div class="mini" style="margin-bottom:8px">作用：涉政频道里「不是违法」或「尚未复核」的样本都在这里观察，不直接当违规、也不丢弃；复核后的条目会带结论标签置顶，可同样改判。</div>
+            <div id="w-list"></div>
+          </div>
         </section>
       </div>
     </div>
@@ -166,20 +178,78 @@ const metrics = [
 document.getElementById("metrics").innerHTML = metrics.map(([k, v, n]) =>
   `<div class="m-item"><div class="k">${k}</div><div class="v">${v}</div><div class="note">${n}</div></div>`).join("");
 
+// 人工改判按钮组（对已复核项）
+function pmActions(id) {
+  const rid = "lab-" + String(id).replace(/[^a-zA-Z0-9_-]/g, "_");
+  return `<div class="pm-actions" data-nid="${esc(id)}" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px">
+    <select class="ops-input pm-lab" id="${rid}" style="padding:3px 6px;font-size:11px">
+      <option value="R2">R2 威胁/煽动</option>
+      <option value="R3">R3 造谣/不实</option>
+      <option value="R5">R5 涉警涉法攻击</option>
+    </select>
+    <button class="pbtn" data-pm="violation" style="padding:3px 9px;font-size:11px">改判为违法</button>
+    <button class="pbtn" data-pm="clear" style="padding:3px 9px;font-size:11px">改判为不违法</button>
+  </div>`;
+}
+
+// 最近复核结果（含人工改判）
+const rr = P.recent_reviews || [];
+document.getElementById("rr-n").textContent = `${rr.length} 条${P.manual_count ? " · 人工改判 " + P.manual_count + " 条" : ""}`;
+document.getElementById("rr-list").innerHTML = rr.length ? rr.map(v => `
+  <div class="p-card ${v.violation ? "viol" : ""}">
+    <div class="top">
+      <span class="tag ${v.violation ? "r2" : "ok"}">${v.violation ? "涉政-违法 " + (v.labels || []).join("/") : "复核：非违法"}</span>
+      ${v.manual ? '<span class="tag r4">人工改判</span>' : '<span class="tag">模型复核</span>'}
+      ${v.role ? `<span class="tag">角色 ${v.role}</span>` : ""}
+      <b>${v.platform === "weibo" ? "微博" : "虎扑"}</b>
+      <span class="mut" style="font-size:11px">${v.board || ""}</span>
+      <span class="mut" style="font-size:11px;margin-left:auto">${v.reviewed_at || ""} · 强度 ${v.intensity || 0}</span>
+    </div>
+    <div class="tx">${esc(v.text || "")}</div>
+    ${v.evidence ? `<div class="meta">证据：${esc(v.evidence)}</div>` : ""}
+    ${pmActions(v.native_id)}
+  </div>`).join("") : '<div class="mut" style="font-size:12px">还没有复核记录，点右侧「复核下 3 条涉政」开始抽样复核。</div>';
+
 // 涉政-观察
 const watch = P.watch || [];
 document.getElementById("w-n").textContent = `${watch.length} 条样本`;
 document.getElementById("w-list").innerHTML = watch.length ? watch.map(v => `
   <div class="p-card">
     <div class="top">
-      ${v.reviewed ? `<span class="tag ${(v.labels || []).length ? "r4" : "ok"}">${(v.labels || []).join("/") || "非违法"}</span>`
+      ${v.reviewed ? `<span class="tag ${v.violation ? "r2" : ((v.labels || []).length ? "r4" : "ok")}">${v.violation ? "涉政-违法 " + (v.labels || []).join("/") : ((v.labels || []).join("/") || "复核：非违法")}</span>`
                    : `<span class="tag wait">未复核</span>`}
-      ${v.role ? `<span class="tag">${v.role}</span>` : ""}
+      ${v.manual ? '<span class="tag r4">人工改判</span>' : ""}
+      ${v.role ? `<span class="tag">角色 ${v.role}</span>` : ""}
       <b>${v.platform === "weibo" ? "微博" : "虎扑"}</b>
       <span class="mut" style="font-size:11px">${v.board || ""}</span>
+      ${v.reviewed_at ? `<span class="mut" style="font-size:11px;margin-left:auto">复核 ${v.reviewed_at}</span>` : ""}
     </div>
     <div class="tx">${esc(v.text || "")}</div>
+    ${v.evidence ? `<div class="meta">证据：${esc(v.evidence)}</div>` : ""}
+    ${v.reviewed ? pmActions(v.id) : ""}
   </div>`).join("") : '<div class="mut">暂无观察样本</div>';
+
+// 人工改判事件（事件委托，覆盖最近复核/观察列表）
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-pm]");
+  if (!b) return;
+  const box = b.closest(".pm-actions");
+  const nid = box ? box.dataset.nid : "";
+  if (!nid) return;
+  const action = b.dataset.pm;
+  const lab = box.querySelector(".pm-lab") ? box.querySelector(".pm-lab").value : "";
+  box.querySelectorAll("button").forEach(x => x.disabled = true);
+  const st = document.getElementById("rev-stat");
+  if (st) st.textContent = action === "violation" ? "正在改判为违法并重算…" : "正在改判为不违法并重算…";
+  try {
+    const r = await fetch("/api/political/manual", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ native_id: nid, action, labels: action === "violation" ? [lab] : [] }) });
+    const d = await r.json();
+    if (!r.ok || d.error) { if (st) st.textContent = "改判失败：" + (d.error || r.status); box.querySelectorAll("button").forEach(x => x.disabled = false); return; }
+    if (st) st.textContent = d.violation ? "已改判为涉政-违法，正在刷新…" : "已改判为不违法，正在刷新…";
+    setTimeout(() => location.reload(), 500);
+  } catch (err) { if (st) st.textContent = "后端未连接：" + err.message; box.querySelectorAll("button").forEach(x => x.disabled = false); }
+});
 
 function esc(s) { return String(s == null ? "" : s).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c])); }
 

@@ -60,8 +60,8 @@
     <nav class="nav" id="nav" aria-label="主导航"></nav>
     <div class="foot">
       <div><span class="dot"></span>本地数据</div>
-      <div>虎扑 1,846 条</div>
-      <div>微博 243 条</div>
+      <div id="side-src1">虎扑 — 条</div>
+      <div id="side-src2">微博 — · 贴吧 —</div>
     </div>
   </aside>
 
@@ -191,6 +191,11 @@
 (async () => {
 
 const D = await loadData();
+(() => { const T = D.today || {};
+  const a = document.getElementById('side-src1'), b = document.getElementById('side-src2');
+  if (a) a.textContent = `虎扑 ${T.hupu ?? '—'} 条`;
+  if (b) b.textContent = `微博 ${T.weibo ?? '—'} · 贴吧 ${T.tieba ?? '—'}`;
+})();
 if (new URLSearchParams(location.search).get("nodes") === "300" && location.protocol !== "file:") {
   try {
     const r = await fetch("/data/graph_300.json");
@@ -208,6 +213,7 @@ const profiles = D.profiles || [];
 const PMAP = {}; profiles.forEach(p => PMAP[p.uid] = p);
 const LMAP = {}; (language.authors || []).forEach(a => LMAP[a.uid] = a);
 const LOCMAP = {}; ((D.location && D.location.accounts) || []).forEach(a => LOCMAP[a.uid] = a);
+const PAMAP = {}; ((D.problem_accounts && D.problem_accounts.accounts) || []).forEach(a => PAMAP[a.uid] = a);
 const hits = D.risk || [];
 const HITMAP = {}; hits.forEach(r => { (HITMAP[r.author] = HITMAP[r.author] || []).push(r); });
 
@@ -247,7 +253,11 @@ function pickDefault() {
 }
 
 function renderProfile(uid) {
-  const p = PMAP[uid] || { uid, name: "用户" + String(uid).slice(-4), posts: 0, threads: 0, boards: {}, top_words: [], neighbors: 0 };
+  const pa = PAMAP[uid] || null;
+  const p = PMAP[uid] || (pa
+    ? { uid, name: pa.name, posts: pa.posts || 0, threads: 0, boards: {}, top_words: pa.top_words || [],
+        neighbors: 0, peak_hour: pa.peak_hour, avg_len: pa.avg_len }
+    : { uid, name: "用户" + String(uid).slice(-4), posts: 0, threads: 0, boards: {}, top_words: [], neighbors: 0 });
   const lg = LMAP[uid] || {};
   const loc = LOCMAP[uid] || {};
   const hh = HITMAP[uid] || [];
@@ -271,7 +281,8 @@ function renderProfile(uid) {
       <span class="mut" style="font-size:11px"> 句长 ${lg.avg_sentence_len ?? "—"} · 拉丁 ${lg.latin_ratio != null ? (lg.latin_ratio * 100).toFixed(0) + "%" : "—"}</span></span></div>
     <div class="prof-row"><span class="k">位置证据</span><span>${
       loc.province ? `<span class="tag">${loc.province}</span> <span class="mut" style="font-size:11px">置信 ${(loc.confidence || 0).toFixed(2)} · ${loc.evidence_n}/${loc.total_tags} 条一致</span>`
-      : '<span class="mut" style="font-size:11px">无公开 IP 属地</span>'
+      : (pa && pa.ip ? `<span class="tag">${pa.ip}</span> <span class="mut" style="font-size:11px">IP 属地（来自命中记录）</span>`
+                     : '<span class="mut" style="font-size:11px">无公开 IP 属地</span>')
     }${
       loc.tz_top3 && loc.tz_top3.length ? `<span class="mut" style="font-size:11px"> · 作息 UTC${loc.tz_top3[0].utc >= 0 ? "+" : ""}${loc.tz_top3[0].utc}（相关 ${loc.tz_top3[0].corr}${loc.tz_top3[0].confidence != null ? "，置信 " + loc.tz_top3[0].confidence : ""}${loc.tz_top3[0].low_sample ? "，低样本上限 0.4" : ""}）</span>` : ""
     }${
@@ -285,7 +296,17 @@ function renderProfile(uid) {
     }</span></div>
     <div class="prof-row"><span class="k">命中</span><span>${
       hh.length ? hh.map(h => `<span class="tag r1">${(h.labels || []).join("/")}</span> <span class="mut" style="font-size:11px">${h.cri}</span>`).join(" ")
-      : '<span class="mut" style="font-size:11px">模型判定未命中</span>'}</span></div>`;
+      : (pa && pa.risk_rows && pa.risk_rows.length
+          ? pa.risk_rows.map(h => `<span class="tag r1">${(h.labels || []).join("/")}</span> <span class="mut" style="font-size:11px">CRI ${h.cri}</span>`).join(" ")
+          : '<span class="mut" style="font-size:11px">模型判定未命中</span>')}</span></div>
+    ${pa ? `<div class="prof-row"><span class="k">重点账号</span><span>
+      <span class="tag r2">${pa.risk_level || "关注"}</span>
+      <span class="tag ${pa.decision === "confirmed" ? "r2" : pa.decision === "rejected" ? "ok" : "wait"}">${
+        pa.decision === "confirmed" ? "人工已确认" : pa.decision === "rejected" ? "人工已排除" : "待人工研判"}</span>
+      <span class="mut" style="font-size:11px"> · 最高 CRI ${pa.max_cri}</span>
+      ${pa.thread_url ? ` · <a href="${pa.thread_url}" target="_blank" rel="noopener" style="color:var(--cyan);font-size:11px">打开原帖 ↗</a>` : ""}
+      ${pa.sample ? `<div class="mut" style="font-size:11px;margin-top:3px">命中节选：${pa.sample.slice(0, 46)}…</div>` : ""}
+    </span></div>` : ""}`;
 }
 
 /* ---------- 时间轴（F11 回放） ---------- */
@@ -385,6 +406,25 @@ if (el && G.nodes.length) {
   el.innerHTML = '<div class="mut" style="padding:40px 0">暂无图谱数据</div>';
 }
 document.getElementById("g-n").textContent = `${G.nodes.length} 节点 / ${G.links.length} 边 · Louvain`;
+
+// 从重点账号/研判台带 ?uid= 跳转：直接展示该账号画像，并尽量在图中高亮
+(function focusFromQuery(){
+  const qUid = new URLSearchParams(location.search).get("uid");
+  if (!qUid) return;
+  renderProfile(qUid);
+  selected = qUid;
+  const idx = G.nodes.findIndex(n => String(n.id) === String(qUid));
+  const box = document.getElementById("profile");
+  if (idx >= 0 && chart) {
+    try { chart.dispatchAction({ type: "highlight", seriesIndex: 0, dataIndex: idx }); } catch (e) {}
+  } else if (box) {
+    const hint = document.createElement("div");
+    hint.className = "mini"; hint.style.marginBottom = "6px"; hint.style.color = "var(--amber)";
+    hint.textContent = "该账号不在当前 60 节点子图内（可切 300 节点视图看网络位置）；下方画像来自全量档案。";
+    box.prepend(hint);
+  }
+  if (box && box.scrollIntoView) { try { box.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+})();
 
 /* ---------- 簇解释 ---------- */
 document.getElementById("c-n").textContent = `${clusters.length} 个 ≥5 人社区`;

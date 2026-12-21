@@ -66,6 +66,15 @@ def table(doc, headers, rows, widths=None):
 def main():
     risk = json.load(open(RISK, encoding="utf-8"))
     weibo = json.load(open(".workbuddy/m01/weibo_raw.json", encoding="utf-8"))
+    hupu = json.load(open(".workbuddy/m01/hupu_raw.json", encoding="utf-8"))
+    try:
+        tieba = json.load(open(".workbuddy/m01/tieba_raw.json", encoding="utf-8"))
+    except Exception:
+        tieba = []
+    try:
+        proba = json.load(open(".workbuddy/m01/problem_accounts.json", encoding="utf-8"))
+    except Exception:
+        proba = {"summary": {}, "accounts": []}
     events = json.load(open(".workbuddy/m07/events_summary.json", encoding="utf-8"))["events"]
     metrics = json.load(open(".workbuddy/m08/metrics_v1.json", encoding="utf-8"))
     graph = json.load(open(GRAPH, encoding="utf-8"))
@@ -92,7 +101,10 @@ def main():
 
     h(doc, "一、摘要")
     para(doc,
-         f"本报告基于虎扑社区 8 个板块、64 个帖子的 1846 条公开回复，经本地召回模型筛出 {len(labels)} 条候选，"
+         f"本报告基于虎扑社区 {len({r.get('board') for r in hupu if r.get('board')})} 个板块、"
+         f"{len({r.get('tid') for r in hupu if r.get('tid')})} 个帖子的 {len(hupu)} 条公开回复"
+         f"（另有微博 {len(weibo)} 条、贴吧 {len(tieba)} 条用于话题热度与趋势对照），"
+         f"经本地召回模型筛出 {len(labels)} 条候选，"
          f"由大模型按 R1–R5 五类行为判定，最终得到 {len(risk)} 条命中，其中 {len(verified)} 条经人工核验成立、"
          f"{len(high)} 条风险分达到高危区间。同时构建了 {graph['nodes']} 个账号、{graph['edges']} 条共现边的"
          f"关系网络，识别出 {graph.get('community_count', len(graph['communities']))} 个社区结构。")
@@ -104,7 +116,9 @@ def main():
     h(doc, "2.1 数据", 2)
     table(doc,
           ["数据集", "规模", "有作者 ID", "有发帖时间", "用途"],
-          [["虎扑采集", "1846 条回复", "97%", "100%", "主分析集"],
+          [["虎扑采集", f"{len(hupu)} 条", "97%", "100%", "主分析集"],
+           ["微博采集", f"{len(weibo)} 条", "100%", "100%", "话题与跨平台对照"],
+           ["贴吧采集", f"{len(tieba)} 条", "100%", "部分到天", "热榜话题正文与回复"],
            ["存量库（一期）", "3014 条", "0%", "入库时间", "对照与历史演示"]])
     para(doc,
          "采集字段包括：帖子 ID、楼层、板块、正文、作者 UID、作者昵称、发帖时间、IP 属地。"
@@ -129,9 +143,9 @@ def main():
     h(doc, "3.1 筛选漏斗", 2)
     table(doc,
           ["阶段", "虎扑", "存量库", "说明"],
-          [["采集/入库", "1846", "3014", "全部内容"],
-           ["召回候选", "133", "179", "本地模型筛选，约 6%–7%"],
-           ["完成判定", "125", "165", "部分因接口限流失败"],
+          [["采集/入库", str(len(hupu)), "3014", "全部内容"],
+           ["召回候选", "见前端实时漏斗", "179", "本地模型筛选"],
+           ["完成判定", "见前端实时漏斗", "165", "部分因接口限流失败"],
            ["命中 R1–R5", str(len(risk)), "18", "行为级判定"],
            ["人工核验成立", str(len(verified)), "约 2", "逐条核对"]])
     para(doc,
@@ -200,6 +214,33 @@ def main():
     except Exception:
         para(doc, "簇解释数据未生成，运行 python cluster_explain.py 后重新出报告。")
 
+    h(doc, "3.8 重点账号与用户画像（落地到人）", 2)
+    accs = proba.get("accounts") or []
+    sm = proba.get("summary") or {}
+    para(doc,
+         f"把命中内容归并到账号：共涉及 {sm.get('accounts', len(accs))} 个账号，其中高危 {sm.get('high', 0)} 个；"
+         f"人工研判结论：已确认 {sm.get('confirmed', 0)} / 已排除 {sm.get('rejected', 0)} / 待研判 {sm.get('pending', 0)}。"
+         "下表列出最高风险的前 10 个账号（账号名为平台公开昵称，不含真实身份还原）。")
+    acc_rows = []
+    dec_cn = {"confirmed": "已确认", "rejected": "已排除", "pending": "待研判"}
+    for a in accs[:10]:
+        labs = "/".join(f"{k}×{v}" for k, v in (a.get("labels") or {}).items()) or "—"
+        words = "、".join(a.get("top_words") or [])[:14] or "—"
+        acc_rows.append([
+            a.get("name", ""), a.get("uid", ""), a.get("risk_level", ""),
+            dec_cn.get(a.get("decision"), "待研判"), f"{float(a.get('max_cri') or 0):.1f}",
+            labs, a.get("ip") or "—",
+            ("—" if a.get("peak_hour") is None else f"{a.get('peak_hour')} 时"),
+            words, (a.get("sample") or "")[:20],
+        ])
+    if acc_rows:
+        table(doc, ["账号", "UID", "风险", "人工研判", "最高 CRI", "标签", "属地", "活跃时段", "高频词", "命中内容摘录"],
+              acc_rows)
+        para(doc, "画像字段（发帖数、板块分布、高峰时段、高频词、互动邻居、位置证据）来自本地账号档案；"
+                  "点击系统网页「重点账号」或研判台可跳转到对应账号画像与原帖；账号级风险仍需人工复核后确认。")
+    else:
+        para(doc, "尚未生成重点账号汇总，运行 python scripts/build_problem_accounts.py 后重新生成报告。")
+
     h(doc, "四、典型样本")
     for r in verified[:4]:
         p = doc.add_paragraph(style="List Bullet")
@@ -212,7 +253,8 @@ def main():
 
     h(doc, "五、局限与改进")
     for text in [
-        "样本量有限：1846 条回复中真实违规仅 18 条，类别分布不均，R3、R5 样本极少，统计结论只能作方向参考。",
+        f"样本量有限：{len(hupu)} 条虎扑回复 + {len(weibo)} 条微博 + {len(tieba)} 条贴吧中真实违规仅 {len(risk)} 条，"
+        "类别分布不均，R3、R5 样本极少，统计结论只能作方向参考。",
         "模型精确率约 50%：大模型对“引用/转述/玩梗/受害者自述”仍会误判，必须保留人工核验环节。",
         "单平台：账号网络基于虎扑 UID，不能据此推断跨平台同一人；跨平台关联需另采数据并做相似度匹配。",
         "传播指标粗糙：当前以同帖回复数近似传播热度，缺少转发链与时间序列，后续应接入真实互动数据。",
@@ -224,9 +266,9 @@ def main():
 
     h(doc, "六、下一步")
     para(doc,
-         "微博已接入并采到 243 条；贴吧列表可达但正文需 App，暂只做话题发现；"
-         "下一步是补完曼城事件的标注、用已核样本校准召回阈值、把传播路径接入 CRI，"
-         "并在累积多次快照后启用真实趋势与动态预警。")
+         f"三平台均已接入：虎扑 {len(hupu)} 条、微博 {len(weibo)} 条、贴吧 {len(tieba)} 条（正文 + 回复）；"
+         "系统启动后后台每 15 分钟自动巡检三平台热榜与热搜并重算；"
+         "下一步是用已核样本校准召回阈值、引入更多账号级真值对，并把预测回测扩展到多日滚动。")
 
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, f"跨平台网暴监测_研判报告_{date.today().strftime('%Y%m%d')}.docx")

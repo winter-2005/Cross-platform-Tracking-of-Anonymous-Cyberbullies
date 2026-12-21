@@ -74,19 +74,35 @@ def build():
     viol = [v for v in review.values() if v.get("violation")]
     viol.sort(key=lambda x: (-(x.get("intensity") or 0), x.get("platform", "")))
 
-    reviewed_non_viol = [v for v in review.values()
-                         if v.get("role") and not v.get("violation")]
-    reviewed_ids = {v["native_id"] for v in review.values()}
+    reviewed_all = [v for v in review.values() if v.get("role") or v.get("manual")]
+    reviewed_all.sort(key=lambda x: (x.get("reviewed_at") or "", x.get("native_id") or ""), reverse=True)
+    reviewed_ids = {v["native_id"] for v in reviewed_all}
+    reviewed_non_viol = [v for v in reviewed_all if not v.get("violation")]
 
-    def watch_list(limit=18):
+    recent_reviews = [{
+        "native_id": v.get("native_id"), "platform": v.get("platform"),
+        "board": v.get("board", ""), "text": (v.get("text") or "")[:160],
+        "role": v.get("role", ""), "labels": v.get("labels") or [],
+        "intensity": v.get("intensity") or 0, "evidence": v.get("evidence", ""),
+        "violation": bool(v.get("violation")), "manual": bool(v.get("manual")),
+        "reviewed_at": v.get("reviewed_at", ""),
+    } for v in reviewed_all[:20]]
+
+    def watch_list(limit=30):
+        """涉政-观察：最近复核的（含不构成违法与人工改判）+ 尚未复核的涉政样本。
+
+        说明：这个模块就是「涉政频道里抽到的样本与复核结果」列表；
+        复核完成/改判后会排在最前面，可直接看到复核结论与人工操作按钮。
+        """
         out, seen = [], set()
-        for v in sorted(reviewed_non_viol, key=lambda x: (x.get("platform", ""), x.get("native_id", ""))):
-            if len(out) >= 8:
-                break
+        for v in reviewed_all[:18]:
             out.append({"id": v["native_id"], "platform": v["platform"],
-                        "text": v.get("text", ""), "board": v.get("board", ""),
-                        "role": v.get("role", ""), "labels": v.get("labels", []),
-                        "reviewed": True})
+                        "text": (v.get("text") or "")[:160], "board": v.get("board", ""),
+                        "role": v.get("role", ""), "labels": v.get("labels") or [],
+                        "intensity": v.get("intensity") or 0,
+                        "evidence": v.get("evidence", ""), "violation": bool(v.get("violation")),
+                        "reviewed": True, "reviewed_at": v.get("reviewed_at", ""),
+                        "manual": bool(v.get("manual"))})
             seen.add(v["native_id"])
         for platform, rows, key in (("hupu", hupu, "board"), ("weibo", weibo, "query")):
             for r in rows:
@@ -95,9 +111,9 @@ def build():
                 if not r.get("qg_political") or r["native_id"] in seen:
                     continue
                 out.append({"id": r["native_id"], "platform": platform,
-                            "text": (r.get("text") or "")[:120], "board": r.get(key, ""),
-                            "role": "", "labels": [],
-                            "reviewed": r["native_id"] in reviewed_ids})
+                            "text": (r.get("text") or "")[:160], "board": r.get(key, ""),
+                            "role": "", "labels": [], "intensity": 0, "evidence": "",
+                            "violation": False, "reviewed": False, "reviewed_at": "", "manual": False})
                 seen.add(r["native_id"])
         return out
 
@@ -127,7 +143,9 @@ def build():
             "political_false_positive_note": "0.6B 政治类目偏宽（含历史讨论、谴责网暴等），需人工复标后出误报率",
         },
         "violation": viol,
+        "recent_reviews": recent_reviews,
         "watch": watch,
+        "manual_count": sum(1 for v in review.values() if v.get("manual")),
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

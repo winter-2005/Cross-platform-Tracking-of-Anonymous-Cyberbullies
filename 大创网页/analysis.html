@@ -42,7 +42,7 @@
     <div class="foot">
       <div><span class="dot"></span><span id="f-status">在线</span></div>
       <div>QG-0.6B / GLM-4.7</div>
-      <div>虎扑 1,846 · 微博 243</div>
+      <div id="afoot-src">数据加载中…</div>
     </div>
   </aside>
 
@@ -53,7 +53,7 @@
         <h1>研判台</h1>
       </div>
       <div class="right">
-        <span class="chip ok">数据批次 2026-12-14</span>
+        <span class="chip ok" id="a-batch">数据 —</span>
         <span class="chip" id="off-chip" style="display:none;color:#f5b544;border-color:rgba(245,181,68,.4)">后端离线</span>
       </div>
     </div>
@@ -90,13 +90,13 @@
         <section class="panel span4">
           <div class="head"><h2>筛选漏斗</h2><span class="n">两批数据</span></div>
           <div class="body"><div id="funnel"></div>
-            <div class="mini" style="text-align:center">左：存量库 3014 条 · 右：虎扑 1846 条</div>
+            <div class="mini" style="text-align:center" id="fn-cap">左：存量库 3014 条 · 右：当前批次</div>
           </div>
         </section>
 
         <section class="panel span12">
-          <div class="head"><h2>预警与待核</h2><span class="n">预警只基于已人工核验样本</span>
-            <span class="right">未核判定不冒充警报</span></div>
+          <div class="head"><h2>预警与待核（人工研判）</h2><span class="n">点按钮给出研判结论</span>
+            <span class="right" id="rv-stat">确认存在网暴 / 排除误报 → 同步重点账号</span></div>
           <div class="body">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px" class="dual">
               <div>
@@ -112,7 +112,7 @@
         </section>
 
         <section class="panel span6">
-          <div class="head"><h2>现场采集</h2><span class="n">只采公开页面 · 不登录 · 不写库</span></div>
+          <div class="head"><h2>虎扑现场采集</h2><span class="n">选板块贴数 · 真实写入 hupu_raw 并重算</span></div>
           <div class="body">
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
               <select id="board">
@@ -157,6 +157,19 @@
           <div class="head"><h2>微博 / 贴吧采集与自动更新</h2><span class="n">网页操作 · 采完自动保存并重算</span>
             <span class="right" id="upd-stat"></span></div>
           <div class="body">
+            <div style="margin-bottom:12px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2)">
+              <div class="mini" style="margin-bottom:6px"><b style="color:var(--text)">一键话题采集（全平台）</b>：输入一个话题关键词，同时到勾选的平台采集 → 自动入库 → 自动重算话题/热度/预测/涉政/重点账号/前端数据</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <input id="tp-q" class="ops-input" placeholder="话题关键词，如 库里 / 宫百万 / 上海出租车" style="flex:1;min-width:190px">
+                <label class="mini"><input type="checkbox" id="tp-hupu" checked> 虎扑</label>
+                <label class="mini"><input type="checkbox" id="tp-weibo" checked> 微博</label>
+                <label class="mini"><input type="checkbox" id="tp-tieba" checked> 贴吧</label>
+                <label class="mini">每平台帖数 <input id="tp-threads" class="ops-input" type="number" min="1" max="4" value="2" style="width:46px"></label>
+                <label class="mini">回复 <input id="tp-replies" class="ops-input" type="number" min="5" max="40" value="10" style="width:48px"></label>
+                <button id="tp-go" class="ops-btn">一键采集全平台并更新</button>
+              </div>
+              <div id="tp-result" style="margin-top:8px"></div>
+            </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px" class="dual">
               <div>
                 <div class="mini" style="margin-bottom:6px">微博：热搜 / 关键词 → 微博 + 热评（写入 weibo_raw.json 并自动刷新首页数据）</div>
@@ -182,10 +195,11 @@
             <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
               <button id="rf-go" class="ops-btn ghost">重算全部数据</button>
               <button id="lg-go" class="ops-btn ghost">重新登录（弹浏览器扫码）</button>
-              <span class="mini">采集完成后自动依次运行：topic_engine → forecast_backtest → forecast → political_channel → export_web_data；全部跑完页面自动刷新。</span>
+              <button id="au-go" class="ops-btn ghost">立即巡检（三平台热榜）</button>
+              <span class="mini">采集完成后自动流水：topic_engine → forecast_backtest → forecast → political_channel → build_problem_accounts → export_web_data；跑完页面自动刷新。</span>
             </div>
             <div id="job-log" style="margin-top:10px"></div>
-            <div class="mini" style="margin-top:8px">说明：虎扑「现场采集」是实时召回演示（不写主库）；微博 / 贴吧采集会真实入库并触发全链路重算。Cookie / 登录态失效时先运行 browser_session_auto.py、probe_platforms.py 检查。</div>
+            <div class="mini" style="margin-top:8px">说明：虎扑「现场采集」、微博、贴吧、一键话题采集都会真实入库并触发全链路重算；后台每 15 分钟自动巡检三平台热榜（可点「立即巡检」手动触发）。失败会在日志标红并给出原因（如登录态失效，点「重新登录」扫码）。</div>
           </div>
         </section>
 
@@ -220,6 +234,11 @@
 
 const D = await loadData();
 const risk = D.risk, graph = D.graph, funnel = D.funnel;
+const TD = D.today || {};
+const _srcTxt = `虎扑 ${TD.hupu ?? '—'} / 微博 ${TD.weibo ?? '—'} / 贴吧 ${TD.tieba ?? '—'}`;
+if (document.getElementById('afoot-src')) document.getElementById('afoot-src').textContent = _srcTxt;
+if (document.getElementById('a-batch')) document.getElementById('a-batch').textContent = '数据 ' + _srcTxt;
+if (document.getElementById('fn-cap')) document.getElementById('fn-cap').textContent = `左：存量库 3014 条 · 右：虎扑 ${(funnel.hupu || {})['采集'] ?? '—'} 条`;
 
 // KPI
 document.getElementById('k1').textContent = funnel.hupu['采集'].toLocaleString();
@@ -337,24 +356,60 @@ file?.addEventListener('change',async()=>{
   }catch(e){ res.innerHTML='<div class="txt">后端未连接：请先运行 <code>start.bat</code>（或 python start.py），再刷新本页。</div>'; }
 });
 
-// 预警与待核
+// 预警与待核（人工研判：确认 / 排除 / 撤销）
 const AL={红:'lv-高',橙:'lv-中',黄:'lv-低'};
-document.getElementById('al-n').textContent = `(${(D.alerts||[]).length})`;
-document.getElementById('qu-n').textContent = `(${(D.queue||[]).length})`;
-document.getElementById('alerts').innerHTML = (D.alerts||[]).map(a=>`
-  <div style="padding:7px 0;border-bottom:1px solid var(--line)">
-    <span class="chip ${AL[a.level]||'lv-低'}">${a.level}</span>
-    <b style="font-size:12.5px">${a.name}</b>
-    <span class="txt" style="font-size:11.5px"> · 命中${a.hit_count} · 最高${a.max_cri} · ${Object.keys(a.boards||{}).join('/')}</span>
-    <div class="txt" style="font-size:11.5px;margin-top:3px">${(a.sample||'').slice(0,52)}…</div>
-  </div>`).join('') || '<div class="txt">暂无已核预警</div>';
-document.getElementById('queue').innerHTML = (D.queue||[]).map(q=>`
-  <div style="padding:7px 0;border-bottom:1px solid var(--line)">
-    <span class="chip lv-中">待核</span>
-    <b style="font-size:12.5px">${q.name}</b>
-    <span class="txt" style="font-size:11.5px"> · ${q.count} 条 · 最高 ${q.max_cri}</span>
-    <div class="txt" style="font-size:11.5px;margin-top:3px">${(q.sample||'').slice(0,52)}…</div>
-  </div>`).join('') || '<div class="txt">队列为空</div>';
+const REV = Object.assign({}, D.reviews || {});
+const rvStat = document.getElementById('rv-stat');
+function rvState(uid){ return (REV[uid] || {}).decision || 'pending'; }
+function rvBtns(uid){
+  const st = rvState(uid);
+  if (st === 'confirmed') return `<span class="tag r2">已确认·有问题</span> <button class="ops-btn ghost" style="padding:2px 8px;font-size:11px" data-rv="reset" data-uid="${uid}">撤销</button>`;
+  if (st === 'rejected') return `<span class="tag ok">已排除·误报</span> <button class="ops-btn ghost" style="padding:2px 8px;font-size:11px" data-rv="reset" data-uid="${uid}">撤销</button>`;
+  return `<button class="ops-btn" style="padding:2px 8px;font-size:11px" data-rv="confirm" data-uid="${uid}">确认有问题</button>
+          <button class="ops-btn ghost" style="padding:2px 8px;font-size:11px" data-rv="reject" data-uid="${uid}">排除误报</button>`;
+}
+function renderReviewLists(){
+  const al = D.alerts || [], qu = D.queue || [];
+  const cnt = d => d === 'confirmed' ? '已确认' : d === 'rejected' ? '已排除' : '待研判';
+  document.getElementById('al-n').textContent = `(${al.length} · 已确认 ${al.filter(x=>rvState(x.uid)==='confirmed').length} / 已排除 ${al.filter(x=>rvState(x.uid)==='rejected').length})`;
+  document.getElementById('qu-n').textContent = `(${qu.length} · 已确认 ${qu.filter(x=>rvState(x.uid)==='confirmed').length} / 已排除 ${qu.filter(x=>rvState(x.uid)==='rejected').length})`;
+  const block = (x, kind) => `
+    <div style="padding:8px 0;border-bottom:1px solid var(--line)">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <span class="chip ${kind==='alert' ? (AL[x.level]||'lv-低') : 'lv-中'}">${kind==='alert' ? x.level : '待核'}</span>
+        <b style="font-size:12.5px">${x.name}</b>
+        <span class="txt" style="font-size:11.5px"> · ${kind==='alert' ? `命中${x.hit_count}` : `${x.count} 条`} · 最高 ${x.max_cri}</span>
+        <span class="mut" style="font-size:11px">UID ${x.uid}</span>
+        <span class="tag ${rvState(x.uid)==='confirmed'?'r2':rvState(x.uid)==='rejected'?'ok':'wait'}" style="margin-left:auto">${cnt(rvState(x.uid))}</span>
+      </div>
+      <div class="txt" style="font-size:11.5px;margin:4px 0">${(x.sample||'').slice(0,60)}…</div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        ${rvBtns(x.uid)}
+        <a href="/graph.html?uid=${encodeURIComponent(x.uid)}" target="_blank" style="font-size:11px;color:var(--cyan);margin-left:6px">查看账号画像 →</a>
+        <a href="/home.html" style="font-size:11px;color:var(--cyan)">重点账号表 →</a>
+      </div>
+    </div>`;
+  document.getElementById('alerts').innerHTML = al.map(x => block(x, 'alert')).join('') || '<div class="txt">暂无已核预警</div>';
+  document.getElementById('queue').innerHTML = qu.map(x => block(x, 'queue')).join('') || '<div class="txt">队列为空</div>';
+}
+renderReviewLists();
+document.getElementById('alerts').addEventListener('click', onReviewClick);
+document.getElementById('queue').addEventListener('click', onReviewClick);
+async function onReviewClick(e){
+  const b = e.target.closest('[data-rv]'); if (!b) return;
+  const uid = b.dataset.uid, action = b.dataset.rv;
+  b.disabled = true;
+  if (rvStat) rvStat.textContent = '保存人工研判并刷新重点账号…';
+  try {
+    const r = await fetch('/api/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid, action }) });
+    const d = await r.json();
+    if (!r.ok || d.error || !d.ok) { if (rvStat) rvStat.textContent = '保存失败：' + (d.error || d.error || r.status); b.disabled = false; return; }
+    if (action === 'reset') delete REV[uid]; else REV[uid] = { decision: d.decision };
+    renderReviewLists();
+    const acc = d.account || {};
+    if (rvStat) rvStat.innerHTML = `已保存：${d.decision === 'confirmed' ? '确认有问题' : (d.decision === 'rejected' ? '排除误报' : '已撤销')} → 已同步重点账号；${acc.name ? `<a href="${acc.graph_url || ('/graph.html?uid=' + uid)}" target="_blank" style="color:var(--cyan)">查看 ${acc.name} 画像 →</a>` : ''}`;
+  } catch (err) { if (rvStat) rvStat.textContent = '后端未连接：' + err.message; b.disabled = false; }
+}
 
 // 点击图谱节点看画像
 const acct=document.getElementById('acct');
@@ -393,7 +448,12 @@ go?.addEventListener('click',async()=>{
     const d=await r.json();
     if(!r.ok||d.error){ stat.textContent='失败：'+(d.error||r.status); return; }
     const sec=((performance.now()-t0)/1000).toFixed(1);
-    stat.textContent=`采到 ${d.collected} 条 / 候选 ${d.candidates}（${(d.rate*100).toFixed(1)}%）/ ${sec}s`;
+    if (d.saved_new != null) {
+      stat.textContent = `采到 ${d.collected} 条（新增入库 ${d.saved_new}，累计 ${d.hupu_total}）/ 候选 ${d.candidates} / ${sec}s；已自动重算${d.updated ? '完成' : '有步骤失败'}，4 秒后刷新页面…`;
+      setTimeout(() => location.reload(), 4000);
+    } else {
+      stat.textContent=`采到 ${d.collected} 条 / 候选 ${d.candidates}（${(d.rate*100).toFixed(1)}%）/ ${sec}s`;
+    }
     live.innerHTML = d.top.map(x=>`
       <div class="live-row">
         <span class="tag">${x.categories.join(' / ')||'—'}</span>
@@ -415,7 +475,8 @@ function renderJob(job, label){
       <span class="tag ${s.ok?'ok':'r2'}">${s.ok?'完成':'失败'}</span>
       <span>${escHtml(s.name)}${(s.args&&s.args.length)?(' <span class="mut">'+escHtml(s.args.join(' '))+'</span>'):''}</span>
       <span class="mut" style="margin-left:auto">${s.seconds}s</span>
-      ${s.ok?'':`<div class="mini" style="color:var(--red);flex-basis:100%">${escHtml((s.error||s.tail||'').slice(0,180))}</div>`}
+      ${s.ok ? (s.tail ? `<div class="mini" style="flex-basis:100%;opacity:.75">${escHtml(s.tail.slice(0,200))}</div>` : '')
+             : `<div class="mini" style="color:var(--red);flex-basis:100%">${escHtml((s.error||s.tail||'').slice(0,220))}</div>`}
     </div>`).join('');
   const stTxt = job.status==='running' ? '运行中' : (job.status==='done' ? '已完成' : '失败');
   jobLog.innerHTML = `<div class="mini" style="margin-bottom:4px">${escHtml(label)}：${stTxt}（开始 ${escHtml(job.started_at)}${job.finished_at?'，结束 '+escHtml(job.finished_at):''}，共 ${job.total_steps} 步）</div>`
@@ -433,8 +494,13 @@ async function followJob(jid, label, onFinish){
     }catch(e){ updStat.textContent = '任务状态查询失败：' + e.message; break; }
     renderJob(d, label);
     if(d.status === 'done'){
-      updStat.textContent = '已完成，2 秒后自动刷新页面…';
-      setTimeout(() => location.reload(), 2000);
+      const tr = document.getElementById('tp-result');
+      if (tr && d.result && d.result.results) {
+        tr.innerHTML = d.result.results.map(r => `<div class="mini" style="margin-top:3px"><span class="tag ${r.ok ? 'ok' : 'r4'}">${escHtml(r.platform)}</span> ${r.ok ? '成功' : '失败'} · 新增 ${r.new || 0} 条 · ${escHtml(r.detail || '')}</div>`).join('')
+          + `<div class="mini" style="margin-top:4px;color:var(--cyan)">「${escHtml(d.result.query || '')}」合计新增 ${d.result.total_new || 0} 条；已自动进入话题/热度/预测/涉政/重点账号/前端数据流水。</div>`;
+      }
+      updStat.textContent = '已完成，4 秒后自动刷新页面…';
+      setTimeout(() => location.reload(), 4000);
       return;
     }
     if(d.status === 'failed'){
@@ -474,12 +540,48 @@ document.getElementById('tb-go')?.addEventListener('click', () => {
   startOpsJob('/api/collect/tieba', { hot_topics: hot, bars, threads_per: th, max_replies: rp }, document.getElementById('tb-go'), '贴吧采集');
 });
 document.getElementById('rf-go')?.addEventListener('click', () => startOpsJob('/api/pipeline/refresh', {}, document.getElementById('rf-go'), '重算全部'));
+document.getElementById('tp-go')?.addEventListener('click', () => {
+  const q = (document.getElementById('tp-q').value || '').trim();
+  if (!q) { updStat.textContent = '一键话题采集：请先填写关键词'; return; }
+  const platforms = ['hupu','weibo','tieba'].filter(k => document.getElementById('tp-' + k).checked);
+  if (!platforms.length) { updStat.textContent = '一键话题采集：至少勾选一个平台'; return; }
+  const threads = Number(document.getElementById('tp-threads').value || 2);
+  const replies = Number(document.getElementById('tp-replies').value || 10);
+  document.getElementById('tp-result').innerHTML = '<div class="mini">采集中：正在逐平台抓取并入库，完成后这里显示各平台结果与新增条数…</div>';
+  startOpsJob('/api/collect/topic', { query: q, platforms, threads, replies, pages: 1, comments: 2 }, document.getElementById('tp-go'), `一键话题：${q}`);
+});
+let _autoPoll = null;
+document.getElementById('au-go')?.addEventListener('click', async () => {
+  const btn = document.getElementById('au-go');
+  if (location.protocol === 'file:') { updStat.textContent = '静态打开不可用'; return; }
+  btn.disabled = true; updStat.textContent = '正在启动三平台巡检…';
+  try {
+    const r = await fetch('/api/auto/run', { method: 'POST' });
+    const d = await r.json();
+    if (!r.ok || d.error) { updStat.textContent = '失败：' + (d.error || r.status); btn.disabled = false; return; }
+    const t0 = Date.now();
+    if (_autoPoll) clearInterval(_autoPoll);
+    _autoPoll = setInterval(async () => {
+      try {
+        const st = await (await fetch('/api/auto/status')).json();
+        if (st.running) {
+          const src = st.sources || {};
+          updStat.textContent = `自动巡检运行中… ` + Object.entries(src).map(([k,v]) => `${k}:${v.ok ? '完成' : (v.seconds ? '失败' : '待采')}`).join(' ');
+        } else if (Date.now() - t0 > 1500) {
+          clearInterval(_autoPoll); _autoPoll = null; btn.disabled = false;
+          updStat.textContent = `巡检完成：${st.summary || ''}；4 秒后刷新页面…`;
+          setTimeout(() => location.reload(), 4000);
+        }
+      } catch (e) {}
+    }, 1500);
+  } catch (e) { updStat.textContent = '请求失败：' + e.message; btn.disabled = false; }
+});
 document.getElementById('lg-go')?.addEventListener('click', () => {
   updStat.textContent = '正在弹出登录浏览器，扫码后最多等待 15 分钟…';
   startOpsJob('/api/session/relogin', {}, document.getElementById('lg-go'), '重新登录（弹浏览器）');
 });
 if(location.protocol === 'file:'){
-  ['wb-go','tb-go','rf-go','lg-go'].forEach(id => { const b = document.getElementById(id); if(b){ b.disabled = true; b.style.opacity = .5; } });
+  ['wb-go','tb-go','rf-go','lg-go','tp-go','au-go'].forEach(id => { const b = document.getElementById(id); if(b){ b.disabled = true; b.style.opacity = .5; } });
 }
 
 // 批量导入图片：逐张识别 + 写入媒体资产库
