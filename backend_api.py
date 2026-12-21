@@ -505,6 +505,7 @@ def health():
     return JSONResponse({
         "hupu_items": cnt(".workbuddy/m01/hupu_raw.json"),
         "weibo_items": cnt(".workbuddy/m01/weibo_raw.json"),
+        "tieba_items": cnt(".workbuddy/m01/tieba_raw.json"),
         "risk_rows": cnt("大创网页/data/risk.json"),
         "metrics_version": "v1",
         "snapshot": _SNAP,

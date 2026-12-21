@@ -39,59 +39,53 @@ def probe_weibo():
 
 
 def probe_tieba():
-    # 贴吧对 requests/curl 的 TLS 指纹有风控，优先用浏览器会话验证真实可达性
-    import os
-    if os.path.exists(".workbuddy/browser_state.json"):
-        try:
-            from playwright.sync_api import sync_playwright
-            with sync_playwright() as p:
-                b = p.chromium.launch(headless=True)
-                ctx = b.new_context(storage_state=".workbuddy/browser_state.json", locale="zh-CN")
-                pg = ctx.new_page()
-                pg.goto("https://tieba.baidu.com/f?kw=%E7%94%B5%E5%BD%B1",
-                        wait_until="domcontentloaded", timeout=30000)
-                pg.wait_for_timeout(1500)
-                n = pg.eval_on_selector_all("a[href*='/p/']", "e=>e.length")
-                title = pg.title()
-                b.close()
-            if n >= 5:
-                return True, f"浏览器会话可达，{n} 个帖子链接，标题「{title[:20]}」"
-            return False, f"浏览器打开但无帖子链接（{title[:20]}）"
-        except Exception as e:
-            return False, f"浏览器验证失败 {type(e).__name__}"
-    ck = state_cookie("tieba") or config.get("TIEBA_COOKIE") or ""
-    if not ck:
-        return False, "未配置 TIEBA_COOKIE"
-    h = {**UA, "Cookie": ck, "Referer": "https://tieba.baidu.com/"}
+    """贴吧连通性：注入 .env Cookie 后用浏览器打开列表页 + 帖子页，确认正文/回复可见。"""
     try:
-        r = requests.get("https://tieba.baidu.com/f?kw=%E7%94%B5%E5%BD%B1",
-                         headers=h, timeout=20, proxies={"http": None, "https": None})
-        body, url, code = r.text, r.url, r.status_code
+        from playwright.sync_api import sync_playwright
     except Exception:
-        # 本机 requests 对百度域名的 TLS 握手不稳定，退回 curl（同一网络路径）
-        import subprocess
-        out = subprocess.run(
-            ["curl", "-sS", "--noproxy", "*", "-m", "20", "-A", UA["User-Agent"],
-             "-H", "Cookie: " + ck, "-H", "Referer: https://tieba.baidu.com/",
-             "-w", "\n__HTTP__%{http_code}__%{url_effective}", 
-             "https://tieba.baidu.com/f?kw=%E7%94%B5%E5%BD%B1"],
-            capture_output=True, text=True, encoding="utf-8", errors="ignore",
-        )
-        body = out.stdout
-        m = re.search(r"__HTTP__(\d+)__(.*)$", body, re.S)
-        code = int(m.group(1)) if m else 0
-        url = m.group(2).strip() if m else ""
-        body = body[:m.start()] if m else body
-    if code != 200:
-        return False, f"HTTP {code}（{url[:50]}）"
-    title = re.search(r"<title>([^<]*)", body)
-    title = title.group(1).strip() if title else ""
-    tids = re.findall(r"/p/(\d{6,})", body)
-    if "passport" in url:
-        return False, f"被重定向到登录页（{url[:60]}）"
-    if not tids:
-        return False, f"无帖子链接：返回 {len(body)} 字节，标题「{title}」，未登录或被风控"
-    return True, f"列表正常，{len(tids)} 个帖子链接，标题「{title}」"
+        return False, "未安装 playwright"
+    try:
+        raw = config.get("TIEBA_COOKIE") or ""
+        pairs = [kv.split("=", 1) for kv in raw.split(";") if "=" in kv]
+        kw = {"locale": "zh-CN",
+              "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                            "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
+        import os
+        if os.path.exists(".workbuddy/browser_state.json"):
+            kw["storage_state"] = ".workbuddy/browser_state.json"
+        with sync_playwright() as p:
+            b = p.chromium.launch(headless=True)
+            ctx = b.new_context(**kw)
+            if pairs:
+                ck = [{"name": k.strip(), "value": v.strip(), "domain": "tieba.baidu.com", "path": "/"} for k, v in pairs]
+                ck += [{"name": k.strip(), "value": v.strip(), "domain": ".baidu.com", "path": "/"} for k, v in pairs]
+                ctx.add_cookies(ck)
+            pg = ctx.new_page()
+            pg.goto("https://tieba.baidu.com/f?kw=%E7%94%B5%E5%BD%B1",
+                    wait_until="domcontentloaded", timeout=30000)
+            pg.wait_for_timeout(1500)
+            links = pg.eval_on_selector_all("a[href*='/p/']", "els => els.map(e => e.getAttribute('href') || '')")
+            tids = []
+            for h in links:
+                m = re.search(r"/p/(\d{6,})", h)
+                if m and m.group(1) not in tids:
+                    tids.append(m.group(1))
+            if not tids:
+                b.close()
+                return False, "列表页无帖子链接（未登录或被风控）"
+            pg.goto("https://tieba.baidu.com/p/" + tids[0], wait_until="domcontentloaded", timeout=40000)
+            pg.wait_for_timeout(2200)
+            body = pg.inner_text("body")
+            title = pg.title()
+            has_post = bool(pg.query_selector(".pb-title")) and bool(pg.query_selector(".pb-content-wrap"))
+            n_reply = pg.locator(".pb-comment-item").count()
+            logged = "登录探索更多内容" not in body and "登录" not in body[:400]
+            b.close()
+        if has_post:
+            return True, f"列表 {len(tids)} 帖；帖子页正文/回复可读（首屏回复 {n_reply} 条，登录={'是' if logged else '否'}）"
+        return False, f"帖子页无正文（标题「{title[:20]}」）"
+    except Exception as e:
+        return False, f"浏览器验证失败 {type(e).__name__}: {str(e)[:60]}"
 
 
 def main():

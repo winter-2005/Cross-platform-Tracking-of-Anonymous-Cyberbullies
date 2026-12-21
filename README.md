@@ -85,15 +85,24 @@ python acceptance_check.py  # 全流程验收：启动→六页→报告→断�
 curl -s localhost:8000/api/health
 ```
 
-### 微博采集（需要一次人工登录）
+### 微博 / 贴吧采集（需要一次人工登录）
 
 ```bash
 python browser_session_auto.py     # 弹浏览器，登录微博/过贴吧验证，自动保存会话
-python probe_platforms.py          # 两个 PASS 才开始采
-python weibo_collect.py --pages 2  # 默认按 4 个事件关键词采集
+python probe_platforms.py          # 两个 PASS 才开始采（贴吧需 .env 的 TIEBA_COOKIE 注入浏览器）
+
+# 微博：热搜/关键词 → 微博列表 → 热评（结果按 native_id 合并进 weibo_raw.json）
+python weibo_collect.py --hot 10 --pages 1 --comments 10
+python weibo_collect.py --queries 库里复出,韦德儿子 --pages 2
+
+# 贴吧：热榜话题/指定吧 → 帖子正文 → 回复楼层（Playwright 渲染 + 注入 TIEBA_COOKIE；滚动累积楼层）
+python tieba_collect.py --hot-topics 2 --threads-per 2 --max-replies 20
+python tieba_collect.py --bars 电影,抗压背锅 --threads-per 3 --max-replies 20
 ```
 
-贴吧正文目前需 App，列表可达；采集脚本只用于话题发现。
+说明：贴吧 PC 页是 JS 渲染的，旧选择器（`.d_post_content`）已失效，requests 直连百度域名还会超时；
+现在统一用 Playwright 浏览器网络栈 + 注入 Cookie，贴吧热榜话题、帖子正文、回复楼层都能拿到，结果存
+`.workbuddy/m01/tieba_raw.json`（与 hupu_raw / weibo_raw 同构，按 `native_id` 去重合并）。
 
 ### 断网演示
 
