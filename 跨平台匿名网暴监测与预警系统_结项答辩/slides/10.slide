@@ -1,0 +1,51 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>02 / 系统演示</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>演示视频 01｜总览与实时监测</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>对应页面：总览 home.html</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 16, flexDirection: 'row', gap: 20 }}>
+    <Box style={{ width: 760, height: 428, background: '#F0F5FC', border: '2px solid #1E4FA8', borderRadius: 6, justifyContent: 'center', alignItems: 'center', flexDirection: 'column', gap: 14 }}>
+      <Box style={{ width: 92, height: 92, borderRadius: 46, background: '#1E4FA8', justifyContent: 'center', alignItems: 'center' }}>
+        <svg width={42} height={42} viewBox="0 0 42 42">
+          <polygon points="14,8 36,21 14,34" fill="#FFFFFF" />
+        </svg>
+      </Box>
+      <Text style={{ fontSize: 26, fontWeight: 700, color: '#0E3F8C' }}>演示视频 01 · 总览与实时监测</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568' }}>建议时长 2–3 分钟 · 16:9 屏幕录制 · 分辨率 1920×1080</Text>
+      <Text style={{ fontSize: 13, color: '#5F6B7A' }}>录制完成后将 演示视频01_总览与实时预警.mp4 拖入此框替换</Text>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+      <Text style={{ fontSize: 20, fontWeight: 700, color: '#0E3F8C' }}>这一段演示要看到什么</Text>
+      {[
+        { n: '1', t: '启动即巡检', d: '顶栏「自动巡检 第 N 轮」、数据更新时间、三平台条数随页面刷新而变化。' },
+        { n: '2', t: '四榜单与原帖', d: '实时榜 / 日榜 / 上升榜 / 平台榜切换，点击话题标题直接打开虎扑/微博/贴吧原界面。' },
+        { n: '3', t: '态势与预警', d: 'HI 五分量构成条、三级预警、走向预测区间、话题别名保存并自动重算。' },
+        { n: '4', t: '落地到人', d: '重点账号表展示人工研判状态，点「画像 / 原帖 / 去研判」可跳转账号档案。' },
+      ].map((x) => (
+        <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+          <Box style={{ width: 26, height: 26, borderRadius: 13, background: '#1E4FA8', justifyContent: 'center', alignItems: 'center' }}>
+            <Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 700 }}>{x.n}</Text>
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 2 }}>
+            <Text style={{ fontSize: 17, fontWeight: 700, color: '#1A2230' }}>{x.t}</Text>
+            <Text style={{ fontSize: 14, lineHeight: 1.4, color: '#4A5568' }}>{x.d}</Text>
+          </Box>
+        </Box>
+      ))}
+      <Box style={{ marginTop: 2, background: '#F0F5FC', borderLeft: '3px solid #3D7BD9', padding: '8px 10px' }}>
+        <Text style={{ fontSize: 14, lineHeight: 1.45, color: '#1A2230' }}>
+          讲解提示：不要逐项念数字，重点说清楚「页面不是静态截图，而是启动后就一直在采集、在计算、在更新」。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>10</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,63 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>02 / 系统设计与功能</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>总体架构：四层数据流，一条实时闭环</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>前端静态站点 + FastAPI 服务 + 本地/Supabase 数据</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 16, flexDirection: 'row', gap: 18 }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+      {[
+        { k: '应用交互层', sub: '看得懂、能操作', items: ['态势总览', '研判台', '涉政频道', '账号网络', '研判报告', '法条检索'], bg: '#E8EFF8', bd: '#1E4FA8' },
+        { k: '服务逻辑层', sub: '任务调度与接口', items: ['FastAPI REST', '任务队列', '自动巡检', '人工研判', '报告生成'], bg: '#F0F5FC', bd: '#3D7BD9' },
+        { k: '智能算法层', sub: '判定与量化', items: ['三层模型判定', '话题与热度', 'CRI 风险', '走向预测', '图谱画像', '风格指纹'], bg: '#F0F5FC', bd: '#3D7BD9' },
+        { k: '数据感知层', sub: '采集与存储', items: ['虎扑采集', '微博 API', '贴吧浏览器', '清洗去重', '本地 JSON', 'Supabase'], bg: '#E8EFF8', bd: '#1E4FA8' },
+      ].map((L, i) => (
+        <Box style={{ height: 108, flexDirection: 'row', border: '1px solid #D6DCE5', borderRadius: 4, overflow: 'hidden' }}>
+          <Box style={{ width: 154, background: L.bg, borderRight: '3px solid ' + L.bd, padding: '10px 12px', flexDirection: 'column', justifyContent: 'center', gap: 4 }}>
+            <Text style={{ fontSize: 21, fontWeight: 700, color: '#0E3F8C' }}>{L.k}</Text>
+            <Text style={{ fontSize: 13, color: '#5F6B7A' }}>{L.sub}</Text>
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, padding: '0px 14px' }}>
+            {L.items.map((it) => (
+              <Box style={{ background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 3, padding: '6px 10px' }}>
+                <Text style={{ fontSize: 16, color: '#1A2230', fontWeight: 600 }}>{it}</Text>
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      ))}
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 700 }}>数据流：采集 → 清洗 → 判定 → 风险/热度/预测 → 页面/报告</Text>
+        <Text style={{ fontSize: 14, color: '#5F6B7A' }}>　闭环：人工研判结果反哺重点账号与下一轮报告</Text>
+      </Box>
+    </Box>
+    <Box style={{ width: 318, flexDirection: 'column', gap: 12 }}>
+      <Box style={{ background: '#0E3F8C', borderRadius: 4, padding: '16px 18px', flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 14, color: '#B9CFF2', fontWeight: 700 }}>工程特点</Text>
+        <Text style={{ fontSize: 20, fontWeight: 700, color: '#FFFFFF', lineHeight: 1.4 }}>启动即运行<br />后台自动巡检</Text>
+        <Text style={{ fontSize: 15, color: '#D6E3F7', lineHeight: 1.55 }}>默认每 15 分钟采集三平台热榜并重算全链路；页面与报告随之刷新。</Text>
+      </Box>
+      {[
+        { a: '6', b: '个业务页面', c: '总览 / 研判 / 涉政 / 图谱 / 报告 / 法条' },
+        { a: '3', b: '个公开平台', c: '虎扑 · 微博 · 贴吧' },
+        { a: '0', b: '额外模型费用', c: '本地召回 + 免费大模型接口' },
+      ].map((x) => (
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', justifyContent: 'center' }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+            <Text style={{ fontSize: 34, fontWeight: 700, color: '#1E4FA8', lineHeight: 1 }}>{x.a}</Text>
+            <Text style={{ fontSize: 19, fontWeight: 700, color: '#1A2230' }}>{x.b}</Text>
+          </Box>
+          <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 4 }}>{x.c}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>07</Text>
+  </Box>
+</Slide>

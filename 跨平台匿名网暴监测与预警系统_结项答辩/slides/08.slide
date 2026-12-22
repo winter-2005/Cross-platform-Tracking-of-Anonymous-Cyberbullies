@@ -1,0 +1,36 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>02 / 系统设计与功能</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>功能全景：六个页面覆盖「监测—研判—处置—报告」</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>所有页面支持在线实时数据与断网 bundle 回退</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 14, flexDirection: 'column', gap: 10 }}>
+    <Table
+      style={{ width: '100%', height: 434 }}
+      defaultTextStyle={{ fontSize: 14, textAlign: 'left', color: '#1A2230', lineHeight: 1.25 }}
+      defaultParagraphStyle={{ textAlign: 'left', lineHeight: 1.25 }}
+      defaultCellStyle={{ border: { left: { width: 1, color: '#D6DCE5' }, right: { width: 1, color: '#D6DCE5' }, top: { width: 1, color: '#D6DCE5' }, bottom: { width: 1, color: '#D6DCE5' } } }}
+      cells={[
+        ['页面', '回答什么问题', '可进行的操作', '产出 / 保存'].map((x) => ({ text: x, textStyle: { bold: true, color: '#FFFFFF', fontSize: 15 }, cellStyle: { background: { color: '#0E3F8C' } } })),
+        ['总览', '现在最热、风险会不会升级', '四榜单切换、话题别名保存、点击标题跳原帖、查看重点账号', 'HI 五分量、红/橙/黄预警、走向预测、重点账号'],
+        ['研判台', '哪些内容和账号需要人工判断', '虎扑现场采集、微博/贴吧采集、一键全平台话题采集、图片研判、确认/排除/撤销', '人工研判结论、重点账号更新、媒体资产同步'],
+        ['涉政频道', '哪些涉政内容需单独观察', '抽样复核下 3 条、人工改判为违法或非违法', '涉政-违法 / 涉政-观察 列表、复核统计'],
+        ['账号网络', '谁和谁一起出现、谁在传播中关键', '60/300 节点切换、点击看画像、时间轴回放、团伙层级、跨平台线索', '异质图、社区、层级、位置证据、账号档案'],
+        ['研判报告', '今天发生了什么、找谁处置', '重新生成最新报告、下载 docx、查看账号画像与人工研判', '10 页 docx 研判报告（含 17 个重点账号画像卡片）'],
+        ['法条检索', '这类行为对应什么法律条款', '输入行为描述检索、清空、展开法条索引', '相关法条与处置依据'],
+      ]}
+    />
+    <Box style={{ height: 58, background: '#F0F5FC', borderLeft: '4px solid #1E4FA8', padding: '0px 16px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 18, color: '#1A2230' }}>设计原则：<Text style={{ fontWeight: 700, color: '#0E3F8C' }}>所有模块共用同一套数据与口径</Text>，页面操作会自动写入并触发重算，不出现「只能看不能用」的只读模块。</Text>
+      <Text style={{ fontSize: 13, color: '#5F6B7A' }}>入口：run_system.bat / start.bat</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>08</Text>
+  </Box>
+</Slide>

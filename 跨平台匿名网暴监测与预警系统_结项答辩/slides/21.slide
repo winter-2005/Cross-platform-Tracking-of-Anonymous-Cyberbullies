@@ -1,0 +1,68 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>03 / 关键技术与模型</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>从内容到人：图谱、跨平台线索与位置证据</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>只给证据与候选，不声称「锁定个人」</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 14, flexDirection: 'row', gap: 14 }}>
+    <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '12px 14px', flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 13, fontWeight: 700, color: '#3D7BD9' }}>01 · 关系结构</Text>
+      <Text style={{ fontSize: 21, fontWeight: 700, color: '#0E3F8C' }}>异质信息网络与团伙层级</Text>
+      <Text style={{ fontSize: 14.5, lineHeight: 1.5, color: '#1A2230' }}>
+        把「作者—帖子—板块—平台」建成异质图：同帖回帖形成共现边。用 PageRank 估计节点传播势能并接入 CRI，用 Louvain 划分社区，用 k-core 与中介中心性区分核心层、中转层与外围。
+      </Text>
+      <Box style={{ background: '#F0F5FC', borderRadius: 3, padding: '8px 10px', flexDirection: 'column', gap: 3 }}>
+        <Text style={{ fontSize: 15, fontWeight: 700, color: '#1E4FA8' }}>当前图谱规模</Text>
+        <Text style={{ fontSize: 14, color: '#1A2230' }}>1,260 个账号节点 · 11,893 条共现边 · 262 个社区</Text>
+      </Box>
+      {[
+        '60 / 300 节点两种视图，浏览器内可拖拽缩放',
+        '时间轴回放：网络随时间如何长出来',
+        '团伙层级树 + 簇解释 + 核心账号排序',
+        '点击节点看画像、发帖轨迹与命中证据',
+      ].map((x) => (
+        <Text style={{ fontSize: 14, lineHeight: 1.42, color: '#4A5568' }}>· {x}</Text>
+      ))}
+    </Box>
+    <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '12px 14px', flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 13, fontWeight: 700, color: '#3D7BD9' }}>02 · 跨平台线索</Text>
+      <Text style={{ fontSize: 21, fontWeight: 700, color: '#0E3F8C' }}>166 维风格指纹</Text>
+      <Text style={{ fontSize: 14.5, lineHeight: 1.5, color: '#1A2230' }}>
+        不看「写了什么」，看「怎么写」：功能词 80、标点排版 20、表情 15、句长 8、错字变体 15、词汇丰富度 10、时间节律 10、互动习惯 8，共 166 维；平台内 z-score 后整向量 L2 归一。
+      </Text>
+      <Box style={{ background: '#F7F9FC', borderRadius: 3, padding: '8px 10px', flexDirection: 'column', gap: 3 }}>
+        <Text style={{ fontSize: 15, fontWeight: 700, color: '#1E4FA8' }}>候选打分与压缩</Text>
+        <Text style={{ fontSize: 14, lineHeight: 1.42, color: '#1A2230' }}>
+          作者级向量 = 帖子向量均值再归一；综合分 = 0.75×风格余弦 + 0.25×昵称 2-gram Jaccard；阈值 0.35，候选压缩率 0.411%（≤1%），当前 7 组弱候选（最高指纹余弦 0.411）。
+        </Text>
+      </Box>
+      <Text style={{ fontSize: 13.5, lineHeight: 1.42, color: '#4A5568' }}>
+        如实说明：指纹仍有平台残余信号（平台分类 AUC 约 0.90），因此只作「人工核验线索」，不当作同一人结论。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '12px 14px', flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 13, fontWeight: 700, color: '#3D7BD9' }}>03 · 位置与画像</Text>
+      <Text style={{ fontSize: 21, fontWeight: 700, color: '#0E3F8C' }}>位置证据链与账号画像</Text>
+      <Text style={{ fontSize: 14.5, lineHeight: 1.5, color: '#1A2230' }}>
+        按可靠性排序：平台公示 IP 属地（主证据，省级）→ 账号自述 → 外链归属 → 24 维活跃小时直方图 × 25 个时区模板相关 → 方言/用词。
+      </Text>
+      <Box style={{ background: '#F0F5FC', borderRadius: 3, padding: '8px 10px', flexDirection: 'column', gap: 3 }}>
+        <Text style={{ fontSize: 15, fontWeight: 700, color: '#1E4FA8' }}>证据规则</Text>
+        <Text style={{ fontSize: 14, lineHeight: 1.42, color: '#1A2230' }}>
+          证据冲突时并列展示、不硬下结论；时区样本不足 5 条不输出，5–9 条置信度上限 0.4。无 IP 的省份概率推断经 100 个藏属地账号检验仅与人口先验持平，因此不用于出结论。
+        </Text>
+      </Box>
+      <Text style={{ fontSize: 14, lineHeight: 1.45, color: '#4A5568' }}>
+        画像字段：发帖数、板块分布、活跃高峰、平均长度、高频词、互动邻居、命中记录、人工研判状态，全部来自公开内容统计。
+      </Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>21</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,66 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>03 / 关键技术与模型</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>召回层 Qwen3Guard-Gen-0.6B：本地先把值得看的筛出来</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>全量先过本地模型，再请大模型精判</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 12, flexDirection: 'column', gap: 10 }}>
+    <Box style={{ height: 96, flexDirection: 'row', alignItems: 'stretch', gap: 6 }}>
+      {[
+        { l: '首轮标注批次', v: '1,846', d: '虎扑公开回复' },
+        { l: '召回候选', v: '133', d: 'Unsafe+Controversial 7.2%' },
+        { l: '两步判定', v: '125', d: '接口限流失败 8 条' },
+        { l: '命中', v: '18', d: 'R1–R5 行为标签' },
+        { l: '人工核验', v: '6', d: '逐条确认成立' },
+      ].map((x, i) => (
+        <Box style={{ flex: 1, background: i === 1 ? '#1E4FA8' : '#F0F5FC', borderRadius: 4, padding: '8px 12px', flexDirection: 'column', justifyContent: 'center', gap: 1 }}>
+          <Text style={{ fontSize: 12, color: i === 1 ? '#D6E3F7' : '#5F6B7A' }}>{x.l}</Text>
+          <Text style={{ fontSize: 29, fontWeight: 700, color: i === 1 ? '#FFFFFF' : '#0E3F8C', lineHeight: 1.05 }}>{x.v}</Text>
+          <Text style={{ fontSize: 12, color: i === 1 ? '#D6E3F7' : '#4A5568' }}>{x.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 14 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 19, fontWeight: 700, color: '#0E3F8C' }}>模型原理与输出格式</Text>
+        <Text style={{ fontSize: 15, lineHeight: 1.48, color: '#1A2230' }}>
+          基于 Qwen 的<Text style={{ fontWeight: 700 }}>生成式安全分类模型</Text>（0.6B，Apache 2.0），本地 GPU 推理、不占云端额度；输入原始文本，直接生成判定文本：
+        </Text>
+        <Box style={{ background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 3, padding: '6px 10px' }}>
+          <Text style={{ fontSize: 13.5, color: '#1A2230', fontFamily: 'Microsoft YaHei' }}>Safety: Unsafe{'\n'}Categories: Unethical Acts, PII{' '}{'\n'}Reason: ...</Text>
+        </Box>
+        <Text style={{ fontSize: 14.5, lineHeight: 1.45, color: '#4A5568' }}>
+          输出由正则解析为三档安全等级（Safe / Unsafe / Controversial）与 8 个类目：Violent、Non-violent Illegal Acts、Sexual Content、PII、Suicide & Self-Harm、Unethical Acts、Politically Sensitive Topics、Copyright Violation。
+        </Text>
+        <Text style={{ fontSize: 14.5, lineHeight: 1.45, color: '#4A5568' }}>
+          支持批量 8 条、截断 1,500 字；只做「要不要细看」的粗筛，不负责 R1–R5 主标签。
+        </Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+        <Box style={{ flex: 1, background: '#F0F5FC', borderLeft: '4px solid #1E4FA8', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 19, fontWeight: 700, color: '#0E3F8C' }}>分流口径：召回不等于定罪</Text>
+          <Text style={{ fontSize: 15, lineHeight: 1.5, color: '#1A2230' }}>
+            · Unsafe 或 Controversial，且不属于纯涉政内容 → <Text style={{ fontWeight: 700 }}>candidate</Text>，进入大模型两步判定；{'\n'}
+            · 触发 Politically Sensitive Topics → <Text style={{ fontWeight: 700 }}>political = true</Text>，单列进涉政频道，不丢弃、不直接算违规；{'\n'}
+            · 一条内容可以同时带 QG 类别、涉政标记与后续 R1–R5 标签，但<Text style={{ fontWeight: 700 }}>只有 R1–R5 参与风险加权与处置</Text>。
+          </Text>
+        </Box>
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 19, fontWeight: 700, color: '#0E3F8C' }}>实测效果：为什么换掉自训 BERT</Text>
+          <Text style={{ fontSize: 15, lineHeight: 1.5, color: '#1A2230' }}>
+            同一批 60 条人工金标（正例 2 条，精确率/召回置信区间较宽）：自训 BERT 误报率 <Text style={{ fontWeight: 700, color: '#D9534F' }}>60.3%</Text>，Qwen3Guard 召回层误报率降到 <Text style={{ fontWeight: 700, color: '#1E4FA8' }}>8.6%</Text>、正例召回 100%。
+            0.6B 的代价是类目粗、涉政类偏宽，所以只让它做召回，主标签交给 GLM 与人工。
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>15</Text>
+  </Box>
+</Slide>

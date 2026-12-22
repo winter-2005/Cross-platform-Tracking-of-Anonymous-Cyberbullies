@@ -1,0 +1,74 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>02 / 系统设计与功能</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>人工研判闭环：模型给线索，人给结论</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>当前 17 个重点账号 · 高危 11 个 · 待研判 17 个</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 14, flexDirection: 'column', gap: 12 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 6, height: 112 }}>
+      {[
+        { n: '01', t: '预警 / 待核', d: '高风险条目与账号进入研判队列' },
+        { n: '02', t: '人工确认', d: '确认有问题 / 排除误报 / 撤销' },
+        { n: '03', t: '重点账号', d: '按最高 CRI 排序，汇总标签与证据' },
+        { n: '04', t: '画像与原帖', d: '图谱画像、命中记录、原帖链接' },
+        { n: '05', t: '研判报告', d: '人工结论写入报告与页面' },
+      ].map((x, i) => (
+        <Box style={{ flex: 1, height: 104, background: i === 1 ? '#E8EFF8' : '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 4, padding: '8px 10px', flexDirection: 'column', gap: 3 }}>
+          <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 700 }}>{x.n}</Text>
+          <Text style={{ fontSize: 19, fontWeight: 700, color: '#0E3F8C' }}>{x.t}</Text>
+          <Text style={{ fontSize: 13, lineHeight: 1.35, color: '#4A5568' }}>{x.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 16 }}>
+      <Box style={{ flex: 1.08, flexDirection: 'column', gap: 8 }}>
+        <Text style={{ fontSize: 20, fontWeight: 700, color: '#0E3F8C' }}>网页里能直接完成的人工操作</Text>
+        {[
+          { t: '确认 / 排除 / 撤销', d: '研判台「预警与待核」每个账号带按钮；点击后写入 manual_reviews.json，立即重算「重点账号」并在按钮旁给出画像链接。' },
+          { t: '涉政复核与改判', d: '涉政频道点「复核下 3 条涉政」，结果进入最近复核列表；判错可当场改判为违法（选 R2/R3/R5）或不违法，并重算涉政统计。' },
+          { t: '图片研判与入库', d: '拖入单张图片输出 OCR、描述、有害线索与 R1–R5 提示；可批量导入目录、断点续跑，并同步 Supabase media_assets。' },
+        ].map((x) => (
+          <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '8px 12px', flexDirection: 'column', justifyContent: 'center', gap: 2 }}>
+            <Text style={{ fontSize: 17, fontWeight: 700, color: '#1A2230' }}>{x.t}</Text>
+            <Text style={{ fontSize: 14, lineHeight: 1.42, color: '#4A5568' }}>{x.d}</Text>
+          </Box>
+        ))}
+        <Box style={{ background: '#F0F5FC', borderLeft: '3px solid #1E4FA8', padding: '7px 10px' }}>
+          <Text style={{ fontSize: 14, lineHeight: 1.4, color: '#1A2230' }}>口径：模型命中是线索，人工研判才是账号级结论；报告与页面都会区分「模型判定 / 人工确认 / 已排除」。</Text>
+        </Box>
+      </Box>
+      <Box style={{ flex: 0.92, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 6, background: '#F7F9FC' }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Text style={{ fontSize: 17, fontWeight: 700, color: '#0E3F8C' }}>重点账号画像示例</Text>
+          <Box style={{ background: '#D9534F', borderRadius: 3, padding: '2px 8px' }}>
+            <Text style={{ fontSize: 12, color: '#FFFFFF', fontWeight: 700 }}>高危</Text>
+          </Box>
+        </Box>
+        <Text style={{ fontSize: 20, fontWeight: 700, color: '#1A2230' }}>用户6998 <Text style={{ fontSize: 12, color: '#5F6B7A', fontWeight: 400 }}>UID 196020412386998</Text></Text>
+        <Text style={{ fontSize: 14, color: '#4A5568' }}>虎扑 ｜ 发帖 1 条 ｜ 板块 bxj ｜ 活跃高峰 20 时 ｜ 平均长度 131 字</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568' }}>位置证据：IP 属地 广东（命中记录公示） ｜ 人工研判：待研判</Text>
+        <Box style={{ height: 1, background: '#D6DCE5' }} />
+        <Text style={{ fontSize: 14, fontWeight: 700, color: '#1A2230' }}>命中 1 条：R2 威胁与组织化煽动 · CRI 100.0</Text>
+        <Text style={{ fontSize: 13.5, lineHeight: 1.42, color: '#4A5568' }}>
+          「我支持揍这个司机……开后备箱还想拿武器来着，还先动手……」
+        </Text>
+        <Box style={{ flexDirection: 'row', gap: 6, marginTop: 2 }}>
+          {['确认有问题', '排除误报', '查看画像 →'].map((b, i) => (
+            <Box style={{ background: i === 0 ? '#1E4FA8' : '#FFFFFF', border: '1px solid ' + (i === 0 ? '#1E4FA8' : '#C7D6EC'), borderRadius: 3, padding: '4px 8px' }}>
+              <Text style={{ fontSize: 12, color: i === 0 ? '#FFFFFF' : '#1E4FA8', fontWeight: 700 }}>{b}</Text>
+            </Box>
+          ))}
+        </Box>
+        <Text style={{ fontSize: 12, color: '#5F6B7A', marginTop: 2 }}>以上字段全部来自真实研判结果；点击画像可跳图谱页并展开完整档案与原帖入口。</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>11</Text>
+  </Box>
+</Slide>

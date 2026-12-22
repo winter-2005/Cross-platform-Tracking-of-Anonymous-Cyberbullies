@@ -1,0 +1,30 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', position: 'relative', padding: '0px' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ position: 'absolute', top: 60, left: 64, width: 1152, flexDirection: 'column' }}>
+    <Text style={{ fontSize: 15, fontWeight: 700, color: '#3D7BD9', letterSpacing: 2 }}>CONTENTS</Text>
+    <Text style={{ marginTop: 8, fontSize: 44, fontWeight: 700, color: '#0E3F8C' }}>目录</Text>
+    <Box style={{ marginTop: 14, width: 80, height: 4, background: '#1E4FA8' }} />
+  </Box>
+  <Box style={{ position: 'absolute', top: 188, left: 64, width: 1152, flexDirection: 'column', gap: 14 }}>
+    {[
+      { n: '01', t: '问题与价值', d: '网络暴力的新特征、治理痛点与项目目标', p: '03' },
+      { n: '02', t: '系统设计与功能', d: '四层架构、六页协同、实时巡检与人工研判闭环', p: '06' },
+      { n: '03', t: '关键技术与模型', d: '三层模型、FusionModel、CRI、HI 预警、预测与关联画像', p: '13' },
+      { n: '04', t: '数据与验证', d: '三平台采集数据、清洗标注流水线、实验与真实指标', p: '22' },
+      { n: '05', t: '成果与展望', d: '论文、软著、竞赛、系统成效与下一步边界', p: '26' },
+    ].map((x) => (
+      <Box style={{ flexDirection: 'row', alignItems: 'center', height: 82, borderBottom: '1px solid #E5E7EB' }}>
+        <Text style={{ width: 86, fontSize: 36, fontWeight: 700, color: '#1E4FA8' }}>{x.n}</Text>
+        <Box style={{ width: 420, flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 25, fontWeight: 700, color: '#1A2230' }}>{x.t}</Text>
+        </Box>
+        <Text style={{ flex: 1, fontSize: 17, color: '#4A5568' }}>{x.d}</Text>
+        <Text style={{ width: 56, textAlign: 'right', fontSize: 15, color: '#5F6B7A' }}>P{x.p}</Text>
+      </Box>
+    ))}
+  </Box>
+  <Box style={{ position: 'absolute', left: 64, bottom: 36, width: 1152, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>目录共 5 章 · 预计答辩 10–12 分钟（含两段系统演示视频）</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>2026.12</Text>
+  </Box>
+</Slide>

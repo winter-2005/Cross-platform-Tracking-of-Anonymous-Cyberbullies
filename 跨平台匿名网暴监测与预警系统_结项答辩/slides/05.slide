@@ -1,0 +1,49 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>01 / 问题与价值</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>项目定位：从「识别一条内容」走到「治理一个事件」</Text>
+    </Box>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 18, flexDirection: 'column', gap: 16 }}>
+    <Box style={{ background: '#F0F5FC', borderLeft: '4px solid #1E4FA8', padding: '12px 18px' }}>
+      <Text style={{ fontSize: 20, lineHeight: 1.5, color: '#1A2230' }}>
+        面向公开社交平台的网暴<Text style={{ fontWeight: 700, color: '#0E3F8C' }}>监测—研判—预警—取证</Text>闭环，服务网信治理、公安网安与校园网络文明建设的日常巡查与应急处置。
+      </Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 14, height: 296 }}>
+      {[
+        { n: '01', t: '全平台感知', d: '微博、贴吧、虎扑统一接入，按话题/关键词一键采集；字段同构、去重入库、每 15 分钟自动巡检。' },
+        { n: '02', t: '可解释判定', d: '本地召回 + 大模型两步判定，输出角色 A–E、R1–R5 行为标签与原文证据，能说清「为什么判它」。' },
+        { n: '03', t: '态势量化预警', d: 'HI 五分量热度、CRI 风险指数、Logistic 走向预测与动态阈值，形成红/橙/黄三级预警。' },
+        { n: '04', t: '落地到人', d: '共现图谱、团伙层级、账号画像、位置证据与人工研判，最终沉淀为重点账号清单与研判报告。' },
+      ].map((x) => (
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '16px 16px 14px 16px', flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 34, fontWeight: 700, color: '#1E4FA8', lineHeight: 1 }}>{x.n}</Text>
+          <Text style={{ fontSize: 23, fontWeight: 700, color: '#0E3F8C' }}>{x.t}</Text>
+          <Box style={{ height: 2, width: 44, background: '#3D7BD9' }} />
+          <Text style={{ fontSize: 18, lineHeight: 1.55, color: '#1A2230' }}>{x.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 16 }}>
+      <Box style={{ flex: 1.25, border: '1px solid #D6DCE5', borderRadius: 4, padding: '12px 16px', flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 20, fontWeight: 700, color: '#1A2230' }}>要解决的核心问题</Text>
+        <Text style={{ fontSize: 18, lineHeight: 1.5, color: '#4A5568' }}>
+          传统治理依赖人工巡查与关键词匹配：看得慢、看不准、看不全，更无法回答「谁在带节奏、风险会不会扩散、明天会不会爆」。本系统把零散评论变成可排序、可追溯、可处置的账号级线索。
+        </Text>
+      </Box>
+      <Box style={{ flex: 0.75, background: '#0E3F8C', borderRadius: 4, padding: '12px 16px', flexDirection: 'column', justifyContent: 'center', gap: 6 }}>
+        <Text style={{ fontSize: 14, color: '#B9CFF2', fontWeight: 700 }}>项目意义</Text>
+        <Text style={{ fontSize: 19, lineHeight: 1.45, color: '#FFFFFF', fontWeight: 700 }}>从「事后删帖」前移到{'\n'}「事中研判、事前预警」</Text>
+        <Text style={{ fontSize: 14, color: '#D6E3F7', lineHeight: 1.45 }}>为网络空间治理提供可复现、可解释、可落地到人的技术支撑。</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>05</Text>
+  </Box>
+</Slide>

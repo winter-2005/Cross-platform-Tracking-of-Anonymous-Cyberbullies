@@ -1,0 +1,66 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', position: 'relative', padding: '0px' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ position: 'absolute', top: 8, right: 0, width: 470, height: 712, background: '#F0F5FC' }} />
+  <Box style={{ position: 'absolute', top: 150, right: 40, width: 402, height: 430, justifyContent: 'center', alignItems: 'center' }}>
+    <svg width={400} height={430} viewBox="0 0 400 430">
+      <circle cx="200" cy="210" r="150" fill="none" stroke="#D6DCE5" strokeWidth="1.2" />
+      <circle cx="200" cy="210" r="105" fill="none" stroke="#C7D6EC" strokeWidth="1.2" strokeDasharray="4 5" />
+      <circle cx="200" cy="210" r="56" fill="#E8EFF8" stroke="#1E4FA8" strokeWidth="2" />
+      <text x="200" y="204" textAnchor="middle" fontSize="20" fontWeight="700" fill="#0E3F8C" fontFamily="Microsoft YaHei">风险</text>
+      <text x="200" y="230" textAnchor="middle" fontSize="20" fontWeight="700" fill="#0E3F8C" fontFamily="Microsoft YaHei">预警</text>
+      <line x1="200" y1="210" x2="84" y2="86" stroke="#3D7BD9" strokeWidth="1.4" />
+      <line x1="200" y1="210" x2="330" y2="72" stroke="#3D7BD9" strokeWidth="1.4" />
+      <line x1="200" y1="210" x2="356" y2="246" stroke="#3D7BD9" strokeWidth="1.4" />
+      <line x1="200" y1="210" x2="302" y2="364" stroke="#3D7BD9" strokeWidth="1.4" />
+      <line x1="200" y1="210" x2="102" y2="348" stroke="#3D7BD9" strokeWidth="1.4" />
+      <line x1="200" y1="210" x2="52" y2="230" stroke="#3D7BD9" strokeWidth="1.4" />
+      <line x1="84" y1="86" x2="330" y2="72" stroke="#D6DCE5" strokeWidth="1" />
+      <line x1="330" y1="72" x2="356" y2="246" stroke="#D6DCE5" strokeWidth="1" />
+      <line x1="302" y1="364" x2="102" y2="348" stroke="#D6DCE5" strokeWidth="1" />
+      <line x1="102" y1="348" x2="52" y2="230" stroke="#D6DCE5" strokeWidth="1" />
+      <line x1="84" y1="86" x2="102" y2="348" stroke="#D6DCE5" strokeWidth="1" />
+      <line x1="330" y1="72" x2="302" y2="364" stroke="#D6DCE5" strokeWidth="1" />
+      <line x1="52" y1="230" x2="84" y2="86" stroke="#D6DCE5" strokeWidth="1" />
+      <line x1="356" y1="246" x2="302" y2="364" stroke="#D6DCE5" strokeWidth="1" />
+      <circle cx="84" cy="86" r="22" fill="#FFFFFF" stroke="#1E4FA8" strokeWidth="2" />
+      <text x="84" y="92" textAnchor="middle" fontSize="13" fill="#1E4FA8" fontFamily="Microsoft YaHei">采集</text>
+      <circle cx="330" cy="72" r="22" fill="#FFFFFF" stroke="#1E4FA8" strokeWidth="2" />
+      <text x="330" y="78" textAnchor="middle" fontSize="13" fill="#1E4FA8" fontFamily="Microsoft YaHei">判定</text>
+      <circle cx="356" cy="246" r="22" fill="#1E4FA8" />
+      <text x="356" y="252" textAnchor="middle" fontSize="13" fill="#FFFFFF" fontFamily="Microsoft YaHei">预警</text>
+      <circle cx="302" cy="364" r="22" fill="#FFFFFF" stroke="#1E4FA8" strokeWidth="2" />
+      <text x="302" y="370" textAnchor="middle" fontSize="13" fill="#1E4FA8" fontFamily="Microsoft YaHei">画像</text>
+      <circle cx="102" cy="348" r="22" fill="#FFFFFF" stroke="#1E4FA8" strokeWidth="2" />
+      <text x="102" y="354" textAnchor="middle" fontSize="13" fill="#1E4FA8" fontFamily="Microsoft YaHei">图谱</text>
+      <circle cx="52" cy="230" r="22" fill="#FFFFFF" stroke="#1E4FA8" strokeWidth="2" />
+      <text x="52" y="236" textAnchor="middle" fontSize="13" fill="#1E4FA8" fontFamily="Microsoft YaHei">报告</text>
+    </svg>
+  </Box>
+  <Box style={{ position: 'absolute', top: 62, left: 64, width: 760, flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <Box style={{ width: 8, height: 8, background: '#D9534F', borderRadius: 4 }} />
+      <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 700, letterSpacing: 1.5 }}>大学生创新创业训练计划 · 项目结项答辩</Text>
+    </Box>
+    <Text style={{ marginTop: 36, fontSize: 54, lineHeight: 1.22, fontWeight: 700, color: '#0E3F8C' }}>跨平台匿名网暴{'\n'}监测与预警系统</Text>
+    <Box style={{ marginTop: 18, width: 96, height: 4, background: '#1E4FA8' }} />
+    <Text style={{ marginTop: 20, fontSize: 21, lineHeight: 1.5, color: '#1A2230', width: 700 }}>
+      从公开内容感知，到风险量化、账号画像与主动预警
+    </Text>
+    <Text style={{ marginTop: 14, fontSize: 13.5, lineHeight: 1.45, color: '#3D7BD9', letterSpacing: 0.8 }}>
+      CROSS-PLATFORM ANONYMOUS CYBERBULLYING MONITORING & EARLY WARNING SYSTEM
+    </Text>
+  </Box>
+  <Box style={{ position: 'absolute', left: 64, bottom: 54, width: 760, flexDirection: 'column', gap: 8 }}>
+    <Box style={{ width: 760, height: 1, background: '#D6DCE5' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+      <Box style={{ flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 16, color: '#1A2230' }}>汇报人：陈夏冬　｜　团队成员：高谷刚　洪梦情　丁颜</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568' }}>江苏警官学院　计算机信息与网络安全系</Text>
+      </Box>
+      <Box style={{ flexDirection: 'column', alignItems: 'flex-end', gap: 5 }}>
+        <Text style={{ fontSize: 14, color: '#4A5568' }}>系统名称：网络暴力监测预警平台</Text>
+        <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 700 }}>2026 年 12 月</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

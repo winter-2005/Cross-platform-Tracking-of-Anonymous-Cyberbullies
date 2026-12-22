@@ -1,0 +1,51 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>01 / 问题与价值</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>网络暴力已从个体冲突演变为跨平台生态问题</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>数据来源：公安部「净网 2024」通报</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 16, flexDirection: 'row', gap: 20, height: 536 }}>
+    <Box style={{ width: 510, height: 536, flexDirection: 'column', gap: 8 }}>
+      <Image src="assets/violence_danmaku.png" style={{ width: 510, height: 254, objectFit: 'cover', border: '1px solid #D6DCE5', borderRadius: 4 }} />
+      <Box style={{ flexDirection: 'row', gap: 8, height: 244 }}>
+        <Image src="assets/violence_fan.png" style={{ width: 236, height: 244, objectFit: 'cover', border: '1px solid #D6DCE5', borderRadius: 4 }} />
+        <Image src="assets/violence_doxing.png" style={{ width: 266, height: 244, objectFit: 'contain', border: '1px solid #D6DCE5', borderRadius: 4 }} />
+      </Box>
+      <Text style={{ fontSize: 13, color: '#5F6B7A' }}>图：弹幕围攻、粉丝群体网暴长文、微博「开盒」泄露隐私（公开网络截图）</Text>
+    </Box>
+    <Box style={{ flex: 1, height: 536, flexDirection: 'column', gap: 12 }}>
+      <Box style={{ height: 96, background: '#F0F5FC', borderLeft: '4px solid #1E4FA8', padding: '10px 16px', flexDirection: 'row', alignItems: 'center', gap: 22 }}>
+        <Box style={{ flexDirection: 'column' }}>
+          <Text style={{ fontSize: 30, fontWeight: 700, color: '#1E4FA8', lineHeight: 1.05 }}>8,600+</Text>
+          <Text style={{ fontSize: 13, color: '#4A5568' }}>2024 年网暴案件（起）</Text>
+        </Box>
+        <Box style={{ width: 1, height: 50, background: '#C7D6EC' }} />
+        <Box style={{ flexDirection: 'column' }}>
+          <Text style={{ fontSize: 28, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.05 }}>2,500+ / 8,500+</Text>
+          <Text style={{ fontSize: 13, color: '#4A5568' }}>刑事强制 / 行政处罚（人）</Text>
+        </Box>
+      </Box>
+      {[
+        { k: '跨平台流窜', d: '同一事件在微博、贴吧、虎扑各自发酵，单平台只能看到碎片，无法拼出完整传播链。' },
+        { k: '表达隐蔽化', d: '谐音、缩写、反讽、表情包、截图再传播，关键词词库与浅层分类误报漏报居高不下。' },
+        { k: '组织化与突发', d: '水军刷屏、群体围攻在数小时内形成洪峰，静态阈值要么漏报，要么引发预警风暴。' },
+      ].map((x) => (
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 16px', flexDirection: 'column', justifyContent: 'center', gap: 4 }}>
+          <Text style={{ fontSize: 21, fontWeight: 700, color: '#1A2230' }}>{x.k}</Text>
+          <Text style={{ fontSize: 18, lineHeight: 1.45, color: '#4A5568' }}>{x.d}</Text>
+        </Box>
+      ))}
+      <Box style={{ height: 42, background: '#1E4FA8', padding: '0px 14px', flexDirection: 'row', alignItems: 'center' }}>
+        <Text style={{ fontSize: 17, fontWeight: 700, color: '#FFFFFF' }}>治理需要：跨平台数据 + 上下文语义判定 + 动态预警 + 落地到人</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>04</Text>
+  </Box>
+</Slide>

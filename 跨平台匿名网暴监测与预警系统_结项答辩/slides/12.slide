@@ -1,0 +1,49 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>02 / 系统演示</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>演示视频 02｜研判台 · 图谱 · 报告</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>对应页面：研判台 / 涉政频道 / 账号网络 / 研判报告</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 16, flexDirection: 'row', gap: 20 }}>
+    <Box style={{ width: 760, height: 428, background: '#F0F5FC', border: '2px solid #1E4FA8', borderRadius: 6, justifyContent: 'center', alignItems: 'center', flexDirection: 'column', gap: 14 }}>
+      <Box style={{ width: 92, height: 92, borderRadius: 46, background: '#1E4FA8', justifyContent: 'center', alignItems: 'center' }}>
+        <svg width={42} height={42} viewBox="0 0 42 42">
+          <polygon points="14,8 36,21 14,34" fill="#FFFFFF" />
+        </svg>
+      </Box>
+      <Text style={{ fontSize: 26, fontWeight: 700, color: '#0E3F8C' }}>演示视频 02 · 研判台 · 图谱 · 报告</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568' }}>建议时长 3–4 分钟 · 16:9 屏幕录制 · 1024px 以上宽度</Text>
+      <Text style={{ fontSize: 13, color: '#5F6B7A' }}>录制完成后将 演示视频02_研判台图谱报告.mp4 拖入此框替换</Text>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 20, fontWeight: 700, color: '#0E3F8C' }}>这一段演示要看到什么</Text>
+      {[
+        { t: '一键全平台采集', d: '输入关键词勾选三平台，逐平台回显成功/失败与新增条数，随后自动进入重算流水。' },
+        { t: '人工研判与涉政', d: '研判台点「确认有问题 / 排除误报」，涉政频道复核后可当场改判。' },
+        { t: '图谱与画像', d: '60/300 节点切换、点击看画像、时间轴回放、团伙层级与位置证据。' },
+        { t: '报告生成', d: '点「重新生成最新报告」，下载 docx 查看优先处置账号与画像卡片。' },
+      ].map((x) => (
+        <Box style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+          <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#1E4FA8', marginTop: 7 }} />
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 1 }}>
+            <Text style={{ fontSize: 16, fontWeight: 700, color: '#1A2230' }}>{x.t}</Text>
+            <Text style={{ fontSize: 13.5, lineHeight: 1.38, color: '#4A5568' }}>{x.d}</Text>
+          </Box>
+        </Box>
+      ))}
+      <Box style={{ marginTop: 2, background: '#F0F5FC', borderLeft: '3px solid #3D7BD9', padding: '6px 10px' }}>
+        <Text style={{ fontSize: 13.5, lineHeight: 1.42, color: '#1A2230' }}>
+          讲解提示：重点强调「采集不是结束，而是自动重算的开始」；人工一次点击，画像、重点账号与报告同步更新。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>12</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,86 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>03 / 关键技术与模型</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>热度与预警：HI 五分量、四榜单与动态阈值</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>不是「条数多就热」，也不写死预警线</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 12, flexDirection: 'row', gap: 16 }}>
+    <Box style={{ width: 636, flexDirection: 'column', gap: 10 }}>
+      <Box style={{ height: 74, background: '#F0F5FC', border: '1px solid #C7D6EC', borderRadius: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0px 16px' }}>
+        <Box style={{ flexDirection: 'column', gap: 2 }}>
+          <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700 }}>话题热度指数（0–100）</Text>
+          <Math latex="HI = 100 \times \sum_{i} w_i \times \mathrm{pct}(x_i)" width={300} color="#0A2E6E" />
+        </Box>
+        <Text style={{ width: 250, fontSize: 13.5, lineHeight: 1.4, color: '#1A2230' }}>分位归一化（pct）而非最大最小：一个爆帖不会把其他话题全压成 0；权重版本化留痕。</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 7 }}>
+        <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>五分量构成（每条榜单都显示构成条）</Text>
+        {[
+          { n: '规模', w: 0.25, d: '主帖 + 评论总量，反映话题体量' },
+          { n: '参与度', w: 0.25, d: '去重作者数，防刷屏灌水' },
+          { n: '增速', w: 0.25, d: '近 1 小时新增 / 前 1 小时新增' },
+          { n: '扩散度', w: 0.15, d: '跨平台数 + 跨板块数' },
+          { n: '互动强度', w: 0.10, d: '平均回复数、引用数' },
+        ].map((x) => (
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, height: 48 }}>
+            <Text style={{ width: 74, fontSize: 16, fontWeight: 700, color: '#1A2230' }}>{x.n}</Text>
+            <Box style={{ flex: 1, height: 12, background: '#E5E7EB', borderRadius: 2 }}>
+              <Box style={{ width: (x.w * 100 * 2.6) + 'px', height: 12, background: '#1E4FA8', borderRadius: 2 }} />
+            </Box>
+            <Text style={{ width: 52, fontSize: 16, fontWeight: 700, color: '#1E4FA8' }}>{x.w.toFixed(2)}</Text>
+            <Text style={{ width: 240, fontSize: 13, color: '#4A5568' }}>{x.d}</Text>
+          </Box>
+        ))}
+        <Box style={{ background: '#F7F9FC', borderRadius: 3, padding: '6px 10px' }}>
+          <Text style={{ fontSize: 13.5, color: '#1A2230' }}>防刷：同一作者 10 分钟内回复超过 5 条，该窗口只计 1 条；避免水军把任意话题顶上去。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+      <Box style={{ height: 172, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>四张榜单：从不同角度看同一批话题</Text>
+        <Box style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {[
+            ['实时榜', '按当前 HI 排序 · 看现在什么在烧'],
+            ['日榜', '按当日汇总 HI + 日增量 · 看趋势'],
+            ['上升榜', '按近 3 小时 HI 增速 · 早期发现'],
+            ['平台榜', '虎扑 / 微博 / 贴吧 分平台 · 看源头'],
+          ].map((x) => (
+            <Box style={{ width: 248, background: '#F0F5FC', borderRadius: 3, padding: '6px 8px' }}>
+              <Text style={{ fontSize: 15, fontWeight: 700, color: '#1E4FA8' }}>{x[0]}</Text>
+              <Text style={{ fontSize: 12.5, color: '#4A5568', lineHeight: 1.35 }}>{x[1]}</Text>
+            </Box>
+          ))}
+        </Box>
+        <Text style={{ fontSize: 13, color: '#5F6B7A' }}>冷启动阶段只出实时榜；当前话题库 200 个话题，支持别名跨平台归并。</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>三级预警与动态阈值</Text>
+        {[
+          { lv: '红色', rule: '话题风险 ≥ 75 且 24h 增速 > 动态阈值', bg: '#D9534F', cur: '当前 1 条' },
+          { lv: '橙色', rule: '话题风险 ≥ 60 且 增速为正', bg: '#B45F06', cur: '当前 7 条' },
+          { lv: '黄色', rule: '话题风险 ≥ 45', bg: '#8A6D00', cur: '当前 0 条' },
+        ].map((x) => (
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, background: '#F7F9FC', borderRadius: 3, padding: '6px 10px' }}>
+            <Box style={{ width: 46, height: 24, background: x.bg, borderRadius: 3, justifyContent: 'center', alignItems: 'center' }}>
+              <Text style={{ fontSize: 12, color: '#FFFFFF', fontWeight: 700 }}>{x.lv}</Text>
+            </Box>
+            <Text style={{ flex: 1, fontSize: 14, color: '#1A2230' }}>{x.rule}</Text>
+            <Text style={{ fontSize: 12.5, color: '#5F6B7A' }}>{x.cur}</Text>
+          </Box>
+        ))}
+        <Text style={{ fontSize: 13.5, lineHeight: 1.42, color: '#4A5568' }}>
+          动态阈值：优先取话题历史 HI 的 P95；历史样本不足 20 条时回退到截面 P95。热点爆发时自动抬高基线，低谷期自动降低，减少「漏报 + 预警风暴」。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>19</Text>
+  </Box>
+</Slide>

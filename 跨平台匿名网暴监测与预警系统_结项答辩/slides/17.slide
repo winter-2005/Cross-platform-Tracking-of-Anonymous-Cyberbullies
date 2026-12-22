@@ -1,0 +1,76 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>03 / 关键技术与模型</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>FusionModel：语义、词法、行为三路特征的联合判别</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>自训 BERT 融合模型 · 现作为对照基线保留</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 12, flexDirection: 'column', gap: 10 }}>
+    <Box style={{ flexDirection: 'row', gap: 10, height: 150 }}>
+      {[
+        { t: '语义特征 V_bert', d: 'WordPiece 子词切分，加 [CLS]/[SEP]；词向量 + 段向量 + 位置向量输入 12 层双向 Transformer，自注意力捕捉上下文，取 [CLS] 的 768 维隐状态。', c: '#E8EFF8' },
+        { t: '词法特征 V_kw', d: '内置侮辱、威胁、政治敏感等十余类敏感词库；统计各类命中次数并除以文本有效长度，得到词频密度分布向量，刻画显性恶意。', c: '#F0F5FC' },
+        { t: '行为特征 V_beh', d: '发帖小时用 sin/cos 周期编码（23 点与 0 点相邻）；平台 One-hot；互动量除以基准值归一化后拼接，捕捉异常作息与传播习惯。', c: '#E8EFF8' },
+      ].map((x) => (
+        <Box style={{ flex: 1, background: x.c, borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 5 }}>
+          <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>{x.t}</Text>
+          <Text style={{ fontSize: 14.5, lineHeight: 1.5, color: '#1A2230' }}>{x.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ height: 72, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0px 18px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <Text style={{ fontSize: 17, fontWeight: 700, color: '#0E3F8C' }}>特征级联：</Text>
+        <Math latex="X = \mathrm{Concat}(V_{bert},\ V_{kw},\ V_{beh})" width={300} color="#1A2230" />
+      </Box>
+      <Text style={{ fontSize: 20, color: '#3D7BD9', fontWeight: 700 }}>→</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <Text style={{ fontSize: 17, fontWeight: 700, color: '#0E3F8C' }}>联合判别：</Text>
+        <Math latex="\mathrm{Logits} = \mathrm{MLP}(X)" width={190} color="#1A2230" />
+        <Text style={{ fontSize: 15, color: '#4A5568' }}>Dropout + ReLU → Softmax → 交叉熵端到端微调</Text>
+      </Box>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 12 }}>
+      <Box style={{ flex: 1.05, border: '1px solid #D6DCE5', borderRadius: 4, padding: '8px 12px', flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>测试集结果（5,322 条：网暴 2,107 / 非网暴 3,215）</Text>
+        <Table
+          style={{ width: '100%', height: 200 }}
+          defaultTextStyle={{ fontSize: 14, textAlign: 'center', color: '#1A2230' }}
+          defaultCellStyle={{ border: { left: { width: 1, color: '#D6DCE5' }, right: { width: 1, color: '#D6DCE5' }, top: { width: 1, color: '#D6DCE5' }, bottom: { width: 1, color: '#D6DCE5' } } }}
+          cells={[
+            ['模型', '准确率', '网暴精确率', '网暴召回率', '网暴 F1'].map((x) => ({ text: x, textStyle: { bold: true, color: '#FFFFFF', fontSize: 14 }, cellStyle: { background: { color: '#0E3F8C' } } })),
+            ['TF-IDF + SVM/LR', '0.6513', '0.6215', '0.5982', '0.6096'],
+            ['BERT（无元特征）', '0.7245', '0.6652', '0.6958', '0.6802'],
+            [{ text: 'FusionModel', textStyle: { bold: true, color: '#1E4FA8' } }, { text: '0.7717', textStyle: { bold: true, color: '#1E4FA8' } }, { text: '0.6807', textStyle: { bold: true, color: '#1E4FA8' } }, { text: '0.7973', textStyle: { bold: true, color: '#1E4FA8' } }, { text: '0.7344', textStyle: { bold: true, color: '#1E4FA8' } }],
+          ]}
+        />
+        <Text style={{ fontSize: 13.5, lineHeight: 1.4, color: '#4A5568' }}>相比 BERT 基线，FusionModel 网暴召回率提升约 10.2 个百分点，整体准确率提升约 4.7 个百分点；PR 曲线平均精度 AP 0.812，在 0.2–0.7 阈值区间 F1 稳定。</Text>
+      </Box>
+      <Box style={{ flex: 0.95, flexDirection: 'column', gap: 8 }}>
+        <Box style={{ flex: 1, background: '#F0F5FC', borderLeft: '4px solid #1E4FA8', borderRadius: 4, padding: '8px 12px', flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>为什么后来演进成三层模型</Text>
+          <Text style={{ fontSize: 14.5, lineHeight: 1.5, color: '#1A2230' }}>
+            FusionModel 在公开测试集上召回高，但测试集与真实评论区分布不同：在 60 条人工金标上误报率高达 <Text style={{ fontWeight: 700, color: '#D9534F' }}>60.3%</Text>，大量「讨论网暴 / 转述」被误判。
+            这说明单一文本二分类无法回答「作者在做什么」，于是改为「本地召回 + 大模型角色两步判定」，把 FusionModel 保留为对照基线与后续蒸馏候选。
+          </Text>
+        </Box>
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '8px 12px', flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>研究要点</Text>
+          <Text style={{ fontSize: 14.5, lineHeight: 1.48, color: '#1A2230' }}>
+            · 特征级联而非模型投票，语义与行为在同一空间联合优化；{'\n'}
+            · 时间周期编码保留 23:00 与 00:00 的连续性；{'\n'}
+            · 端到端微调 BERT 与顶层 MLP，词法密度弥补深层语义对缩写、谐音的盲区；{'\n'}
+            · 实验覆盖传统基线、消融基线与阈值敏感性分析。
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>17</Text>
+  </Box>
+</Slide>

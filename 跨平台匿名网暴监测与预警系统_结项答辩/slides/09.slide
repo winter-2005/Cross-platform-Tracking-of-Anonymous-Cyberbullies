@@ -1,0 +1,79 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>02 / 系统设计与功能</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>实时采集与自动巡检：启动即开始工作</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>截至 2026-12-22：三平台累计 6,522 条公开内容</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 14, flexDirection: 'column', gap: 12 }}>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 176 }}>
+      {[
+        { p: '微博', way: '移动端 API + 浏览器会话', num: '2,399', unit: '条 · 1,907 作者', d: '实时热搜、关键词搜索、热评 hotflow 翻页；Cookie 失效会明确提示并引导重新扫码登录。' },
+        { p: '贴吧', way: 'Playwright 无头浏览器 + Cookie 注入', num: '74', unit: '条 · 6 主贴 + 68 回复', d: '热榜话题 / 指定吧 / 关键词搜索；逐屏滚动虚拟楼层，按 data-id 去重，解析作者 UID、时间与 IP 属地。' },
+        { p: '虎扑', way: '板块热帖 / 搜索页 / 现场采集', num: '4,049', unit: '条 · 131 帖 · 2,646 作者', d: '步行街 / 影视区 / 篮球场等 9 个板块；按 native_id 合并入库，增量采集保留原有标注字段。' },
+      ].map((x) => (
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 4 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 22, fontWeight: 700, color: '#0E3F8C' }}>{x.p}</Text>
+            <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700 }}>{x.way}</Text>
+          </Box>
+          <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
+            <Text style={{ fontSize: 32, fontWeight: 700, color: '#1E4FA8', lineHeight: 1.0 }}>{x.num}</Text>
+            <Text style={{ fontSize: 14, color: '#5F6B7A' }}>{x.unit}</Text>
+          </Box>
+          <Text style={{ fontSize: 14, lineHeight: 1.4, color: '#4A5568' }}>{x.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 6, height: 126 }}>
+      <Box style={{ flex: 1, height: 118, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 12px', flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 700 }}>STEP 01</Text>
+        <Text style={{ fontSize: 20, fontWeight: 700, color: '#0E3F8C' }}>选源</Text>
+        <Text style={{ fontSize: 14, lineHeight: 1.35, color: '#4A5568' }}>热榜 / 热搜 / 关键词 / 指定吧，或一键全平台话题</Text>
+      </Box>
+      <Text style={{ width: 22, textAlign: 'center', fontSize: 22, color: '#3D7BD9', fontWeight: 700 }}>→</Text>
+      <Box style={{ flex: 1, height: 118, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 12px', flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 700 }}>STEP 02</Text>
+        <Text style={{ fontSize: 20, fontWeight: 700, color: '#0E3F8C' }}>采集</Text>
+        <Text style={{ fontSize: 14, lineHeight: 1.35, color: '#4A5568' }}>正文、楼层、作者、时间、IP、热评与图片 URL</Text>
+      </Box>
+      <Text style={{ width: 22, textAlign: 'center', fontSize: 22, color: '#3D7BD9', fontWeight: 700 }}>→</Text>
+      <Box style={{ flex: 1, height: 118, background: '#E8EFF8', border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 12px', flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 700 }}>STEP 03</Text>
+        <Text style={{ fontSize: 20, fontWeight: 700, color: '#0E3F8C' }}>入库</Text>
+        <Text style={{ fontSize: 14, lineHeight: 1.35, color: '#4A5568' }}>按 native_id 合并去重，保留旧字段，写本地 + Supabase</Text>
+      </Box>
+      <Text style={{ width: 22, textAlign: 'center', fontSize: 22, color: '#3D7BD9', fontWeight: 700 }}>→</Text>
+      <Box style={{ flex: 1, height: 118, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 12px', flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 700 }}>STEP 04</Text>
+        <Text style={{ fontSize: 20, fontWeight: 700, color: '#0E3F8C' }}>重算</Text>
+        <Text style={{ fontSize: 14, lineHeight: 1.35, color: '#4A5568' }}>话题→回测→预测→涉政→重点账号→报告→前端 bundle</Text>
+      </Box>
+      <Text style={{ width: 22, textAlign: 'center', fontSize: 22, color: '#3D7BD9', fontWeight: 700 }}>→</Text>
+      <Box style={{ flex: 1, height: 118, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 12px', flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 700 }}>STEP 05</Text>
+        <Text style={{ fontSize: 20, fontWeight: 700, color: '#0E3F8C' }}>刷新</Text>
+        <Text style={{ fontSize: 14, lineHeight: 1.35, color: '#4A5568' }}>页面自动刷新，顶栏显示巡检轮次与更新时间</Text>
+      </Box>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 12 }}>
+      {[
+        { t: '后台自动巡检', d: '服务启动约 6 秒后执行首轮，此后每 15 分钟一轮：三平台热榜 → 完整流水；可通过 AUTO_REFRESH_MIN 调整，状态写入 auto_status.json 并在首页展示轮次。' },
+        { t: '反爬与会话', d: '浏览器会话保存 Cookie；贴吧注入 TIEBA_COOKIE 后使用真实浏览器网络栈；微博用移动端 API；请求节流 + 失败重试；登录失效给出可执行的扫码登录入口。' },
+        { t: '失败不假装成功', d: '每一步显示耗时与结果；失败步骤标红并说明原因（如 Cookie 过期、接口限流），不会用旧数据冒充新结果；任务串行排队，避免并发写坏文件。' },
+      ].map((x) => (
+        <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 3 }}>
+          <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>{x.t}</Text>
+          <Text style={{ fontSize: 15, lineHeight: 1.42, color: '#1A2230' }}>{x.d}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>09</Text>
+  </Box>
+</Slide>

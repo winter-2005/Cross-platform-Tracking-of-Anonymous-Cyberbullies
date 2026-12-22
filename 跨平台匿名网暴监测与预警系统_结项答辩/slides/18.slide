@@ -1,0 +1,61 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>03 / 关键技术与模型</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>风险量化 CRI：一条内容有多危险，一个话题有多危险</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>危害程度 × 传播广度 × 网络影响力</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 12, flexDirection: 'column', gap: 12 }}>
+    <Box style={{ height: 104, background: '#F0F5FC', border: '1px solid #C7D6EC', borderRadius: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0px 22px' }}>
+      <Box style={{ flexDirection: 'column', gap: 2 }}>
+        <Text style={{ fontSize: 14, color: '#3D7BD9', fontWeight: 700 }}>单条风险指数（CRI，0–100）</Text>
+        <Math latex="CRI = 100 \times (0.4\,SI + 0.6\,KD) \times (1 + PR_{norm})" width={520} color="#0A2E6E" />
+      </Box>
+      <Box style={{ width: 1, height: 62, background: '#C7D6EC' }} />
+      <Text style={{ width: 470, fontSize: 14.5, lineHeight: 1.5, color: '#1A2230' }}>
+        截断到 [0,100]；<Text style={{ fontWeight: 700 }}>没有标签的内容 CRI = 0</Text>，不以热度冒充风险。PR 取异质图 PageRank 归一化值，缺失按 0 计；高危 ≥75，中危 ≥45。
+      </Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 190 }}>
+      {[
+        { t: 'SI · 危害强度', f: 'SI = max(类别权重) × min(强度,3) / 3', d: '类别权重：R2 1.00、R1 0.90、R5 0.85、R3 0.80、R4 0.75；强度 1 讽刺、2 侮辱、3 威胁/煽动/开盒。', pct: '40%' },
+        { t: 'KD · 传播广度', f: 'KD = log1p(同帖回复数) / log1p(最大回复数)', d: '对数归一化，避免爆帖把其他帖子压成 0；同帖回复越多，说明内容所在讨论场越热、扩散面越大。', pct: '60%' },
+        { t: 'PR · 网络影响力', f: 'PR_norm ∈ [0, 1]（User–Post–Board 异质图）', d: '用 PageRank 衡量作者在共现网络中的传播势能：被越多有影响力节点回复/共现，放大因子 (1+PR) 越高。', pct: '乘子' },
+      ].map((x) => (
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 6 }}>
+          <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>{x.t}</Text>
+            <Box style={{ background: '#E8EFF8', borderRadius: 3, padding: '2px 8px' }}><Text style={{ fontSize: 12, color: '#1E4FA8', fontWeight: 700 }}>{x.pct}</Text></Box>
+          </Box>
+          <Text style={{ fontSize: 14, fontWeight: 700, color: '#1E4FA8' }}>{x.f}</Text>
+          <Text style={{ fontSize: 14, lineHeight: 1.45, color: '#4A5568' }}>{x.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 12 }}>
+      <Box style={{ flex: 1.05, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>话题风险：把单条风险聚合成事件风险</Text>
+        <Math latex="Risk_{topic} = 0.5 \times \max(CRI) + 0.3 \times P_{90}(CRI) + 0.2 \times HI" width={470} color="#0A2E6E" />
+        <Text style={{ fontSize: 14.5, lineHeight: 1.48, color: '#1A2230' }}>
+          用 <Text style={{ fontWeight: 700 }}>max</Text> 防止「最恶的一条被平均掉」，用 <Text style={{ fontWeight: 700 }}>P90</Text> 看整体有多脏，用 <Text style={{ fontWeight: 700 }}>HI</Text> 看有多少人在围观；没有命中条目时前两项为 0，只保留 0.2×HI，不会把普通热搜误报成风险。
+        </Text>
+      </Box>
+      <Box style={{ flex: 0.95, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>当前批次实测</Text>
+        <Text style={{ fontSize: 14.5, lineHeight: 1.55, color: '#1A2230' }}>
+          · 命中 <Text style={{ fontWeight: 700, color: '#1E4FA8' }}>18</Text> 条，CRI ≥75 高危 <Text style={{ fontWeight: 700, color: '#D9534F' }}>9</Text> 条，最高 100.0；{'\n'}
+          · 话题风险前三：真不怕碰到愣头青 87.0、韦德儿子事件 82.7、PEL 数据盘点 71.2；{'\n'}
+          · 预警 8 条：红 1 / 橙 7 / 黄 0，全部来自话题风险阈值与增速判定。
+        </Text>
+        <Text style={{ fontSize: 13, color: '#5F6B7A' }}>排序用于辅助研判，不构成对账号或内容的最终定性。</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>18</Text>
+  </Box>
+</Slide>

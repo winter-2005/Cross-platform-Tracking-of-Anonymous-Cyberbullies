@@ -1,0 +1,46 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>05 / 成果与展望</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>不足与展望：边界清楚，方向明确</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>主流程已可用，剩余问题属于下一阶段优化</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 14, flexDirection: 'column', gap: 12 }}>
+    <Box style={{ flexDirection: 'row', gap: 14, height: 230 }}>
+      {[
+        { t: '预测视界仍有限', d: '当前回测基于同批数据 6 小时视界，MAPE 28.9%、区间覆盖 73.8%，点预测尚未跑赢「保持不变」基线；多日滚动与 +24h 视界需要继续积累运行数据。' },
+        { t: '跨平台仍是弱线索', d: '166 维风格指纹同作者一致性通过，但平台间仍有残余文体差异（平台分类 AUC 约 0.90），候选只作为人工核验线索，不当作同一人结论。' },
+        { t: '数据覆盖仍可扩展', d: '目前以虎扑、微博、贴吧的公开评论与主贴为主；图片理解已接入但测试集规模有限，短视频、直播弹幕等新形态尚未覆盖，后续可接入多模态大模型。' },
+      ].map((x) => (
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '14px 14px', flexDirection: 'column', gap: 8 }}>
+          <Box style={{ width: 42, height: 4, background: '#3D7BD9' }} />
+          <Text style={{ fontSize: 20, fontWeight: 700, color: '#0E3F8C' }}>{x.t}</Text>
+          <Text style={{ fontSize: 14.5, lineHeight: 1.52, color: '#1A2230' }}>{x.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 14 }}>
+      <Box style={{ flex: 1, background: '#F0F5FC', borderLeft: '4px solid #1E4FA8', borderRadius: 4, padding: '12px 16px', flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 19, fontWeight: 700, color: '#0E3F8C' }}>下一步三件事</Text>
+        <Text style={{ fontSize: 15.5, lineHeight: 1.55, color: '#1A2230' }}>
+          ① 用人工研判沉淀账号级真值，校准召回阈值与预警敏感度，让模型越用越准；{'\n'}
+          ② 引入轻量多模态大模型，补齐讽刺表情包、截图、拼贴图等视觉攻击场景；{'\n'}
+          ③ 探索流式图计算与更长周期快照，把预测从 6 小时扩展到 24–72 小时滚动预警。
+        </Text>
+      </Box>
+      <Box style={{ flex: 0.9, background: '#0E3F8C', borderRadius: 4, padding: '12px 16px', flexDirection: 'column', justifyContent: 'center', gap: 8 }}>
+        <Text style={{ fontSize: 14, color: '#B9CFF2', fontWeight: 700 }}>项目一句话</Text>
+        <Text style={{ fontSize: 22, fontWeight: 700, color: '#FFFFFF', lineHeight: 1.5 }}>
+          让网络暴力监测从「人工巡查、事后处置」<br />走向「实时感知、量化研判、主动预警、落地到人」。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>28</Text>
+  </Box>
+</Slide>

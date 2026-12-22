@@ -1,0 +1,77 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>03 / 关键技术与模型</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>判定层 GLM-4.7-Flash：先判角色，再判行为</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>两步 JSON 判定，结果带原文证据</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 14, flexDirection: 'row', gap: 16 }}>
+    <Box style={{ width: 556, flexDirection: 'column', gap: 10 }}>
+      <Box style={{ flexDirection: 'row', gap: 8, height: 40 }}>
+        {['并发 1 · 免费接口', 'JSON 结构化输出', '证据必须为原文子串'].map((c) => (
+          <Box style={{ background: '#F0F5FC', border: '1px solid #C7D6EC', borderRadius: 3, padding: '5px 10px' }}>
+            <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>{c}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 14, color: '#3D7BD9', fontWeight: 700 }}>STEP 1 · 作者角色 A–E</Text>
+        <Text style={{ fontSize: 18, lineHeight: 1.45, color: '#1A2230' }}>
+          判断依据是「作者本人在做什么」，不是文本里出现了什么词。引用、转述、谴责时即使出现「人肉」「去死」也不判 A。
+        </Text>
+        <Box style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+          {['A 施害者', 'B 转述者', 'C 谴责者', 'D 讨论者', 'E 无关'].map((r, i) => (
+            <Box style={{ background: i === 0 ? '#D9534F' : '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 3, padding: '4px 8px' }}>
+              <Text style={{ fontSize: 13.5, color: i === 0 ? '#FFFFFF' : '#1A2230', fontWeight: 700 }}>{r}</Text>
+            </Box>
+          ))}
+        </Box>
+        <Text style={{ fontSize: 14, lineHeight: 1.45, color: '#4A5568' }}>只有 A（施害者）进入第二步；其余角色直接输出空标签，避免把「谴责网暴」误判为网暴。</Text>
+      </Box>
+      <Box style={{ border: '1px solid #1E4FA8', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 5, background: '#F0F5FC' }}>
+        <Text style={{ fontSize: 14, color: '#3D7BD9', fontWeight: 700 }}>STEP 2 · R1–R5 行为分类（仅 A）</Text>
+        <Text style={{ fontSize: 18, lineHeight: 1.45, color: '#1A2230' }}>
+          输出 labels（最多 2 类最直接行为）、intensity（1 讽刺暗示 / 2 明确侮辱 / 3 威胁煽动或公布隐私）、target（person/group/org/event）、evidence（原文证据）、confidence。
+        </Text>
+        <Text style={{ fontSize: 14, lineHeight: 1.45, color: '#4A5568' }}>工程容错：1305/429 限流退避重试、关闭 thinking、失败显式记录不冒充成功；涉政内容仍走同一套判定，但结果单列。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 4, padding: '8px 12px', flexDirection: 'column', justifyContent: 'center', gap: 3 }}>
+        <Text style={{ fontSize: 16, fontWeight: 700, color: '#0E3F8C' }}>三层标签并存，不互相替代</Text>
+        <Text style={{ fontSize: 14, lineHeight: 1.42, color: '#1A2230' }}>
+          主标签：R1–R5（决定处置动作）｜辅助：Qwen3Guard 8 类 + 安全三档（召回/路由）｜涉政维度：political 单独统计，只有 R2/R3/R5 才进「涉政-违法」。
+        </Text>
+      </Box>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 7 }}>
+      <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>五类行为标签与 CRI 权重</Text>
+      {[
+        { c: 'R1', t: '人身攻击与隐私侵害', d: '辱骂、贬损具体个人；索要或公布身份、住址、联系方式。', w: '0.90' },
+        { c: 'R2', t: '威胁与组织化煽动', d: '暴力报复威胁；号召聚集、约架、集体举报、跨平台串联。', w: '1.00' },
+        { c: 'R3', t: '造谣与不实信息', d: '编造或传播未经证实、可能引发恐慌或伤害的信息。', w: '0.80' },
+        { c: 'R4', t: '群体对立与歧视', d: '用地域、职业、性别、民族等标签贬损整个群体。', w: '0.75' },
+        { c: 'R5', t: '涉警涉法攻击性表达', d: '对执法司法事件的侮辱、编造细节、煽动对抗（合法批评不算）。', w: '0.85' },
+      ].map((x) => (
+        <Box style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, border: '1px solid #D6DCE5', borderRadius: 4, padding: '6px 10px', background: '#FFFFFF' }}>
+          <Box style={{ width: 46, height: 46, background: '#E8EFF8', borderRadius: 4, justifyContent: 'center', alignItems: 'center' }}>
+            <Text style={{ fontSize: 18, fontWeight: 700, color: '#1E4FA8' }}>{x.c}</Text>
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 1 }}>
+            <Text style={{ fontSize: 16, fontWeight: 700, color: '#1A2230' }}>{x.t}</Text>
+            <Text style={{ fontSize: 13, lineHeight: 1.32, color: '#4A5568' }}>{x.d}</Text>
+          </Box>
+          <Box style={{ width: 58, alignItems: 'flex-end' }}>
+            <Text style={{ fontSize: 12, color: '#5F6B7A' }}>权重</Text>
+            <Text style={{ fontSize: 18, fontWeight: 700, color: '#1E4FA8' }}>{x.w}</Text>
+          </Box>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>16</Text>
+  </Box>
+</Slide>

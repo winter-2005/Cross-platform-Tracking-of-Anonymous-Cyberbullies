@@ -1,0 +1,75 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>03 / 关键技术与模型</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>走向预测：用 Logistic 饱和曲线给出未来热度区间</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>给区间，不给「拍脑袋的点值」</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 12, flexDirection: 'row', gap: 16 }}>
+    <Box style={{ width: 620, flexDirection: 'column', gap: 10 }}>
+      <Box style={{ height: 86, background: '#F0F5FC', border: '1px solid #C7D6EC', borderRadius: 4, padding: '8px 14px', flexDirection: 'column', justifyContent: 'center', gap: 2 }}>
+        <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700 }}>累计回复数随时间增长（S 形传播）</Text>
+        <Math latex="N(t) = \frac{K}{1 + e^{-r(t - t_0)}}" width={260} color="#0A2E6E" />
+      </Box>
+      <Box style={{ height: 248, border: '1px solid #D6DCE5', borderRadius: 4, padding: '6px 8px', justifyContent: 'center', alignItems: 'center' }}>
+        <svg width={570} height={228} viewBox="0 0 570 228">
+          <line x1="58" y1="190" x2="540" y2="190" stroke="#8B97A8" strokeWidth="1.2" />
+          <line x1="58" y1="190" x2="58" y2="20" stroke="#8B97A8" strokeWidth="1.2" />
+          <text x="300" y="216" textAnchor="middle" fontSize="13" fill="#4A5568" fontFamily="Microsoft YaHei">时间 t（小时）</text>
+          <text x="16" y="108" textAnchor="middle" fontSize="13" fill="#4A5568" transform="rotate(-90 16 108)" fontFamily="Microsoft YaHei">累计回复 N(t)</text>
+          <line x1="58" y1="62" x2="540" y2="62" stroke="#D6DCE5" strokeWidth="1" strokeDasharray="5 5" />
+          <text x="536" y="54" textAnchor="end" fontSize="13" fill="#3D7BD9" fontFamily="Microsoft YaHei">上限 K（这波最多烧多大）</text>
+          <path d="M58 188 C 190 188, 235 176, 285 132 C 330 92, 372 68, 540 64" fill="none" stroke="#1E4FA8" strokeWidth="3" />
+          <circle cx="285" cy="132" r="5" fill="#D9534F" />
+          <text x="292" y="126" fontSize="13" fill="#D9534F" fontFamily="Microsoft YaHei">拐点 t0 · 增速 r</text>
+          <line x1="420" y1="62" x2="420" y2="190" stroke="#C7D6EC" strokeWidth="1" strokeDasharray="4 4" />
+          <line x1="458" y1="62" x2="458" y2="190" stroke="#C7D6EC" strokeWidth="1" strokeDasharray="4 4" />
+          <rect x="416" y="64" width="46" height="126" fill="#E8EFF8" opacity="0.55" />
+          <text x="439" y="82" textAnchor="middle" fontSize="12" fill="#1E4FA8" fontFamily="Microsoft YaHei">+6h/+24h</text>
+          <text x="439" y="98" textAnchor="middle" fontSize="12" fill="#1E4FA8" fontFamily="Microsoft YaHei">预测区间</text>
+        </svg>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '8px 12px', flexDirection: 'column', gap: 4 }}>
+        <Text style={{ fontSize: 16, fontWeight: 700, color: '#0E3F8C' }}>为什么用 Logistic，而不是 ARIMA / LSTM / 指数拟合</Text>
+        <Text style={{ fontSize: 13.5, lineHeight: 1.45, color: '#1A2230' }}>
+          舆情传播先快后慢、有天花板：指数会无限外推；ARIMA 要求平稳序列；LSTM 需要成千上万条历史话题。Logistic 只有 K（上限）、r（增速）、t0（拐点）三个参数，几十个观测点即可拟合，且参数可解释；观测点不足 4 个时直接跳过，不硬预测。
+        </Text>
+      </Box>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>预测流程与区间</Text>
+        {[
+          ['① 构造序列', '按话题聚合回复时间，分钟级累计转为小时级 (t, N)；'],
+          ['② 拟合曲线', '最小二乘拟合 Logistic，得到 K、r、t0 与残差 RMSE；'],
+          ['③ 外推区间', '点预测 + 外推杠杆项 × t 分位（df=n−3）× RMSE，下限不低于当前值；'],
+          ['④ 记录回测', '每次预测写入 forecast_log.jsonl；扩窗留出回测，对比「保持不变」基线。'],
+        ].map((x) => (
+          <Box style={{ flexDirection: 'row', gap: 8 }}>
+            <Text style={{ width: 86, fontSize: 14.5, fontWeight: 700, color: '#1E4FA8' }}>{x[0]}</Text>
+            <Text style={{ flex: 1, fontSize: 14, lineHeight: 1.42, color: '#1A2230' }}>{x[1]}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ height: 188, background: '#F0F5FC', borderLeft: '4px solid #1E4FA8', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>最近一次回测（同批数据扩窗留出，视界 6h）</Text>
+        <Box style={{ flexDirection: 'row', gap: 10 }}>
+          <Box style={{ flex: 1 }}><Text style={{ fontSize: 28, fontWeight: 700, color: '#1E4FA8' }}>50</Text><Text style={{ fontSize: 12.5, color: '#4A5568' }}>话题</Text></Box>
+          <Box style={{ flex: 1 }}><Text style={{ fontSize: 28, fontWeight: 700, color: '#1E4FA8' }}>191</Text><Text style={{ fontSize: 12.5, color: '#4A5568' }}>回测点</Text></Box>
+          <Box style={{ flex: 1 }}><Text style={{ fontSize: 28, fontWeight: 700, color: '#1E4FA8' }}>28.9%</Text><Text style={{ fontSize: 12.5, color: '#4A5568' }}>MAPE</Text></Box>
+          <Box style={{ flex: 1 }}><Text style={{ fontSize: 28, fontWeight: 700, color: '#1E4FA8' }}>73.8%</Text><Text style={{ fontSize: 12.5, color: '#4A5568' }}>区间覆盖</Text></Box>
+        </Box>
+        <Text style={{ fontSize: 13.5, lineHeight: 1.45, color: '#1A2230' }}>
+          如实说明：点预测的 MAPE 接近 30%，加权误差仍高于「保持不变」基线（13.5%）；当前定位是趋势参考与区间提示，不用于最终决策。多日滚动与 +24h 视界需继续积累快照，答辩中不夸大预测能力。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>20</Text>
+  </Box>
+</Slide>

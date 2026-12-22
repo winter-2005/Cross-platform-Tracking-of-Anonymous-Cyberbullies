@@ -1,0 +1,47 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>05 / 成果与展望</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>成果与创新点：一套能运行、能解释、能落地的方法与系统</Text>
+    </Box>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 14, flexDirection: 'row', gap: 16 }}>
+    <Box style={{ width: 386, flexDirection: 'column', gap: 10 }}>
+      <Text style={{ fontSize: 19, fontWeight: 700, color: '#0E3F8C' }}>四类成果</Text>
+      {[
+        { t: '学术论文', d: '《跨平台匿名网暴监测与预警研究》，已投省级期刊并通过外审；含 FusionModel 消融、CRI、动态阈值等实验。' },
+        { t: '软件著作权', d: '跨平台匿名网暴监测与预警系统软件著作权已登记。' },
+        { t: '学科竞赛', d: '公安院校学生科技应用创新大赛铜奖。' },
+        { t: '可运行系统与文档', d: '六页前端 + FastAPI 后端 + 自动巡检 + 7 份研判报告 + 系统使用说明，代码已在 GitHub 开源。' },
+      ].map((x) => (
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '8px 12px', flexDirection: 'column', justifyContent: 'center', gap: 3, background: '#F7F9FC' }}>
+          <Text style={{ fontSize: 17, fontWeight: 700, color: '#1E4FA8' }}>{x.t}</Text>
+          <Text style={{ fontSize: 13.5, lineHeight: 1.42, color: '#1A2230' }}>{x.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+      <Text style={{ fontSize: 19, fontWeight: 700, color: '#0E3F8C' }}>四个创新点</Text>
+      <Box style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+        {[
+          { n: '01', t: '模型协同', d: '本地 Qwen3Guard 召回 + GLM 角色两步判定 + 视觉理解；成本可控、类别可解释，金标误报率由 60.3% 降至 8.6%。' },
+          { n: '02', t: '双指数量化', d: '单条 CRI = 100×(0.4SI+0.6KD)×(1+PR)，结合话题 max/P90/HI 三级预警，把「骂得狠」与「传得广」统一度量。' },
+          { n: '03', t: '落地到人', d: '异质图 + PageRank/Louvain 找关键人与团伙，166 维风格指纹找跨平台线索，位置证据链与画像支撑人工研判。' },
+          { n: '04', t: '实时闭环', d: '启动即自动巡检，网页一键采集/重算/改判/出报告；模型给线索、人工给结论，处置结果反哺下一轮监测。' },
+        ].map((x) => (
+          <Box style={{ width: 378, height: 195, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 12px', flexDirection: 'column', gap: 4 }}>
+            <Text style={{ fontSize: 24, fontWeight: 700, color: '#1E4FA8', lineHeight: 1.05 }}>{x.n}</Text>
+            <Text style={{ fontSize: 19, fontWeight: 700, color: '#0E3F8C' }}>{x.t}</Text>
+            <Text style={{ fontSize: 14, lineHeight: 1.48, color: '#1A2230' }}>{x.d}</Text>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>27</Text>
+  </Box>
+</Slide>

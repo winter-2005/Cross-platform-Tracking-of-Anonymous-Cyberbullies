@@ -1,0 +1,53 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>03 / 关键技术与模型</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>三层模型体系：让合适的模型做合适的事</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>本地召回 + 云端判定 + 视觉理解，成本、粒度与可靠性兼顾</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 14, flexDirection: 'column', gap: 12 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: 8, height: 270 }}>
+      {[
+        { step: '召回层', m: 'Qwen3Guard-Gen-0.6B', dep: '本地 GPU / CPU · Apache 2.0', io: '文本 → Safety 三档 + 8 类 + 涉政标记', why: '把上万条内容压到百条级候选，不占云接口额度；Unsafe / Controversial 且非纯政治 → 候选。', hl: false },
+        { step: '判定层', m: 'GLM-4.7-Flash', dep: '云端 · 免费 · 并发 1', io: '候选 → 角色 A–E + R1–R5 + 强度 + 证据', why: '两步判定：先看「作者在做什么」，只有施害者（A）才进入行为分类，避免把谴责网暴误判成网暴。', hl: true },
+        { step: '视觉层', m: 'GLM-4.6V-Flash', dep: '云端 · 免费 · 并发 1', io: '图片 → OCR 文本 + 描述 + 有害线索', why: '表情包、长截图、聊天记录转成文字与线索，再确定性映射到 R1–R5；无客观线索宁可返回空。', hl: false },
+      ].map((x, i) => (
+        <Box style={{ flex: 1, border: '1px solid ' + (x.hl ? '#1E4FA8' : '#D6DCE5'), borderRadius: 4, padding: '12px 14px', flexDirection: 'column', gap: 6, background: x.hl ? '#F0F5FC' : '#FFFFFF' }}>
+          <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Text style={{ fontSize: 14, fontWeight: 700, color: '#3D7BD9' }}>0{i + 1} · {x.step}</Text>
+            {x.hl ? <Box style={{ background: '#1E4FA8', borderRadius: 3, padding: '2px 7px' }}><Text style={{ fontSize: 11, color: '#FFFFFF', fontWeight: 700 }}>核心判定</Text></Box> : null}
+          </Box>
+          <Text style={{ fontSize: 21, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.2 }}>{x.m}</Text>
+          <Text style={{ fontSize: 13, color: '#5F6B7A' }}>{x.dep}</Text>
+          <Box style={{ height: 1, background: '#E5E7EB' }} />
+          <Text style={{ fontSize: 15, fontWeight: 700, color: '#1A2230', lineHeight: 1.35 }}>{x.io}</Text>
+          <Text style={{ fontSize: 14, lineHeight: 1.45, color: '#4A5568' }}>{x.why}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 14 }}>
+      <Box style={{ flex: 1.15, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 4 }}>
+        <Text style={{ fontSize: 19, fontWeight: 700, color: '#0E3F8C' }}>为什么不是「一个大模型从头判到尾」？</Text>
+        <Text style={{ fontSize: 15, lineHeight: 1.5, color: '#1A2230' }}>
+          <Text style={{ fontWeight: 700 }}>成本：</Text>全量逐条调用云端模型会受并发 1 与限流限制，本地召回先把 90% 以上安全内容挡掉；{'\n'}
+          <Text style={{ fontWeight: 700 }}>粒度：</Text>0.6B 模型类别粗（Unsafe 把辱骂、威胁、歧视压在一起），无法回答 R1–R5；{'\n'}
+          <Text style={{ fontWeight: 700 }}>可控：</Text>角色判定与行为分类分开，引用、转述、谴责不会被误伤。
+        </Text>
+      </Box>
+      <Box style={{ flex: 0.85, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 4 }}>
+        <Text style={{ fontSize: 19, fontWeight: 700, color: '#0E3F8C' }}>自训 FusionModel 的定位</Text>
+        <Text style={{ fontSize: 15, lineHeight: 1.48, color: '#1A2230' }}>
+          BERT + 词法 + 行为特征，5,322 条测试集准确率 <Text style={{ fontWeight: 700, color: '#1E4FA8' }}>77.17%</Text>，网暴召回 <Text style={{ fontWeight: 700, color: '#1E4FA8' }}>79.73%</Text>；
+          但在 60 条人工金标上误报率 <Text style={{ fontWeight: 700, color: '#D9534F' }}>60.3%</Text>，因此退役为主链之外的对照基线。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>14</Text>
+  </Box>
+</Slide>

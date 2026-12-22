@@ -1,0 +1,20 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', position: 'relative', padding: '0px' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ position: 'absolute', top: 96, left: 78, width: 1124, flexDirection: 'row', alignItems: 'center', gap: 54 }}>
+    <Text style={{ width: 280, fontSize: 190, lineHeight: 1, fontWeight: 700, color: '#E8EFF8' }}>01</Text>
+    <Box style={{ flex: 1, flexDirection: 'column' }}>
+      <Text style={{ fontSize: 15, fontWeight: 700, color: '#3D7BD9', letterSpacing: 2 }}>PART 01 · 问题与价值</Text>
+      <Text style={{ marginTop: 14, fontSize: 50, fontWeight: 700, color: '#0E3F8C' }}>为什么要做这套系统</Text>
+      <Box style={{ marginTop: 18, width: 86, height: 4, background: '#1E4FA8' }} />
+      <Box style={{ marginTop: 26, flexDirection: 'column', gap: 14 }}>
+        <Text style={{ fontSize: 21, color: '#1A2230' }}>· 网络暴力正在跨平台传播、隐蔽化、组织化</Text>
+        <Text style={{ fontSize: 21, color: '#1A2230' }}>· 传统词库匹配与单平台监管，越管越被动</Text>
+        <Text style={{ fontSize: 21, color: '#1A2230' }}>· 项目目标：把「发现内容」推进到「研判人、预警事」</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 78, bottom: 54, width: 1124, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#5F6B7A' }}>跨平台匿名网暴监测与预警系统 · 结项答辩</Text>
+    <Text style={{ fontSize: 14, color: '#3D7BD9', fontWeight: 700 }}>01 / 05</Text>
+  </Box>
+</Slide>

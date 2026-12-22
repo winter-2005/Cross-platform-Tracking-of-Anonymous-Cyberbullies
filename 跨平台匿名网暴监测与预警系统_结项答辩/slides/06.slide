@@ -1,0 +1,20 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', position: 'relative', padding: '0px' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+  <Box style={{ position: 'absolute', top: 96, left: 78, width: 1124, flexDirection: 'row', alignItems: 'center', gap: 54 }}>
+    <Text style={{ width: 280, fontSize: 190, lineHeight: 1, fontWeight: 700, color: '#E8EFF8' }}>02</Text>
+    <Box style={{ flex: 1, flexDirection: 'column' }}>
+      <Text style={{ fontSize: 15, fontWeight: 700, color: '#3D7BD9', letterSpacing: 2 }}>PART 02 · 系统设计与功能</Text>
+      <Text style={{ marginTop: 14, fontSize: 50, fontWeight: 700, color: '#0E3F8C' }}>系统做了什么、怎么用</Text>
+      <Box style={{ marginTop: 18, width: 86, height: 4, background: '#1E4FA8' }} />
+      <Box style={{ marginTop: 26, flexDirection: 'column', gap: 14 }}>
+        <Text style={{ fontSize: 21, color: '#1A2230' }}>· 四层架构：采集感知 → 算法引擎 → 服务接口 → 应用交互</Text>
+        <Text style={{ fontSize: 21, color: '#1A2230' }}>· 六个页面覆盖监测、研判、涉政、图谱、报告与法条检索</Text>
+        <Text style={{ fontSize: 21, color: '#1A2230' }}>· 启动即自动巡检，采集、研判、重算、出报告全链路自动完成</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 78, bottom: 54, width: 1124, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#5F6B7A' }}>跨平台匿名网暴监测与预警系统 · 结项答辩</Text>
+    <Text style={{ fontSize: 14, color: '#3D7BD9', fontWeight: 700 }}>02 / 05</Text>
+  </Box>
+</Slide>

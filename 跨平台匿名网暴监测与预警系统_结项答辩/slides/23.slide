@@ -1,0 +1,67 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '34px 48px 26px 48px', position: 'relative' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#1E4FA8' }} />
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 66 }}>
+    <Box style={{ flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#3D7BD9', fontWeight: 700, letterSpacing: 1.2 }}>04 / 数据与验证</Text>
+      <Text style={{ fontSize: 30, fontWeight: 700, color: '#0E3F8C', lineHeight: 1.15 }}>数据来源：三平台公开内容 + 公开中文语料 + 人工金标</Text>
+    </Box>
+    <Text style={{ fontSize: 13, color: '#5F6B7A' }}>截至 2026-12-22 14:40 · 随自动巡检实时变化</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10 }} />
+  <Box style={{ flex: 1, marginTop: 12, flexDirection: 'column', gap: 10 }}>
+    <Box style={{ height: 184, flexDirection: 'row', gap: 12 }}>
+      {[
+        { p: '虎扑', n: '4,049', d: '条 · 2,646 作者 · 9 板块 · 131 帖', extra: '时间完整 100% ｜ IP 属地 87%', how: '板块热帖、搜索页、现场采集；按 native_id 合并保留旧标注字段' },
+        { p: '微博', n: '2,399', d: '条 · 1,907 作者 · 热搜/关键词/热评', extra: '时间完整 100% ｜ 9 帖带热评', how: '移动端 API + 浏览器会话；热搜实时榜、搜索接口、hotflow 评论翻页' },
+        { p: '贴吧', n: '74', d: '条 · 49 作者 · 6 主贴 + 68 回复', extra: 'IP 属地 98.6% ｜ 日期精确到天', how: 'Playwright 无头浏览器注入 Cookie，逐屏滚动虚拟楼层去重' },
+      ].map((x) => (
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 3 }}>
+          <Text style={{ fontSize: 20, fontWeight: 700, color: '#0E3F8C' }}>{x.p}</Text>
+          <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
+            <Text style={{ fontSize: 34, fontWeight: 700, color: '#1E4FA8', lineHeight: 1.0 }}>{x.n}</Text>
+            <Text style={{ fontSize: 12.5, color: '#4A5568' }}>{x.d}</Text>
+          </Box>
+          <Text style={{ fontSize: 12.5, color: '#3D7BD9', fontWeight: 700 }}>{x.extra}</Text>
+          <Text style={{ fontSize: 13, lineHeight: 1.38, color: '#4A5568' }}>{x.how}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 12 }}>
+      <Box style={{ flex: 1.05, border: '1px solid #D6DCE5', borderRadius: 4, padding: '10px 14px', flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 18, fontWeight: 700, color: '#0E3F8C' }}>模型训练与验证数据</Text>
+        <Text style={{ fontSize: 14.5, lineHeight: 1.48, color: '#1A2230' }}>
+          公开中文毒性与网暴评论语料（COLDataset / ToxiCN 1.0 标注体系），经清洗、去噪、保留表情与黑话替换后按 8:2 划分：
+        </Text>
+        <Box style={{ flexDirection: 'row', gap: 8 }}>
+          {[['25,726', '训练集'], ['6,431', '验证集'], ['5,322', '测试集']].map((x) => (
+            <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 3, padding: '5px 8px' }}>
+              <Text style={{ fontSize: 22, fontWeight: 700, color: '#1E4FA8', lineHeight: 1.05 }}>{x[0]}</Text>
+              <Text style={{ fontSize: 12, color: '#4A5568' }}>{x[1]}</Text>
+            </Box>
+          ))}
+        </Box>
+        <Text style={{ fontSize: 13.5, lineHeight: 1.42, color: '#1A2230' }}>
+          测试集 5,322 条中网暴 2,107 条（39.6%）、非网暴 3,215 条（60.4%）；另设 <Text style={{ fontWeight: 700, color: '#1E4FA8' }}>60 条人工金标</Text>（逐条核对角色与标签）用于召回层与误报对照。
+        </Text>
+      </Box>
+      <Box style={{ flex: 0.95, flexDirection: 'column', gap: 10 }}>
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 4, padding: '8px 12px', flexDirection: 'column', gap: 3 }}>
+          <Text style={{ fontSize: 17, fontWeight: 700, color: '#0E3F8C' }}>来源与合规边界</Text>
+          <Text style={{ fontSize: 13.5, lineHeight: 1.42, color: '#1A2230' }}>
+            只采公开页面/公开接口上的帖子与评论；保留原生时间、公开作者 ID、板块、楼层与公示 IP 属地；<Text style={{ fontWeight: 700 }}>不采私信、非公开小组与付费内容</Text>；数据仅用于研究与教学，报告中不还原真实身份。
+          </Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 4, padding: '8px 12px', flexDirection: 'column', gap: 3 }}>
+          <Text style={{ fontSize: 17, fontWeight: 700, color: '#0E3F8C' }}>口径一致性</Text>
+          <Text style={{ fontSize: 13.5, lineHeight: 1.42, color: '#1A2230' }}>
+            采集总量、标注批次、训练测试集分开报告；同一指标不跨数据集合并；新增数据不影响已冻结的指标版本，模型阈值改动另立版本。
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 48, right: 48, bottom: 10, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 12, color: '#5F6B7A' }}>江苏警官学院 · 计算机信息与网络安全系</Text>
+    <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 700 }}>23</Text>
+  </Box>
+</Slide>
