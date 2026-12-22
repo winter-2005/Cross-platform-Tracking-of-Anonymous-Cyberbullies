@@ -7,7 +7,7 @@
    "value": 58,
    "symbolSize": 16.946323485971476,
    "is_focus": false,
-   "category": 21,
+   "category": 19,
    "step": 2
   },
   {
@@ -47,7 +47,7 @@
    "value": 58,
    "symbolSize": 16.946323485971476,
    "is_focus": false,
-   "category": 3,
+   "category": 17,
    "step": 2
   },
   {
@@ -57,7 +57,7 @@
    "value": 58,
    "symbolSize": 16.946323485971476,
    "is_focus": false,
-   "category": 5,
+   "category": 6,
    "step": 10
   },
   {
@@ -67,7 +67,7 @@
    "value": 58,
    "symbolSize": 16.946323485971476,
    "is_focus": false,
-   "category": 21,
+   "category": 19,
    "step": 10
   },
   {
@@ -77,7 +77,7 @@
    "value": 58,
    "symbolSize": 16.946323485971476,
    "is_focus": false,
-   "category": 0,
+   "category": 1,
    "step": 8
   },
   {
@@ -87,7 +87,7 @@
    "value": 58,
    "symbolSize": 16.946323485971476,
    "is_focus": false,
-   "category": 18,
+   "category": 21,
    "step": 13
   },
   {
@@ -107,7 +107,7 @@
    "value": 58,
    "symbolSize": 16.946323485971476,
    "is_focus": false,
-   "category": 0,
+   "category": 1,
    "step": 8
   },
   {
@@ -117,7 +117,7 @@
    "value": 58,
    "symbolSize": 16.946323485971476,
    "is_focus": false,
-   "category": 0,
+   "category": 1,
    "step": 8
   },
   {
@@ -127,7 +127,7 @@
    "value": 58,
    "symbolSize": 16.946323485971476,
    "is_focus": false,
-   "category": 5,
+   "category": 6,
    "step": 10
   },
   {
@@ -137,7 +137,7 @@
    "value": 58,
    "symbolSize": 16.946323485971476,
    "is_focus": false,
-   "category": 17,
+   "category": 2,
    "step": 8
   },
   {
@@ -147,7 +147,7 @@
    "value": 58,
    "symbolSize": 16.946323485971476,
    "is_focus": false,
-   "category": 5,
+   "category": 6,
    "step": 11
   },
   {
@@ -157,7 +157,7 @@
    "value": 57,
    "symbolSize": 16.868784548081784,
    "is_focus": false,
-   "category": 21,
+   "category": 19,
    "step": 12
   },
   {
@@ -167,7 +167,7 @@
    "value": 55,
    "symbolSize": 16.71143019700231,
    "is_focus": false,
-   "category": 8,
+   "category": 5,
    "step": 9
   },
   {
@@ -177,7 +177,7 @@
    "value": 54,
    "symbolSize": 16.631571979161265,
    "is_focus": false,
-   "category": 11,
+   "category": 3,
    "step": 4
   },
   {
@@ -187,7 +187,7 @@
    "value": 54,
    "symbolSize": 16.631571979161265,
    "is_focus": false,
-   "category": 0,
+   "category": 1,
    "step": 8
   },
   {
@@ -197,7 +197,7 @@
    "value": 54,
    "symbolSize": 16.631571979161265,
    "is_focus": false,
-   "category": 17,
+   "category": 2,
    "step": 13
   },
   {
@@ -207,7 +207,7 @@
    "value": 53,
    "symbolSize": 16.550896174428306,
    "is_focus": false,
-   "category": 18,
+   "category": 21,
    "step": 10
   },
   {
@@ -217,7 +217,7 @@
    "value": 52,
    "symbolSize": 16.46937874490575,
    "is_focus": false,
-   "category": 16,
+   "category": 4,
    "step": 8
   },
   {
@@ -227,7 +227,7 @@
    "value": 52,
    "symbolSize": 16.46937874490575,
    "is_focus": false,
-   "category": 18,
+   "category": 21,
    "step": 14
   },
   {
@@ -237,7 +237,7 @@
    "value": 52,
    "symbolSize": 16.46937874490575,
    "is_focus": false,
-   "category": 18,
+   "category": 21,
    "step": 6
   },
   {
@@ -247,7 +247,7 @@
    "value": 52,
    "symbolSize": 16.46937874490575,
    "is_focus": false,
-   "category": 18,
+   "category": 21,
    "step": 6
   },
   {
@@ -257,7 +257,7 @@
    "value": 52,
    "symbolSize": 16.46937874490575,
    "is_focus": false,
-   "category": 18,
+   "category": 21,
    "step": 2
   },
   {
@@ -267,7 +267,7 @@
    "value": 51,
    "symbolSize": 16.38699446746179,
    "is_focus": false,
-   "category": 18,
+   "category": 21,
    "step": 14
   },
   {
@@ -277,7 +277,7 @@
    "value": 50,
    "symbolSize": 16.30371685076448,
    "is_focus": false,
-   "category": 18,
+   "category": 21,
    "step": 12
   },
   {
@@ -287,7 +287,7 @@
    "value": 50,
    "symbolSize": 16.30371685076448,
    "is_focus": false,
-   "category": 2,
+   "category": 15,
    "step": 8
   },
   {
@@ -297,7 +297,7 @@
    "value": 50,
    "symbolSize": 16.30371685076448,
    "is_focus": false,
-   "category": 13,
+   "category": 10,
    "step": 8
   },
   {
@@ -307,7 +307,7 @@
    "value": 49,
    "symbolSize": 16.219518044722097,
    "is_focus": false,
-   "category": 5,
+   "category": 6,
    "step": 11
   },
   {
@@ -317,7 +317,7 @@
    "value": 49,
    "symbolSize": 16.219518044722097,
    "is_focus": false,
-   "category": 21,
+   "category": 19,
    "step": 9
   },
   {
@@ -327,7 +327,7 @@
    "value": 49,
    "symbolSize": 16.219518044722097,
    "is_focus": false,
-   "category": 5,
+   "category": 6,
    "step": 0
   },
   {
@@ -337,7 +337,7 @@
    "value": 49,
    "symbolSize": 16.219518044722097,
    "is_focus": false,
-   "category": 21,
+   "category": 19,
    "step": 14
   },
   {
@@ -347,7 +347,7 @@
    "value": 48,
    "symbolSize": 16.134368741464655,
    "is_focus": false,
-   "category": 3,
+   "category": 17,
    "step": 2
   },
   {
@@ -357,7 +357,7 @@
    "value": 48,
    "symbolSize": 16.134368741464655,
    "is_focus": false,
-   "category": 5,
+   "category": 6,
    "step": 3
   },
   {
@@ -367,7 +367,7 @@
    "value": 48,
    "symbolSize": 16.134368741464655,
    "is_focus": false,
-   "category": 19,
+   "category": 8,
    "step": 14
   },
   {
@@ -377,7 +377,7 @@
    "value": 47,
    "symbolSize": 16.048238066882554,
    "is_focus": false,
-   "category": 5,
+   "category": 6,
    "step": 11
   },
   {
@@ -387,7 +387,7 @@
    "value": 47,
    "symbolSize": 16.048238066882554,
    "is_focus": false,
-   "category": 16,
+   "category": 4,
    "step": 1
   },
   {
@@ -397,12 +397,12 @@
    "value": 47,
    "symbolSize": 16.048238066882554,
    "is_focus": false,
-   "category": 1,
+   "category": 0,
    "step": 10
   },
   {
-   "id": "14720556820566",
-   "name": "GogoChelsea",
+   "id": "152818306211607",
+   "name": "站住不要跑",
    "posts": 2,
    "value": 46,
    "symbolSize": 15.961093461600319,
@@ -417,7 +417,7 @@
    "value": 46,
    "symbolSize": 15.961093461600319,
    "is_focus": false,
-   "category": 18,
+   "category": 21,
    "step": 6
   },
   {
@@ -427,7 +427,7 @@
    "value": 46,
    "symbolSize": 15.961093461600319,
    "is_focus": false,
-   "category": 3,
+   "category": 17,
    "step": 4
   },
   {
@@ -437,7 +437,7 @@
    "value": 29,
    "symbolSize": 14.281134971529434,
    "is_focus": true,
-   "category": 16,
+   "category": 4,
    "step": 8
   },
   {
@@ -457,7 +457,7 @@
    "value": 29,
    "symbolSize": 14.281134971529434,
    "is_focus": true,
-   "category": 3,
+   "category": 17,
    "step": 5
   },
   {
@@ -467,7 +467,7 @@
    "value": 29,
    "symbolSize": 14.281134971529434,
    "is_focus": true,
-   "category": 16,
+   "category": 4,
    "step": 8
   },
   {
@@ -477,7 +477,7 @@
    "value": 29,
    "symbolSize": 14.281134971529434,
    "is_focus": true,
-   "category": 3,
+   "category": 17,
    "step": 4
   },
   {
@@ -487,7 +487,7 @@
    "value": 29,
    "symbolSize": 14.281134971529434,
    "is_focus": true,
-   "category": 16,
+   "category": 4,
    "step": 8
   },
   {
@@ -497,7 +497,7 @@
    "value": 29,
    "symbolSize": 14.281134971529434,
    "is_focus": true,
-   "category": 17,
+   "category": 2,
    "step": 8
   },
   {
@@ -507,7 +507,7 @@
    "value": 25,
    "symbolSize": 13.810719380166278,
    "is_focus": true,
-   "category": 13,
+   "category": 10,
    "step": 8
   },
   {
@@ -517,7 +517,7 @@
    "value": 23,
    "symbolSize": 13.559904378580448,
    "is_focus": true,
-   "category": 14,
+   "category": 11,
    "step": 8
   },
   {
@@ -527,7 +527,7 @@
    "value": 21,
    "symbolSize": 13.29678210688221,
    "is_focus": true,
-   "category": 2,
+   "category": 15,
    "step": 8
   },
   {
@@ -537,7 +537,7 @@
    "value": 19,
    "symbolSize": 13.019481763818078,
    "is_focus": true,
-   "category": 9,
+   "category": 16,
    "step": 8
   },
   {
@@ -547,7 +547,7 @@
    "value": 17,
    "symbolSize": 12.725613092336724,
    "is_focus": true,
-   "category": 12,
+   "category": 7,
    "step": 8
   },
   {
@@ -557,7 +557,7 @@
    "value": 16,
    "symbolSize": 12.571523605095194,
    "is_focus": true,
-   "category": 15,
+   "category": 9,
    "step": 8
   },
   {
@@ -567,7 +567,7 @@
    "value": 15,
    "symbolSize": 12.412040641205014,
    "is_focus": true,
-   "category": 6,
+   "category": 13,
    "step": 7
   },
   {
@@ -577,7 +577,7 @@
    "value": 14,
    "symbolSize": 12.246595696805961,
    "is_focus": true,
-   "category": 4,
+   "category": 18,
    "step": 4
   },
   {
@@ -587,7 +587,7 @@
    "value": 4,
    "symbolSize": 9.985705572917784,
    "is_focus": true,
-   "category": 7,
+   "category": 14,
    "step": 8
   },
   {
@@ -597,7 +597,7 @@
    "value": 0,
    "symbolSize": 9,
    "is_focus": true,
-   "category": 10,
+   "category": 22,
    "step": 8
   }
  ],
@@ -809,12 +809,6 @@
   {
    "source": "103388303055668",
    "target": "115220456008730",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "136011936318462",
-   "target": "14720556820566",
    "value": 1,
    "step": 8
   },
@@ -1045,7 +1039,8 @@
   18,
   19,
   20,
-  21
+  21,
+  22
  ],
  "timeline": {
   "steps": [
@@ -1092,42 +1087,42 @@
    {
     "label": "2026-12-13",
     "nodes": 42,
-    "edges": 41
+    "edges": 40
    },
    {
     "label": "2026-12-14",
     "nodes": 44,
-    "edges": 41
+    "edges": 40
    },
    {
     "label": "2026-12-17",
     "nodes": 49,
-    "edges": 45
+    "edges": 44
    },
    {
     "label": "2026-12-18",
     "nodes": 52,
-    "edges": 51
+    "edges": 50
    },
    {
     "label": "2026-12-19",
     "nodes": 54,
-    "edges": 52
+    "edges": 51
    },
    {
     "label": "2026-12-20",
     "nodes": 56,
-    "edges": 54
+    "edges": 53
    },
    {
     "label": "2026-12-21",
     "nodes": 60,
-    "edges": 69
+    "edges": 68
    },
    {
     "label": "2026-12-22 03",
     "nodes": 60,
-    "edges": 70
+    "edges": 69
    }
   ],
   "max_date": "2026-12-22"

@@ -48,6 +48,15 @@ def main():
         return 1
 
     base = f"http://127.0.0.1:{args.port}"
+    # 端口上已有健康服务时不再起第二个实例（避免后台巡检双份并发写数据文件）
+    try:
+        with urllib.request.urlopen(base + "/api/health", timeout=2) as r:
+            if r.status == 200:
+                print(f"已有服务在运行：{base}，直接打开页面")
+                webbrowser.open(base + "/home.html")
+                return 0
+    except Exception:
+        pass
     print(f"启动后端：{base}")
     proc = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "backend_api:app",
