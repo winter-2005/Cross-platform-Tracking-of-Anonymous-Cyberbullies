@@ -84,12 +84,13 @@
           <div class="body"><div class="alerts" id="alerts"></div></div>
         </section>
 
-        <section class="panel span8">
-          <div class="head"><h2>舆情趋势</h2><span class="n">同范围快照</span>
+        <section class="panel span8" id="trend-panel">
+          <div class="head"><h2>近 24 小时发帖量趋势</h2><span class="n">三平台 · 按发帖时间逐小时</span>
             <span class="right" id="tr-note"></span></div>
           <div class="body">
             <div id="trend"></div>
-            <div class="mini" id="tr-list" style="margin-top:6px"></div>
+            <div class="mini" id="tr-list" style="margin-top:6px;line-height:1.7"></div>
+            <div class="mini" style="margin-top:3px;line-height:1.65">口径：横轴＝过去 24 小时逐小时时刻；纵轴＝该小时发布的公开帖/评论条数（虎扑＋微博＋贴吧，按原生发帖时间分桶）；用于识别讨论高峰与平台来源，不是全网舆情总量。随每次采集/巡检刷新。</div>
           </div>
         </section>
 
@@ -100,17 +101,18 @@
           </div>
         </section>
 
-        <section class="panel span12">
-          <div class="head"><h2>走向预测</h2><span class="n">Logistic 饱和拟合</span>
+        <section class="panel span12" id="forecast-panel">
+          <div class="head"><h2>走向预测（累计回复数）</h2><span class="n">Logistic 饱和曲线 · 每轮巡检重算</span>
             <span class="right" id="fc-note"></span></div>
           <div class="body" style="overflow-x:auto">
             <table class="t">
-              <thead><tr><th>话题</th><th style="width:74px">当前累计</th><th style="width:62px">观测点</th>
-                <th style="width:150px">+6h 区间</th><th style="width:150px">+24h 区间</th>
-                <th style="width:86px">拟合 RMSE</th></tr></thead>
+              <thead><tr><th>话题</th><th style="width:96px" title="已观测到的最后一条累计回复数">当前累计回复</th><th style="width:66px" title="用于拟合曲线的小时观测点数，需≥4">观测点</th>
+                <th style="width:168px" title="6 小时后该话题累计回复数的点预测与区间，不是新增量">+6h 预计累计（区间）</th>
+                <th style="width:168px" title="24 小时后该话题累计回复数的点预测与区间，不是新增量">+24h 预计累计（区间）</th>
+                <th style="width:82px" title="拟合残差均方根，越小越贴合历史">拟合 RMSE</th></tr></thead>
               <tbody id="fc-rows"></tbody>
             </table>
-            <div class="mini" id="fc-foot" style="margin-top:8px"></div>
+            <div class="mini" id="fc-foot" style="margin-top:8px;line-height:1.7"></div>
           </div>
         </section>
 
@@ -143,9 +145,9 @@
           </div>
         </section>
 
-        <section class="panel span12">
-          <div class="head"><h2>重点账号（落地到人）</h2><span class="n" id="pa-n"></span>
-            <span class="right">从命中内容汇总到账号 · 可点击看画像/原帖/去研判</span></div>
+        <section class="panel span12" id="pa-panel">
+          <div class="head"><h2>重点账号（待研判 · 落地到人）</h2><span class="n" id="pa-n"></span>
+            <span class="right">人工研判完成后自动移出本栏 → 进入研判台「已核预警」</span></div>
           <div class="body" style="overflow-x:auto">
             <table class="t">
               <thead><tr><th style="width:116px">账号</th><th style="width:70px">判定</th><th style="width:80px">人工研判</th>
@@ -153,7 +155,8 @@
                 <th>命中内容（节选）</th><th style="width:120px">入口</th></tr></thead>
               <tbody id="pa-rows"></tbody>
             </table>
-            <div class="mini" style="margin-top:6px">判定 = 模型命中（精确率约 50%），仅「人工研判=已确认」才是人工结论；完整名单在研判台人工复核，报告同步写入账号与画像。不提供真实身份还原。</div>
+            <div class="mini" id="pa-resolved" style="margin-top:6px;line-height:1.65"></div>
+            <div class="mini" style="margin-top:4px;line-height:1.65">口径：本栏只展示<strong>待人工研判</strong>的重点账号；点「去研判」直接定位到研判台对应账号，确认或排除后该账号立即移出本栏并进入研判台「已核预警」，总览、画像与报告同步更新。判定＝模型命中（精确率约 50%），仅「已确认」才是人工结论；不还原真实身份。</div>
           </div>
         </section>
       </div>
@@ -283,32 +286,40 @@ const alertHtml = [
 document.getElementById("al-n").textContent = `${talerts.length + alerts.length} 条`;
 document.getElementById("alerts").innerHTML = alertHtml.join("") || `<div class="mut">暂无预警</div>`;
 
-// 趋势
+// 趋势：近24h三平台按发帖时间逐小时条数
 const pts = trend.points || [];
-document.getElementById("tr-note").textContent = trend.ready ? `${trend.from} → ${trend.to}` : "不足两次同范围快照";
+const trNote = document.getElementById("tr-note");
+trNote.textContent = trend.ready ? `近24h ${trend.total} 条 · 峰值 ${(trend.peak && trend.peak.ts) ? trend.peak.ts : "—"}` : "暂无近24h数据";
+const tc = trend.counts || {};
 document.getElementById("tr-list").innerHTML = trend.ready
-  ? `总量 ${trend.total_delta >= 0 ? "+" : ""}${trend.total_delta} · 覆盖 ${trend.coverage} 个话题` +
-    (trend.risers || []).slice(0, 3).map(r => ` · ${r.tid} +${r.delta}`).join("")
-  : "趋势需要同一批帖子的小时级快照，当前只在积累，不画假曲线。";
+  ? `近 24 小时合计 <b>${trend.total}</b> 条：虎扑 ${tc.hupu ?? 0} / 微博 ${tc.weibo ?? 0} / 贴吧 ${tc.tieba ?? 0}` +
+    (trend.peak ? ` · 峰值在 ${trend.peak.ts}（${trend.peak.total} 条）` : "") +
+    (trend.prev_total ? ` · 前 24 小时 ${trend.prev_total} 条（${trend.total >= trend.prev_total ? "+" : ""}${(trend.total - trend.prev_total).toLocaleString()}）` : "")
+  : "近 24 小时没有按发帖时间落入窗口的内容。";
 const el = document.getElementById("trend");
-if (el && pts.length > 1) {
+if (el && pts.length && trend.ready) {
   const ch = echarts.init(el);
   ch.setOption({
-    grid: { left: 34, right: 8, top: 12, bottom: 22 },
-    xAxis: { type: "category", data: pts.map(p => p.ts.slice(11, 16)),
-      axisLine: { lineStyle: { color: "#1d2634" } }, axisLabel: { color: "#66788f", fontSize: 10 },
-      axisTick: { show: false } },
-    yAxis: { type: "value", splitLine: { lineStyle: { color: "#131b26" } },
-      axisLabel: { color: "#66788f", fontSize: 10 } },
+    color: ["#4cc2ff", "#f5b544", "#35c98a"],
     tooltip: { trigger: "axis", backgroundColor: "#121924", borderColor: "#2a3648",
-      textStyle: { color: "#e8eef7", fontSize: 11 } },
-    series: [{ type: "line", data: pts.map(p => p.total), smooth: true, symbol: "circle", symbolSize: 4,
-      lineStyle: { color: "#4cc2ff", width: 2 }, itemStyle: { color: "#4cc2ff" },
-      areaStyle: { color: "rgba(76,194,255,.10)" } }]
+      textStyle: { color: "#e8eef7", fontSize: 11 },
+      formatter: arr => { const p = pts[arr[0].dataIndex];
+        return `${p.ts}<br>虎扑 ${p.hupu} · 微博 ${p.weibo} · 贴吧 ${p.tieba}<br><b>合计 ${p.total} 条/小时</b>`; } },
+    legend: { top: 0, right: 8, textStyle: { color: "#aebdd0", fontSize: 10 }, itemWidth: 10, itemHeight: 8 },
+    grid: { left: 42, right: 12, top: 30, bottom: 24 },
+    xAxis: { type: "category", data: pts.map(p => p.ts.slice(6, 11)),
+      axisLine: { lineStyle: { color: "#1d2634" } }, axisLabel: { color: "#8c9db3", fontSize: 10, interval: 2 }, axisTick: { show: false } },
+    yAxis: { type: "value", name: "条/小时", nameTextStyle: { color: "#66788f", fontSize: 10 },
+      splitLine: { lineStyle: { color: "#131b26" } }, axisLabel: { color: "#8c9db3", fontSize: 10 } },
+    series: [
+      { name: "虎扑", type: "bar", stack: "total", data: pts.map(p => p.hupu), barMaxWidth: 12 },
+      { name: "微博", type: "bar", stack: "total", data: pts.map(p => p.weibo), barMaxWidth: 12 },
+      { name: "贴吧", type: "bar", stack: "total", data: pts.map(p => p.tieba), barMaxWidth: 12 },
+    ],
   });
   window.addEventListener("resize", () => ch.resize());
 } else if (el) {
-  el.innerHTML = '<div class="mut" style="padding:28px 0">暂无足够快照</div>';
+  el.innerHTML = '<div class="mut" style="padding:28px 0">暂无近 24 小时发帖数据</div>';
 }
 
 // 指数
@@ -323,27 +334,32 @@ const idx = [
 document.getElementById("idx").innerHTML = idx.map(([n, l]) =>
   `<div class="c"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
 
-// 走向预测（Logistic）
+// 走向预测（Logistic）：预测对象=话题累计回复数；列的是点预测 + 区间
 const FC = D.forecast || {};
 const fcNote = document.getElementById("fc-note");
 if (fcNote) {
   const bt = FC.backtest;
   fcNote.textContent = !FC.ready ? "暂无可拟合话题"
     : (bt && bt.points
-      ? `${(FC.topics || []).length} 个话题 · 回测 MAPE ${bt.mape}% · 区间覆盖 ${bt.coverage_pct}%`
+      ? `${(FC.topics || []).length} 个话题 · 回测 MAPE ${bt.mape}% · 区间覆盖 ${bt.coverage_pi_pct ?? bt.coverage_pct}%`
       : `${(FC.topics || []).length} 个话题 · 未回测`);
 }
 const fcRows = document.getElementById("fc-rows");
+const fcList = (FC.topics || []).slice().sort((a, b) => (b.observed_last || 0) - (a.observed_last || 0)).slice(0, 10);
 if (fcRows) {
-  fcRows.innerHTML = (FC.topics || []).map(x => `<tr>
-    <td class="ell" title="${(x.title || "").replace(/"/g, "")}">${(x.title || "").slice(0, 40)}</td>
+  const fmtInt = x => x && x.point != null ? `<b>${x.point}</b> <span class="mut">[${x.lo}, ${x.hi}]</span>` : "—";
+  fcRows.innerHTML = fcList.map(x => `<tr>
+    <td class="ell" title="${(x.title || "").replace(/"/g, "")}">${(x.title || "").slice(0, 42)}</td>
     <td class="num">${x.observed_last}</td>
     <td class="num mut">${x.points}</td>
-    <td class="num">${x.p6h.point} <span class="mut">[${x.p6h.lo}, ${x.p6h.hi}]</span></td>
-    <td class="num">${x.p24h.point} <span class="mut">[${x.p24h.lo}, ${x.p24h.hi}]</span></td>
+    <td class="num">${fmtInt(x.p6h)}</td>
+    <td class="num">${fmtInt(x.p24h)}</td>
     <td class="num mut">${x.rmse}</td>
   </tr>`).join("") || '<tr><td colspan="6" class="mut">暂无可拟合话题（需 ≥4 个小时观测点）</td></tr>';
-  document.getElementById("fc-foot").textContent = (FC.method ? FC.method + " · " : "") + (FC.note || "");
+  const more = (FC.topics || []).length > 10 ? `；按当前累计回复排序仅展示前 10 个，共 ${(FC.topics || []).length} 个` : "";
+  document.getElementById("fc-foot").textContent =
+    `读法：当前累计回复＝已观测到的最后值；+6h/+24h 列为点预测 [下限, 上限]，预测的是该话题未来累计回复数（不是新增量）；观测点<4 不预测${more}。` +
+    (FC.method ? " 方法：" + FC.method + "。" : "") + (FC.note ? " " + FC.note.replace(/。$/, "") + "。" : "");
 }
 
 // 网络
@@ -362,39 +378,44 @@ document.getElementById("events").innerHTML = events.length ? events.map(e => {
     <span class="p">微博 ${w.hits || 0}/${w.candidates || 0}</span></div>`;
 }).join("") : '<div class="mut">暂无对照数据</div>';
 
-// 重点账号（落地到人）
+// 重点账号（待研判；人工研判后移出本栏，进入研判台已核预警）
 const PA = D.problem_accounts || {};
 const accounts = PA.accounts || [];
-const RVD = D.reviews || {};
-function rvChip(uid) {
-  const d = (RVD[uid] || {}).decision || "pending";
-  return d === "confirmed" ? '<span class="tag r2">已确认</span>'
-       : d === "rejected" ? '<span class="tag ok">已排除</span>'
-       : '<span class="tag wait">待研判</span>';
-}
-document.getElementById("pa-n").textContent = accounts.length
-  ? `${accounts.length} 个账号 · 高危 ${(PA.summary || {}).high || 0} · 已确认 ${(PA.summary || {}).confirmed || 0} / 已排除 ${(PA.summary || {}).rejected || 0} / 待研判 ${(PA.summary || {}).pending || 0}`
-  : "暂无";
-document.getElementById("pa-rows").innerHTML = accounts.slice(0, 12).map(a => {
+const resolved = PA.resolved || [];
+const PAS = PA.summary || {};
+document.getElementById("pa-n").textContent = `${accounts.length} 个待研判 · 已研判 ${resolved.length}（已确认 ${PAS.confirmed || 0} / 已排除 ${PAS.rejected || 0}）`;
+document.getElementById("pa-rows").innerHTML = accounts.slice(0, 20).map(a => {
   const labels = Object.entries(a.labels || {}).map(([k, v]) => `<span class="tag">${k}×${v}</span>`).join(" ") || '<span class="mut">—</span>';
+  const uid = encodeURIComponent(a.uid);
+  const graphUrl = `/graph.html?uid=${uid}&focus=1`;
+  const threadUrl = a.focus_url || (a.tid ? `/thread.html?tid=${a.tid}&focus=${encodeURIComponent(a.focus_id || "")}` : (a.thread_url || "/home.html"));
   return `<tr>
-    <td><a href="${a.graph_url}" target="_blank" title="打开账号画像"><b>${a.name}</b></a><div class="mut" style="font-size:10.5px">UID ${a.uid}</div></td>
+    <td><a href="${graphUrl}" target="_blank" title="打开账号画像"><b>${a.name}</b></a><div class="mut" style="font-size:10.5px">UID ${a.uid}</div></td>
     <td><span class="chip lv-${a.risk_level === "高危" ? "高" : a.risk_level === "中危" ? "中" : "低"}">${a.risk_level}</span></td>
-    <td>${rvChip(a.uid)}</td>
+    <td><span class="tag wait">待研判</span></td>
     <td class="num cri">${Number(a.max_cri || 0).toFixed(1)}</td>
     <td>${labels}</td>
     <td class="mut">${a.ip || "—"}</td>
     <td class="txt" style="font-size:11.5px">${(a.sample || "").slice(0, 54)}${(a.sample || "").length > 54 ? "…" : ""}</td>
     <td style="font-size:11px;white-space:nowrap">
-      <a href="${a.graph_url}" target="_blank" style="color:var(--cyan)">画像</a>
-      ${a.thread_url ? ` · <a href="${a.thread_url}" target="_blank" rel="noopener" style="color:var(--cyan)">原帖</a>` : ""}
-      · <a href="/analysis.html" style="color:var(--cyan)">去研判</a>
+      <a href="${graphUrl}" target="_blank" style="color:var(--cyan)">画像</a>
+      · <a href="${threadUrl}" target="_blank" rel="noopener" style="color:var(--cyan)" title="站内高亮目标回复">原帖定位</a>
+      · <a href="/analysis.html?uid=${uid}#rv-${uid}" style="color:var(--cyan)">去研判</a>
     </td>
   </tr>`;
-}).join("") || '<tr><td colspan="8" class="mut">暂无账号数据</td></tr>';
-
+}).join("") || '<tr><td colspan="8" class="mut">当前没有待研判的重点账号；新命中会随巡检自动进入，已研判账号在研判台「已核预警」查看。</td></tr>';
+document.getElementById("pa-resolved").innerHTML = resolved.length
+  ? `<span class="mut">已研判 ${resolved.length} 个（不再占用待研判栏）：</span>` + resolved.slice(0, 12).map(a => {
+      const u = encodeURIComponent(a.uid);
+      const d = a.decision === "confirmed" ? '<span class="tag r2">已确认</span>' : '<span class="tag ok">已排除</span>';
+      return `<a href="/analysis.html?uid=${u}#rv-${u}" style="color:var(--cyan)">${a.name}</a> ${d}`;
+    }).join("　")
+  : "";
 // 后台自动巡检状态轮询：有新一批数据完成时提示刷新
 const autoAt = AS.last_finish || "";
+if (location.hash === "#pa-panel") {
+  setTimeout(() => { const box = document.getElementById("pa-panel"); if (box) { try { box.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} box.style.outline = "1px solid var(--cyan)"; setTimeout(() => { box.style.outline = ""; }, 2600); } }, 500);
+}
 if (location.protocol !== "file:") {
   setInterval(async () => {
     try {

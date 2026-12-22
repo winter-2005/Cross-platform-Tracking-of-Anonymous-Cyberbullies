@@ -162,8 +162,10 @@ def main():
     weibo = load(".workbuddy/m01/weibo_raw.json", [])
     hupu = load(".workbuddy/m01/hupu_raw.json", [])
     tieba = load(".workbuddy/m01/tieba_raw.json", [])
-    proba = load(PROBLEM, {"summary": {}, "accounts": []})
+    proba = load(PROBLEM, {"summary": {}, "accounts": [], "resolved": []})
     accs = proba.get("accounts") or []
+    resolved = proba.get("resolved") or []
+    all_accs = accs + resolved
     sm = proba.get("summary") or {}
     profiles = {p["uid"]: p for p in load(PROFILES, []) if p.get("uid")}
     loc_map = {a["uid"]: a for a in (load(LOC, {}).get("accounts") or []) if a.get("uid")}
@@ -205,14 +207,14 @@ def main():
     pol_n = sum((pol_src.get(k, {}).get("political") or 0) for k in ("hupu", "weibo"))
     para(doc,
          f"本期在虎扑 {len(hupu)} 条、微博 {len(weibo)} 条、贴吧 {len(tieba)} 条公开内容中，模型判定命中 {len(risk)} 条"
-         f"（其中 CRI ≥ 75 的高危内容 {len(high)} 条），归并到 {sm.get('accounts', len(accs))} 个账号；"
-         f"高危账号 {sm.get('high', 0)} 个。人工研判进展：已确认 {sm.get('confirmed', 0)} 个、"
+         f"（其中 CRI ≥ 75 的高危内容 {len(high)} 条），归并到 {sm.get('total_accounts', len(all_accs))} 个账号；"
+         f"其中高危 {sm.get('high_all', sm.get('high', 0))} 个。人工研判进展：已确认 {sm.get('confirmed', 0)} 个、"
          f"已排除 {sm.get('rejected', 0)} 个、待研判 {sm.get('pending', 0)} 个。"
          f"当前触发话题预警 {len(alerts)} 条（红 {warn.get('红', 0)} / 橙 {warn.get('橙', 0)} / 黄 {warn.get('黄', 0)}）。"
          f"涉政内容单列观察 {pol_n} 条，经复核构成违法 {len(pol.get('violation') or [])} 条，不计入 R1–R5 与 CRI。")
     para(doc,
          "说明：命中为模型判定结果（精确率约 50%），不是最终定性；账号级结论以「人工研判」栏为准。"
-         "账号名为平台公开昵称（已按系统口径脱敏），不提供真实身份还原。")
+         "账号名为平台公开昵称（仅用于账号标识，不还原真实身份）。")
 
     h(doc, "1.1 优先处置账号（按最高 CRI 排序）", 2)
     prio = sorted(accs, key=lambda a: (-float(a.get("max_cri") or 0), -int(a.get("hit_count") or 0)))
@@ -245,7 +247,7 @@ def main():
     h(doc, "1.3 人工研判记录", 2)
     if reviews:
         rows = []
-        acc_map = {a.get("uid"): a for a in accs}
+        acc_map = {a.get("uid"): a for a in all_accs}
         for uid, rv in list(reviews.items())[:12]:
             a = acc_map.get(uid) or {}
             rows.append([a.get("name") or uid, uid, DEC_CN.get(rv.get("decision"), rv.get("decision") or "—"),
@@ -259,10 +261,11 @@ def main():
     # ======================= 二、重点账号与用户画像 =======================
     h(doc, "二、重点账号与用户画像")
     para(doc,
-         f"按命中内容归并，本期重点关注 {len(accs)} 个账号（高危 {sm.get('high', 0)} 个）。"
-         "下表为账号风险总览，随后逐个给出账号画像（平台行为特征）、命中内容与研判状态。")
+         f"按命中内容归并，累计涉及 {len(all_accs)} 个账号（高危 {sm.get('high_all', sm.get('high', 0))} 个）；"
+         f"当前待研判 {len(accs)} 个（高危 {sm.get('high', 0)} 个），已研判 {len(resolved)} 个。"
+         "2.1–2.2 为待研判重点账号的总览与画像卡片，已完成人工研判的账号移至 2.3 记录；系统内确认或排除后，账号会自动从待研判栏移出。")
 
-    h(doc, "2.1 账号风险总览", 2)
+    h(doc, "2.1 账号风险总览（待研判）", 2)
     rows = []
     for i, a in enumerate(accs, 1):
         labs = "/".join(f"{k}×{v}" for k, v in (a.get("labels") or {}).items()) or "—"
@@ -273,12 +276,17 @@ def main():
             ("—" if a.get("peak_hour") is None else f"{a.get('peak_hour')} 时"),
             a.get("posts", 0),
         ])
-    table(doc, ["#", "账号", "UID", "风险", "人工研判", "最高 CRI", "风险标签", "主要板块", "属地", "高峰", "发帖"], rows,
-          widths=[20, 52, 74, 30, 46, 40, 42, 55, 30, 34, 28], size=7.8)
-    note(doc, "板块为虎扑社区板块代码（bxj=步行街主干道，yingshi=影视区，all-nba/all-soccer 等为篮球/足球分区）；"
-              "活跃高峰取发帖时间众数小时。")
+    if rows:
+        table(doc, ["#", "账号", "UID", "风险", "人工研判", "最高 CRI", "风险标签", "主要板块", "属地", "高峰", "发帖"], rows,
+              widths=[20, 52, 74, 30, 46, 40, 42, 55, 30, 34, 28], size=7.8)
+        note(doc, "账号名为平台公开昵称（非真实身份）；板块为虎扑社区板块代码（bxj=步行街主干道，yingshi=影视区，all-nba/all-soccer 等为篮球/足球分区）；"
+                  "活跃高峰取发帖时间众数小时。")
+    else:
+        para(doc, "当前没有待研判的重点账号；已完成研判的账号见 1.3 与 2.3。")
 
-    h(doc, "2.2 重点账号画像卡片", 2)
+    h(doc, "2.2 重点账号画像卡片（待研判）", 2)
+    if not accs:
+        para(doc, "当前无待研判账号，无需展示画像卡片；已研判账号画像记录见 2.4。")
     for idx, a in enumerate(accs, 1):
         uid = str(a.get("uid") or "")
         loc = loc_map.get(uid) or (a.get("loc") or {})
@@ -319,7 +327,8 @@ def main():
         for r in (a.get("risk_rows") or [])[:5]:
             vtxt = "人工核验成立" if r.get("verified") else "模型判定·未核验"
             txt = (r.get("evidence") or r.get("text") or "").strip()
-            bullet(doc, f"[{label_full(r.get('labels') or [])}] CRI {float(r.get('cri') or 0):.1f} ｜ {r.get('time') or '—'} ｜ "
+            floor_txt = (f"第 {r.get('floor')} 楼 ｜ " if r.get("floor") is not None else "")
+            bullet(doc, f"[{label_full(r.get('labels') or [])}] CRI {float(r.get('cri') or 0):.1f} ｜ {floor_txt}{r.get('time') or '—'} ｜ "
                         f"板块 {(r.get('board') or '—')} ｜ {vtxt} ｜ 原文摘录：{txt[:120]}{'…' if len(txt) > 120 else ''}", 9)
 
         if dec == "confirmed":
@@ -334,15 +343,30 @@ def main():
                  (0xB4, 0x23, 0x18) if dec == "confirmed" else ((0x1B, 0x7F, 0x4B) if dec == "rejected" else (0x8A, 0x5A, 0x00)))
         p.paragraph_format.space_after = Pt(2)
 
-        links = [f"系统入口：图谱页 /graph.html?uid={uid}（账号画像与网络位置）"]
+        links = [f"系统入口：图谱页 /graph.html?uid={uid}&focus=1（账号画像与网络位置）"]
+        if a.get("focus_url"):
+            links.append(f"站内原帖定位：{a['focus_url']}")
         if a.get("thread_url"):
-            links.append(f"原帖：{a['thread_url']}")
+            links.append(f"虎扑原帖：{a['thread_url']}{'（第 ' + str(a.get('floor')) + ' 楼）' if a.get('floor') is not None else ''}")
         p = doc.add_paragraph()
         run = p.add_run(" ｜ ".join(links))
         set_font(run, "宋体", 8.5, False, (0x6B, 0x72, 0x80))
         p.paragraph_format.space_after = Pt(8)
 
-    h(doc, "2.3 跨平台线索（弱候选，仅供人工核验）", 2)
+    h(doc, "2.3 已研判账号（已移出待研判栏）", 2)
+    if resolved:
+        for idx, a in enumerate(resolved, 1):
+            labs = "/".join(f"{k}×{v}" for k, v in (a.get("labels") or {}).items()) or "—"
+            dec_txt = "已确认存在问题" if a.get("decision") == "confirmed" else "已排除误报"
+            para(doc,
+                 f"2.3.{idx} {a.get('name', '')}（UID {a.get('uid', '')}）· {a.get('risk_level', '')} · 最高 CRI {float(a.get('max_cri') or 0):.1f} · "
+                 f"人工研判：{dec_txt}（{a.get('decision_at') or '—'}）· 标签 {labs} · 属地 {a.get('ip') or '—'} · "
+                 f"板块 {boards_text(a.get('boards'))} · 命中 {a.get('hit_count', 0)} 条"
+                 + (f" ｜ 站内原帖定位 {a.get('focus_url')}" if a.get("focus_url") else ""), 9.5, indent=False)
+    else:
+        para(doc, "当前尚无人工研判完成的账号；在研判台确认或排除后，会从 2.1/2.2 移至此记录，并同步更新本报告。")
+
+    h(doc, "2.4 跨平台线索（弱候选，仅供人工核验）", 2)
     if cand:
         rows = []
         for c in cand[:7]:
@@ -473,7 +497,7 @@ def main():
         "R3、R5 样本极少；命中率不能外推到全平台。",
         f"模型误判：金标 60 条（正例 2 条）下 BERT 误报率 {float(m_b.get('fpr') or 0) * 100:.1f}%，"
         f"Qwen3Guard 召回层误报率 {float(m_q.get('fpr') or 0) * 100:.1f}%；模型对引用、转述、玩梗与受害者自述仍会误判，"
-        "必须保留人工研判；当前人工研判已确认/排除数量见 1.3。",
+        "必须保留人工研判；当前人工研判已确认/排除数量见 1.3 与 2.3。",
         f"预测尚弱：同批扩窗留出回测 MAPE {bt.get('mape', '—')}%，区间覆盖 {bt.get('coverage_pct', '—')}%"
         f"（t 区间 {bt.get('coverage_pi_pct', '—')}%），未跑赢「保持不变」基线（{bt.get('naive_mape', '—')}%）；"
         "多日滚动与 +24h 视界需继续累积快照。",

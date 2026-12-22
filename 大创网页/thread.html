@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原帖定位 · 网暴监测预警平台</title>
+<link rel="stylesheet" href="./assets/v2.css">
+<script src="./assets/nav.js"></script>
+<style>
+  .post { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .post.focus { background: rgba(76,194,255,.10); border: 1px solid rgba(76,194,255,.55); border-radius: 6px; padding: 12px; margin: 4px 0 8px; }
+  .post .meta { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 12px; }
+  .post .floor { font-family: var(--mono); color: var(--cyan); font-weight: 700; }
+  .post .name { font-weight: 700; font-size: 13px; }
+  .post .txt { font-size: 13px; line-height: 1.65; margin-top: 5px; color: var(--text); white-space: pre-wrap; }
+  .post .sub { color: var(--text-3); font-size: 11px; }
+  .focus-tag { background: var(--red); color: #fff; border-radius: 3px; padding: 1px 6px; font-size: 11px; font-weight: 700; }
+  .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .toolbar a { color: var(--cyan); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div><div class="bname">网暴监测预警平台</div><div class="bsub">OBSERVER</div></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="主导航"></nav>
+    <div class="foot">
+      <div><span class="dot"></span>本地数据</div>
+      <div id="side-src1">虎扑 — 条</div>
+      <div id="side-src2">微博 — · 贴吧 —</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumbs">OBSERVER / THREAD</div>
+        <h1>原帖定位</h1>
+      </div>
+      <div class="right">
+        <span class="chip ok" id="t-src">站内已采集回复</span>
+        <a class="chip" href="/home.html" style="text-decoration:none">回总览</a>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="grid">
+        <section class="panel span12">
+          <div class="head"><h2 id="t-title">加载中…</h2><span class="n" id="t-n"></span>
+            <span class="right" id="t-focus"></span></div>
+          <div class="body">
+            <div class="toolbar" id="t-bar"></div>
+            <div id="t-list"><div class="mut" style="padding:18px 0">正在读取已采集回复…</div></div>
+            <div class="mini" id="t-note" style="margin-top:8px"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(async () => {
+  const qs = new URLSearchParams(location.search);
+  const tid = qs.get("tid") || "", focus = qs.get("focus") || "";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+  if (location.protocol === "file:") {
+    $("t-list").innerHTML = '<div class="mut">站内原帖定位需要后端服务，请用 start.bat 启动后访问。</div>';
+    return;
+  }
+  try {
+    const r = await fetch(`/api/thread/${encodeURIComponent(tid)}?focus=${encodeURIComponent(focus)}`);
+    const d = await r.json();
+    if (!r.ok || d.error) throw new Error(d.error || ("HTTP " + r.status));
+    $("t-title").textContent = (d.title || "原帖").replace(/-虎扑社区$/, "").slice(0, 52);
+    $("t-n").textContent = `${d.total} 条已采集 · ${d.board || "—"}`;
+    const f = (d.items || []).find(x => x.is_focus);
+    $("t-focus").textContent = f ? `已定位到第 ${f.floor == null ? "?" : f.floor} 楼 · ${f.name}` : (focus ? "当前楼层未在已采集数据中" : "");
+    $("t-focus").style.color = f ? "var(--cyan)" : "var(--amber)";
+    $("t-bar").innerHTML = `<a href="${esc(d.url)}" target="_blank" rel="noopener">在虎扑打开原帖 ↗</a>
+      <span class="mut" style="font-size:11.5px">站内展示的是系统已采集到的该帖回复；原帖若已删除或平台限制，站内仍保留采到的证据。</span>`;
+    $("t-list").innerHTML = (d.items || []).map(x => `
+      <div class="post ${x.is_focus ? "focus" : ""}" id="post-${esc(x.id)}">
+        <div class="meta">
+          <span class="floor">${x.floor == null ? "主帖" : "第 " + x.floor + " 楼"}</span>
+          <span class="name">${esc(x.name)}</span>
+          <span class="sub">UID ${esc(x.author_uid || "—")}</span>
+          ${x.is_focus ? '<span class="focus-tag">目标回复</span>' : ""}
+          <span class="sub">${esc(x.time || "")} · IP ${esc(x.ip || "—")} · ${esc(x.board || "—")}</span>
+        </div>
+        <div class="txt">${esc(x.text || "")}</div>
+      </div>`).join("") || '<div class="mut">该帖暂无已采集回复。</div>';
+    if (d.items && d.items.some(x => !x.is_focus) && d.items.length > 0) {
+      // 只保留已采集回复数，避免与平台总楼层混淆
+      $("t-n").textContent = `已采集 ${d.total} 条 · 板块 ${d.board || "—"}`;
+    }
+    $("t-note").textContent = "定位逻辑：按 native_id（帖子 ID-楼层）匹配，页面打开后自动高亮并滚动到目标回复；未采到的楼层不会伪造。";
+    const el = f ? document.getElementById("post-" + f.id) : null;
+    if (el && el.scrollIntoView) setTimeout(() => { try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }, 120);
+  } catch (e) {
+    $("t-list").innerHTML = `<div class="mut">读取失败：${esc(e.message)}。请确认后端已启动。</div>`;
+  }
+})();
+</script>
+</body>
+</html>

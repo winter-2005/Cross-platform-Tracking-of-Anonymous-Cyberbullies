@@ -94,18 +94,19 @@
           </div>
         </section>
 
-        <section class="panel span12">
-          <div class="head"><h2>预警与待核（人工研判）</h2><span class="n">点按钮给出研判结论</span>
-            <span class="right" id="rv-stat">确认存在网暴 / 排除误报 → 同步重点账号</span></div>
+        <section class="panel span12" id="review-panel">
+          <div class="head"><h2>预警与待核（人工研判）</h2><span class="n">模型给线索 · 人给结论</span>
+            <span class="right" id="rv-stat">确认存在网暴 / 排除误报 → 自动移入已核预警</span></div>
           <div class="body">
+            <div class="mini" style="margin-bottom:8px;line-height:1.7">待研判与首页「重点账号（待研判）」是同一批账号；在这里确认或排除后，该账号立即移出待研判栏、进入右侧「已核预警」，同时写入人工研判文件并重算总览重点账号、账号画像与研判报告。</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px" class="dual">
               <div>
-                <div class="mini" style="margin-bottom:6px">已核预警 <span id="al-n"></span></div>
-                <div id="alerts"></div>
+                <div class="mini" style="margin-bottom:6px">待研判（重点账号） <span id="qu-n"></span></div>
+                <div id="queue"></div>
               </div>
               <div>
-                <div class="mini" style="margin-bottom:6px">待核队列 <span id="qu-n"></span></div>
-                <div id="queue"></div>
+                <div class="mini" style="margin-bottom:6px">已核预警（已确认 / 已排除） <span id="al-n"></span></div>
+                <div id="alerts"></div>
               </div>
             </div>
           </div>
@@ -204,7 +205,7 @@
         </section>
 
         <section class="panel span8">
-          <div class="head"><h2>账号共现网络</h2><span class="n">权重前 60 · 点击节点看画像</span>
+          <div class="head"><h2>账号共现网络</h2><span class="n">60 节点（含重点账号）· 点击节点看画像</span>
             <span class="right">单平台（虎扑）· 同帖发言</span></div>
           <div class="body">
             <div id="graph"></div>
@@ -218,7 +219,7 @@
             <p><b>风险分</b> CRI = 100 × SI × (0.6 + 0.4 × KD)：SI 由类别与强度决定，KD 由同帖回复热度归一；没有传播数据的条目 KD=0。</p>
             <p><b>判定链</b> 本地 Qwen3Guard-0.6B 只负责“值不值得看”，不判类别；类别由 LLM 两阶段判定，<b>精确率约 50%</b>。“已核”= 人工确认成立，“待核”= 模型判定尚未确认。</p>
             <p><b>图谱</b> 单平台账号共现，边 = 同帖发言，不能据此推断跨平台同一人。</p>
-            <p><b>合规</b> 仅用于研究与演示，不针对具体个人；账号名已脱敏（用户 + 尾号），只保留结构与统计特征。</p>
+            <p><b>合规</b> 仅用于研究与演示；账号名使用平台公开昵称，不还原真实身份，只保留公开线索与统计特征。</p>
           </div>
         </section>
       </div>
@@ -356,60 +357,98 @@ file?.addEventListener('change',async()=>{
   }catch(e){ res.innerHTML='<div class="txt">后端未连接：请先运行 <code>start.bat</code>（或 python start.py），再刷新本页。</div>'; }
 });
 
-// 预警与待核（人工研判：确认 / 排除 / 撤销）
-const AL={红:'lv-高',橙:'lv-中',黄:'lv-低'};
+// 预警与待核（人工研判：确认 / 排除 / 撤销；待研判与已核预警同源）
+let PA = D.problem_accounts || {};
 const REV = Object.assign({}, D.reviews || {});
 const rvStat = document.getElementById('rv-stat');
-function rvState(uid){ return (REV[uid] || {}).decision || 'pending'; }
-function rvBtns(uid){
-  const st = rvState(uid);
-  if (st === 'confirmed') return `<span class="tag r2">已确认·有问题</span> <button class="ops-btn ghost" style="padding:2px 8px;font-size:11px" data-rv="reset" data-uid="${uid}">撤销</button>`;
-  if (st === 'rejected') return `<span class="tag ok">已排除·误报</span> <button class="ops-btn ghost" style="padding:2px 8px;font-size:11px" data-rv="reset" data-uid="${uid}">撤销</button>`;
-  return `<button class="ops-btn" style="padding:2px 8px;font-size:11px" data-rv="confirm" data-uid="${uid}">确认有问题</button>
-          <button class="ops-btn ghost" style="padding:2px 8px;font-size:11px" data-rv="reject" data-uid="${uid}">排除误报</button>`;
+const LV = { "高危": "lv-高", "中危": "lv-中", "关注": "lv-低" };
+function rvBtns(a){
+  const st = a.decision || 'pending';
+  if (st === 'confirmed') return `<span class="tag r2">已确认·有问题</span> <button class="ops-btn ghost" style="padding:2px 8px;font-size:11px" data-rv="reset" data-uid="${a.uid}">撤销（回到待研判）</button>`;
+  if (st === 'rejected') return `<span class="tag ok">已排除·误报</span> <button class="ops-btn ghost" style="padding:2px 8px;font-size:11px" data-rv="reset" data-uid="${a.uid}">撤销（回到待研判）</button>`;
+  return `<button class="ops-btn" style="padding:2px 8px;font-size:11px" data-rv="confirm" data-uid="${a.uid}">确认有问题</button>
+          <button class="ops-btn ghost" style="padding:2px 8px;font-size:11px" data-rv="reject" data-uid="${a.uid}">排除误报</button>`;
 }
 function renderReviewLists(){
-  const al = D.alerts || [], qu = D.queue || [];
-  const cnt = d => d === 'confirmed' ? '已确认' : d === 'rejected' ? '已排除' : '待研判';
-  document.getElementById('al-n').textContent = `(${al.length} · 已确认 ${al.filter(x=>rvState(x.uid)==='confirmed').length} / 已排除 ${al.filter(x=>rvState(x.uid)==='rejected').length})`;
-  document.getElementById('qu-n').textContent = `(${qu.length} · 已确认 ${qu.filter(x=>rvState(x.uid)==='confirmed').length} / 已排除 ${qu.filter(x=>rvState(x.uid)==='rejected').length})`;
-  const block = (x, kind) => `
-    <div style="padding:8px 0;border-bottom:1px solid var(--line)">
+  const pending = PA.accounts || [], resolved = PA.resolved || [];
+  const sm = PA.summary || {};
+  document.getElementById('qu-n').textContent = `(${pending.length} 个 · 高危 ${sm.high || 0})`;
+  document.getElementById('al-n').textContent = `(${resolved.length} 个 · 已确认 ${sm.confirmed || 0} / 已排除 ${sm.rejected || 0})`;
+  const block = (a, kind) => {
+    const uid = encodeURIComponent(a.uid), rawUid = a.uid;
+    const labs = Object.entries(a.labels || {}).map(([k, v]) => `<span class="tag">${k}×${v}</span>`).join(" ") || '<span class="mut">—</span>';
+    const dec = a.decision === 'confirmed' ? '<span class="tag r2">已确认</span>' : a.decision === 'rejected' ? '<span class="tag ok">已排除</span>' : '<span class="tag wait">待研判</span>';
+    const focus = a.focus_url || (a.tid ? `/thread.html?tid=${a.tid}&focus=${encodeURIComponent(a.focus_id || "")}` : (a.thread_url || ""));
+    return `<div class="rv-item" id="rv-${rawUid}" style="padding:9px 0;border-bottom:1px solid var(--line)">
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-        <span class="chip ${kind==='alert' ? (AL[x.level]||'lv-低') : 'lv-中'}">${kind==='alert' ? x.level : '待核'}</span>
-        <b style="font-size:12.5px">${x.name}</b>
-        <span class="txt" style="font-size:11.5px"> · ${kind==='alert' ? `命中${x.hit_count}` : `${x.count} 条`} · 最高 ${x.max_cri}</span>
-        <span class="mut" style="font-size:11px">UID ${x.uid}</span>
-        <span class="tag ${rvState(x.uid)==='confirmed'?'r2':rvState(x.uid)==='rejected'?'ok':'wait'}" style="margin-left:auto">${cnt(rvState(x.uid))}</span>
+        <span class="chip ${LV[a.risk_level] || 'lv-中'}">${a.risk_level || '待核'}</span>
+        <b style="font-size:13px">${a.name || ('用户' + String(rawUid).slice(-4))}</b>
+        <span class="mut" style="font-size:10.5px">UID ${rawUid}</span>
+        <span class="txt" style="font-size:11.5px"> · 最高 CRI ${Number(a.max_cri || 0).toFixed(1)} · 命中 ${a.hit_count || 0} 条</span>
+        <span style="margin-left:auto">${dec}</span>
       </div>
-      <div class="txt" style="font-size:11.5px;margin:4px 0">${(x.sample||'').slice(0,60)}…</div>
+      <div style="margin:4px 0">${labs} <span class="mut" style="font-size:11px"> · 属地 ${a.ip || '—'} · 板块 ${Object.entries(a.boards || {}).map(([k,v])=>k+'×'+v).join('、') || '—'}</span></div>
+      <div class="txt" style="font-size:11.5px;margin:3px 0">${(a.thread_title || '').slice(0, 34)}${a.floor != null ? ' · 第 ' + a.floor + ' 楼' : ''}：${(a.sample || '').slice(0, 70)}…</div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-        ${rvBtns(x.uid)}
-        <a href="/graph.html?uid=${encodeURIComponent(x.uid)}" target="_blank" style="font-size:11px;color:var(--cyan);margin-left:6px">查看账号画像 →</a>
-        <a href="/home.html" style="font-size:11px;color:var(--cyan)">重点账号表 →</a>
+        ${rvBtns(a)}
+        <a href="/graph.html?uid=${uid}&focus=1" target="_blank" style="font-size:11px;color:var(--cyan);margin-left:4px">查看账号画像 →</a>
+        ${focus ? `<a href="${focus}" target="_blank" rel="noopener" style="font-size:11px;color:var(--cyan)">原帖定位 →</a>` : ""}
+        <a href="/home.html#pa-panel" target="_blank" style="font-size:11px;color:var(--cyan)">重点账号表 →</a>
       </div>
     </div>`;
-  document.getElementById('alerts').innerHTML = al.map(x => block(x, 'alert')).join('') || '<div class="txt">暂无已核预警</div>';
-  document.getElementById('queue').innerHTML = qu.map(x => block(x, 'queue')).join('') || '<div class="txt">队列为空</div>';
+  };
+  document.getElementById('queue').innerHTML = pending.map(x => block(x, 'pending')).join('') || '<div class="txt">当前没有待研判的重点账号；新命中会随自动巡检进入，已研判账号在右侧「已核预警」。</div>';
+  document.getElementById('alerts').innerHTML = resolved.map(x => block(x, 'resolved')).join('') || '<div class="txt">暂无已研判账号。确认或排除左侧账号后会移到这里。</div>';
+}
+function focusAccount(uid, smooth){
+  if (!uid) return;
+  const el = document.getElementById('rv-' + uid);
+  if (!el) return;
+  document.querySelectorAll('.rv-focus').forEach(x => x.classList.remove('rv-focus'));
+  el.classList.add('rv-focus');
+  try { el.scrollIntoView({ behavior: smooth === false ? "auto" : "smooth", block: "center" }); } catch (e) {}
 }
 renderReviewLists();
 document.getElementById('alerts').addEventListener('click', onReviewClick);
 document.getElementById('queue').addEventListener('click', onReviewClick);
+let _rvHandled = false;
 async function onReviewClick(e){
   const b = e.target.closest('[data-rv]'); if (!b) return;
+  if (_rvHandled) return; _rvHandled = true;
   const uid = b.dataset.uid, action = b.dataset.rv;
   b.disabled = true;
-  if (rvStat) rvStat.textContent = '保存人工研判并刷新重点账号…';
+  if (rvStat) rvStat.textContent = '保存人工研判并重算重点账号 / 报告…';
   try {
     const r = await fetch('/api/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid, action }) });
     const d = await r.json();
-    if (!r.ok || d.error || !d.ok) { if (rvStat) rvStat.textContent = '保存失败：' + (d.error || d.error || r.status); b.disabled = false; return; }
-    if (action === 'reset') delete REV[uid]; else REV[uid] = { decision: d.decision };
+    if (!r.ok || d.error || !d.ok) { if (rvStat) rvStat.textContent = '保存失败：' + (d.error || d.error || r.status); b.disabled = false; _rvHandled = false; return; }
+    if (action === 'reset') delete REV[uid]; else REV[uid] = { decision: d.decision, at: d.account && d.account.decision_at };
+    if (d.problem_accounts) PA = d.problem_accounts;
     renderReviewLists();
     const acc = d.account || {};
-    if (rvStat) rvStat.innerHTML = `已保存：${d.decision === 'confirmed' ? '确认有问题' : (d.decision === 'rejected' ? '排除误报' : '已撤销')} → 已同步重点账号；${acc.name ? `<a href="${acc.graph_url || ('/graph.html?uid=' + uid)}" target="_blank" style="color:var(--cyan)">查看 ${acc.name} 画像 →</a>` : ''}`;
-  } catch (err) { if (rvStat) rvStat.textContent = '后端未连接：' + err.message; b.disabled = false; }
+    const where = action === 'reset' ? '已撤销，回到待研判' : (d.decision === 'confirmed' ? '已确认有问题，已移入「已核预警」并从总览重点账号栏移除' : '已排除误报，已移入「已核预警」并从总览重点账号栏移除');
+    if (rvStat) rvStat.innerHTML = `已保存：${where}；总览、画像与报告已同步更新。${acc.name ? `<a href="/graph.html?uid=${encodeURIComponent(uid)}&focus=1" target="_blank" style="color:var(--cyan)">查看 ${acc.name} 画像 →</a>` : ''}`;
+    if (action === 'confirm' || action === 'reject' || action === 'reset') {
+      history.replaceState(null, "", `/analysis.html?uid=${encodeURIComponent(uid)}#rv-${uid}`);
+      focusAccount(uid, true);
+    }
+    _rvHandled = false;
+  } catch (err) { if (rvStat) rvStat.textContent = '后端未连接或请求失败：' + err.message; b.disabled = false; _rvHandled = false; }
 }
+// 从总览/报告「去研判」带 ?uid= 定位
+(function focusFromQuery(){
+  const uid = new URLSearchParams(location.search).get('uid');
+  if (!uid) return;
+  const findAcc = a => String(a.uid) === String(uid);
+  const inPending = (PA.accounts || []).find(findAcc), inResolved = (PA.resolved || []).find(findAcc);
+  if (!inPending && !inResolved) { if (rvStat) rvStat.textContent = `未找到账号 ${uid} 的研判记录（可能已撤销或数据更新）`; return; }
+  setTimeout(() => { focusAccount(uid, false); }, 120);
+  if (rvStat) {
+    const a = inPending || inResolved;
+    rvStat.innerHTML = `已定位到账号 <b>${a.name}</b>（${inPending ? '待研判' : (a.decision === 'confirmed' ? '已确认' : '已排除')}）：` +
+      `${inPending ? '请在下方点击「确认有问题 / 排除误报」' : '如需修改可点「撤销」回到待研判'} · <a href="/graph.html?uid=${encodeURIComponent(uid)}&focus=1" target="_blank" style="color:var(--cyan)">查看账号画像 →</a>`;
+  }
+})();
 
 // 点击图谱节点看画像
 const acct=document.getElementById('acct');
@@ -417,7 +456,7 @@ const PMAP={}; (D.profiles||[]).forEach(p=>PMAP[p.uid]=p);
 g.on('click', p=>{
   if(p.dataType!=='node') return;
   const u=p.data.id, x=PMAP[u];
-  if(!x){ acct.style.display='block'; acct.innerHTML='<div class="txt">该账号发帖数不足 2 条，未生成画像。</div>'; return; }
+  if(!x){ acct.style.display='block'; acct.innerHTML='<div class="txt">该账号画像尚未生成（自动巡检重算后补齐）。</div>'; return; }
   acct.style.display='block';
   acct.innerHTML=`
     <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:baseline">

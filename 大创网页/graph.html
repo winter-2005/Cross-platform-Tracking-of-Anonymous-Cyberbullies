@@ -213,7 +213,7 @@ const profiles = D.profiles || [];
 const PMAP = {}; profiles.forEach(p => PMAP[p.uid] = p);
 const LMAP = {}; (language.authors || []).forEach(a => LMAP[a.uid] = a);
 const LOCMAP = {}; ((D.location && D.location.accounts) || []).forEach(a => LOCMAP[a.uid] = a);
-const PAMAP = {}; ((D.problem_accounts && D.problem_accounts.accounts) || []).forEach(a => PAMAP[a.uid] = a);
+const PAMAP = {}; ((D.problem_accounts && ((D.problem_accounts.accounts || []).concat(D.problem_accounts.resolved || []))) || []).forEach(a => PAMAP[a.uid] = a);
 const hits = D.risk || [];
 const HITMAP = {}; hits.forEach(r => { (HITMAP[r.author] = HITMAP[r.author] || []).push(r); });
 
@@ -223,19 +223,22 @@ const kpis = [
   ["共现边", fmt(gs.edges), "同帖共同出现"],
   ["Louvain 社区", fmt(gs.communities), "≥2 人相连"],
   ["最大社区", clusters.length ? Math.max(...clusters.map(c => c.size)) : "—", "同帖强关联"],
-  ["画像覆盖", fmt(gs.profiles), "发帖 ≥2 条"],
+  ["画像覆盖", fmt(gs.profiles), "覆盖全部出现账号"],
 ];
 document.getElementById("kpis").innerHTML = kpis.map(([k, v, d]) =>
   `<div class="kpi"><div class="k"><span>${k}</span></div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
 document.getElementById("g-count").textContent = `展示 ${G.nodes.length} 节点 / ${G.links.length} 边`;
 const gdesc = document.getElementById("g-desc");
-if (gdesc) gdesc.textContent = `权重前 ${G.timeline && G.timeline.steps ? (G.nodes.length === 300 ? 300 : 60) : G.nodes.length} · 按社区着色 · 点击节点看画像`;
+if (gdesc) gdesc.textContent = `${G.nodes.length} 节点（含全部重点账号）· 按社区着色 · 点击节点看画像`;
 (function () {
-  const is300 = new URLSearchParams(location.search).get("nodes") === "300";
+  const q = new URLSearchParams(location.search);
+  const is300 = q.get("nodes") === "300";
   const a = document.getElementById("g-mode");
   if (a) {
     a.textContent = is300 ? "回到 60 节点" : "300 节点";
-    a.href = is300 ? "/graph.html" : "/graph.html?nodes=300";
+    const p = new URLSearchParams(location.search);
+    if (is300) p.delete("nodes"); else p.set("nodes", "300");
+    a.href = "/graph.html" + (p.toString() ? "?" + p.toString() : "");
   }
 })();
 
@@ -254,19 +257,38 @@ function pickDefault() {
 
 function renderProfile(uid) {
   const pa = PAMAP[uid] || null;
-  const p = PMAP[uid] || (pa
-    ? { uid, name: pa.name, posts: pa.posts || 0, threads: 0, boards: {}, top_words: pa.top_words || [],
-        neighbors: 0, peak_hour: pa.peak_hour, avg_len: pa.avg_len }
-    : { uid, name: "用户" + String(uid).slice(-4), posts: 0, threads: 0, boards: {}, top_words: [], neighbors: 0 });
+  const src = PMAP[uid] || null;
+  const p = src ? Object.assign({}, src) : (pa
+    ? { uid, name: pa.name, posts: pa.posts || 0, threads: pa.threads || 0, boards: pa.boards || {}, top_words: pa.top_words || [],
+        neighbors: pa.neighbors || 0, peak_hour: pa.peak_hour, avg_len: pa.avg_len, hits: [] }
+    : { uid, name: "用户" + String(uid).slice(-4), posts: 0, threads: 0, boards: {}, top_words: [], neighbors: 0, hits: [] });
+  if (pa) { p.name = pa.name || p.name; p.posts = Math.max(p.posts || 0, pa.posts || 0); p.boards = (p.boards && Object.keys(p.boards).length) ? p.boards : (pa.boards || {}); p.top_words = (p.top_words && p.top_words.length) ? p.top_words : (pa.top_words || []); p.neighbors = p.neighbors || pa.neighbors || 0; }
   const lg = LMAP[uid] || {};
   const loc = LOCMAP[uid] || {};
-  const hh = HITMAP[uid] || [];
   const boards = Object.entries(p.boards || {}).map(([k, v]) => `${k} ×${v}`).join(" · ") || "—";
   const tags = (lg.tags || []).map(t => `<span class="tag">${t}</span>`).join(" ") || `<span class="mut" style="font-size:11px">无</span>`;
   document.getElementById("p-uid").textContent = "UID " + uid;
+  const dec = pa ? (pa.decision === "confirmed" ? '<span class="tag r2">人工已确认</span>' : pa.decision === "rejected" ? '<span class="tag ok">人工已排除</span>' : '<span class="tag wait">待人工研判</span>') : "";
+  const rawHits = (pa && pa.risk_rows && pa.risk_rows.length) ? pa.risk_rows : (HITMAP[uid] || []);
+  const hitHtml = rawHits.length ? rawHits.map(h => {
+    const floor = (h.floor != null ? h.floor : (String(h.id || "").split("-")[1] || ""));
+    const href = h.focus_url || (pa && pa.tid ? `/thread.html?tid=${pa.tid}&focus=${encodeURIComponent(h.id || "")}` : "");
+    const title = h.thread_title || (pa && pa.thread_title) || "";
+    return `<div class="hit-line" style="margin-top:4px">
+      <span class="tag r1">${(h.labels || []).join("/")}</span>
+      <span class="mut" style="font-size:11px">CRI ${h.cri}${floor !== "" ? " · 第 " + floor + " 楼" : ""}${h.time ? " · " + h.time : ""}${h.board ? " · " + h.board : ""}</span>
+      <div class="mut" style="font-size:11px;line-height:1.5">${(title || "").slice(0, 28)}${title ? "：" : ""}${(h.evidence || h.text || "").slice(0, 64)}</div>
+      ${href ? `<a href="${href}" target="_blank" rel="noopener" style="font-size:11px;color:var(--cyan)">原帖定位（站内高亮第${floor || "?"}楼）→</a>` : ""}
+    </div>`;
+  }).join("") : '<span class="mut" style="font-size:11px">模型判定未命中</span>';
   document.getElementById("profile").innerHTML = `
     <div class="prof-head"><b>${p.name || ("用户" + String(uid).slice(-4))}</b>
-      <span class="mut" style="font-size:11px">${p.boards ? Object.keys(p.boards).length : 0} 个板块</span></div>
+      <span class="mut" style="font-size:11px">虎扑公开账号 · UID ${uid}</span></div>
+    ${pa ? `<div style="margin:6px 0 8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <span class="chip ${pa.risk_level === "高危" ? "lv-高" : pa.risk_level === "中危" ? "lv-中" : "lv-低"}">${pa.risk_level || "关注"}</span>
+      ${dec}
+      <span class="mut" style="font-size:11px">最高 CRI ${pa.max_cri} · 命中 ${pa.hit_count} 条 · 人工核验 ${pa.verified_count || 0} 条</span>
+    </div>` : ""}
     <div class="prof-grid">
       <div class="cell"><div class="n">${p.posts || 0}</div><div class="l">发帖 / 回复</div></div>
       <div class="cell"><div class="n">${p.threads || 0}</div><div class="l">涉及帖子</div></div>
@@ -290,22 +312,13 @@ function renderProfile(uid) {
     }${
       loc.self_location ? `<span class="mut" style="font-size:11px"> · 自述 <span class="tag wait">${loc.self_location}</span></span>` : ""
     }${
-      loc.links_count ? `<span class="mut" style="font-size:11px"> · 外链 ${loc.links_count}</span>` : ""
-    }${
       loc.conflict ? `<span class="tag r2" style="margin-left:4px" title="${(loc.conflict_reasons || []).join("；").replace(/"/g, "")}">证据冲突</span>` : ""
     }</span></div>
-    <div class="prof-row"><span class="k">命中</span><span>${
-      hh.length ? hh.map(h => `<span class="tag r1">${(h.labels || []).join("/")}</span> <span class="mut" style="font-size:11px">${h.cri}</span>`).join(" ")
-      : (pa && pa.risk_rows && pa.risk_rows.length
-          ? pa.risk_rows.map(h => `<span class="tag r1">${(h.labels || []).join("/")}</span> <span class="mut" style="font-size:11px">CRI ${h.cri}</span>`).join(" ")
-          : '<span class="mut" style="font-size:11px">模型判定未命中</span>')}</span></div>
-    ${pa ? `<div class="prof-row"><span class="k">重点账号</span><span>
-      <span class="tag r2">${pa.risk_level || "关注"}</span>
-      <span class="tag ${pa.decision === "confirmed" ? "r2" : pa.decision === "rejected" ? "ok" : "wait"}">${
-        pa.decision === "confirmed" ? "人工已确认" : pa.decision === "rejected" ? "人工已排除" : "待人工研判"}</span>
-      <span class="mut" style="font-size:11px"> · 最高 CRI ${pa.max_cri}</span>
-      ${pa.thread_url ? ` · <a href="${pa.thread_url}" target="_blank" rel="noopener" style="color:var(--cyan);font-size:11px">打开原帖 ↗</a>` : ""}
-      ${pa.sample ? `<div class="mut" style="font-size:11px;margin-top:3px">命中节选：${pa.sample.slice(0, 46)}…</div>` : ""}
+    <div class="prof-row"><span class="k">命中证据</span><span>${hitHtml}</span></div>
+    ${pa ? `<div class="prof-row"><span class="k">下一步</span><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      ${pa.decision === "pending" ? `<a href="/analysis.html?uid=${encodeURIComponent(uid)}#rv-${uid}" target="_blank" style="font-size:11px;color:var(--cyan)">去研判台研判 →</a>` : `<a href="/analysis.html?uid=${encodeURIComponent(uid)}#rv-${uid}" target="_blank" style="font-size:11px;color:var(--cyan)">查看研判记录 →</a>`}
+      ${pa.focus_url ? `<a href="${pa.focus_url}" target="_blank" rel="noopener" style="font-size:11px;color:var(--cyan)">站内原帖定位 →</a>` : ""}
+      ${pa.thread_url ? `<a href="${pa.thread_url}" target="_blank" rel="noopener" style="font-size:11px;color:var(--cyan)">虎扑原帖 ↗</a>` : ""}
     </span></div>` : ""}`;
 }
 
@@ -319,9 +332,10 @@ function nodeData() {
     const future = st > curStep;
     const fresh = st === curStep && curStep < maxStep;
     return { ...n, category: n.category || 0,
+      label: n.is_focus ? { show: true, formatter: n.name, position: "right", color: "#f5b544", fontSize: 11, fontWeight: 700 } : { show: false },
       itemStyle: { color: PALETTE[(n.category || 0) % PALETTE.length],
         opacity: future ? 0.06 : 0.92,
-        borderColor: fresh ? "#f5b544" : "transparent", borderWidth: fresh ? 1.5 : 0 } };
+        borderColor: (n.is_focus || fresh) ? "#f5b544" : "transparent", borderWidth: n.is_focus ? 2.5 : (fresh ? 1.5 : 0) } };
   });
 }
 function linkData() {
@@ -417,10 +431,11 @@ document.getElementById("g-n").textContent = `${G.nodes.length} 节点 / ${G.lin
   const box = document.getElementById("profile");
   if (idx >= 0 && chart) {
     try { chart.dispatchAction({ type: "highlight", seriesIndex: 0, dataIndex: idx }); } catch (e) {}
+    try { chart.dispatchAction({ type: "focusNodeAdjacency", seriesIndex: 0, dataIndex: idx }); } catch (e) {}
   } else if (box) {
     const hint = document.createElement("div");
     hint.className = "mini"; hint.style.marginBottom = "6px"; hint.style.color = "var(--amber)";
-    hint.textContent = "该账号不在当前 60 节点子图内（可切 300 节点视图看网络位置）；下方画像来自全量档案。";
+    hint.textContent = "当前图谱视图未包含该账号节点（重算图谱后可纳入）；下方画像来自全量账号档案。";
     box.prepend(hint);
   }
   if (box && box.scrollIntoView) { try { box.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }

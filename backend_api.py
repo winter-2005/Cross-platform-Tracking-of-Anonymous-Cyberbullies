@@ -149,6 +149,48 @@ async def read_report_page():
     return FileResponse("大创网页/report.html")
 
 
+@app.get("/thread.html")
+async def read_thread_page():
+    return FileResponse("大创网页/thread.html")
+
+
+@app.get("/api/thread/{tid}")
+async def get_thread(tid: str, focus: str = ""):
+    """站内原帖定位：返回已采集的该帖回复（楼层、作者、时间、IP、正文），并标出 focus 楼层。"""
+    tid = str(tid or "").strip()
+    focus = str(focus or "").strip()
+    rows = []
+    try:
+        rows = json.load(open(".workbuddy/m01/hupu_raw.json", encoding="utf-8"))
+    except Exception:
+        rows = []
+    items = []
+    title = ""
+    board = ""
+    ext_url = ""
+    for r in rows:
+        if str(r.get("tid") or "") != tid and str(r.get("native_id") or "") != focus:
+            continue
+        if not title and r.get("title"):
+            title = r["title"]
+        if not board and r.get("board"):
+            board = r["board"]
+        if not ext_url and r.get("url"):
+            ext_url = r["url"]
+        items.append({
+            "id": r.get("native_id") or "", "floor": r.get("floor"),
+            "author_uid": r.get("author_uid") or "", "name": r.get("author_name") or "—",
+            "time": r.get("created_at") or "", "ip": r.get("ip_location") or "",
+            "board": r.get("board") or "", "text": (r.get("text") or "")[:1200],
+            "is_focus": str(r.get("native_id") or "") == focus,
+        })
+    items.sort(key=lambda x: (x["floor"] is None, x["floor"] if x["floor"] is not None else 10**9, x["time"]))
+    if not ext_url and tid:
+        ext_url = f"https://bbs.hupu.com/{tid}.html"
+    return JSONResponse({"tid": tid, "focus": focus, "title": title or f"帖子 {tid}",
+                         "board": board, "url": ext_url, "total": len(items),
+                         "has_focus": any(x["is_focus"] for x in items), "items": items})
+
 # --- API Endpoints ---
 
 @app.get("/api/risk")
@@ -311,6 +353,9 @@ def _pipeline_steps():
         ("forecast_backtest.py", []),
         ("forecast.py", []),
         ("political_channel.py", []),
+        ("account_profile.py", []),
+        ("graph_hupu.py", []),
+        ("scripts/build_trend.py", []),
         ("scripts/build_problem_accounts.py", []),
         ("scripts/make_report.py", []),
         ("scripts/export_web_data.py", []),
@@ -464,16 +509,24 @@ def post_review(payload: dict = Body(...)):
                    "note": str(payload.get("note") or "")[:200]}
     os.makedirs(os.path.dirname(REVIEW_PATH), exist_ok=True)
     json.dump(rv, open(REVIEW_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    step = _run_py_step("scripts/build_problem_accounts.py", [])
+    steps = []
+    for script in ("scripts/build_problem_accounts.py", "scripts/make_report.py", "scripts/export_web_data.py"):
+        steps.append(_run_py_step(script, []))
+        if not steps[-1]["ok"]:
+            break
+    data = {"summary": {}, "accounts": [], "resolved": []}
     acc = None
     try:
         data = json.load(open(PROBLEM_PATH, encoding="utf-8"))
-        acc = next((a for a in data.get("accounts", []) if a.get("uid") == uid), None)
-        summary = data.get("summary")
+        acc = next((a for a in (data.get("accounts") or []) + (data.get("resolved") or []) if a.get("uid") == uid), None)
     except Exception:
-        summary = None
-    return JSONResponse({"ok": step["ok"], "uid": uid, "decision": (rv.get(uid) or {}).get("decision", "pending"),
-                         "reviews": rv, "account": acc, "problem_summary": summary})
+        pass
+    return JSONResponse({"ok": all(x["ok"] for x in steps), "uid": uid,
+                         "decision": (rv.get(uid) or {}).get("decision", "pending"),
+                         "reviews": rv, "account": acc,
+                         "problem_summary": data.get("summary"),
+                         "problem_accounts": data,
+                         "steps": [{"name": x["name"], "ok": x["ok"], "seconds": x["seconds"]} for x in steps]})
 
 
 @app.post("/api/political/manual")

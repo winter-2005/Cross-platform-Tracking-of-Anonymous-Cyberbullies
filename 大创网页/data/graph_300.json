@@ -1,2707 +1,3013 @@
 {
  "nodes": [
   {
-   "id": "79730222460518",
-   "name": "用户0518",
-   "posts": 39,
-   "value": 304,
-   "symbolSize": 26,
-   "category": 9,
-   "step": 1
-  },
-  {
-   "id": "176027366054843",
-   "name": "用户4843",
-   "posts": 7,
-   "value": 116,
-   "symbolSize": 20.587078288538752,
-   "category": 5,
-   "step": 12
-  },
-  {
-   "id": "157801896369449",
-   "name": "用户9449",
-   "posts": 8,
-   "value": 112,
-   "symbolSize": 20.374208605223096,
-   "category": 9,
-   "step": 4
-  },
-  {
-   "id": "135989362083025",
-   "name": "用户3025",
-   "posts": 6,
-   "value": 110,
-   "symbolSize": 20.26620459976543,
-   "category": 1,
-   "step": 8
-  },
-  {
-   "id": "264673827565295",
-   "name": "用户5295",
-   "posts": 7,
-   "value": 98,
-   "symbolSize": 19.594232796963958,
-   "category": 9,
-   "step": 8
-  },
-  {
-   "id": "38473770326557",
-   "name": "用户6557",
-   "posts": 10,
-   "value": 97,
-   "symbolSize": 19.53623899508255,
-   "category": 9,
-   "step": 13
-  },
-  {
-   "id": "192286113181506",
-   "name": "用户1506",
-   "posts": 6,
-   "value": 87,
-   "symbolSize": 18.937232326450363,
-   "category": 9,
-   "step": 4
-  },
-  {
-   "id": "104825346299921",
-   "name": "用户9921",
-   "posts": 3,
-   "value": 86,
-   "symbolSize": 18.875291684921685,
-   "category": 9,
-   "step": 4
-  },
-  {
-   "id": "52501701678707",
-   "name": "用户8707",
-   "posts": 5,
-   "value": 86,
-   "symbolSize": 18.875291684921685,
-   "category": 7,
-   "step": 12
-  },
-  {
-   "id": "120478579766419",
-   "name": "用户6419",
-   "posts": 4,
-   "value": 81,
-   "symbolSize": 18.55947848934732,
-   "category": 9,
-   "step": 17
-  },
-  {
-   "id": "278759578895334",
-   "name": "用户5334",
-   "posts": 3,
-   "value": 81,
-   "symbolSize": 18.55947848934732,
-   "category": 9,
-   "step": 20
-  },
-  {
    "id": "16220141172731",
-   "name": "用户2731",
+   "name": "眼低手高",
    "posts": 4,
    "value": 80,
    "symbolSize": 18.495039734074638,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
+   "id": "177224883525809",
+   "name": "sytfdamao",
+   "posts": 6,
+   "value": 80,
+   "symbolSize": 18.495039734074638,
+   "is_focus": false,
+   "category": 2,
+   "step": 8
+  },
+  {
    "id": "260124551720782",
-   "name": "用户0782",
+   "name": "sharkwuhupu",
    "posts": 6,
    "value": 76,
    "symbolSize": 18.232750155192875,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 16
   },
   {
    "id": "177376349041162",
-   "name": "用户1162",
+   "name": "金山打铁队",
    "posts": 3,
    "value": 67,
    "symbolSize": 17.61337828793819,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 4
   },
   {
    "id": "216587176987581",
-   "name": "用户7581",
+   "name": "用户0782862432",
    "posts": 3,
    "value": 64,
    "symbolSize": 17.396830673359815,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
+   "step": 18
+  },
+  {
+   "id": "98918015000066",
+   "name": "眼里有星星的人",
+   "posts": 4,
+   "value": 60,
+   "symbolSize": 17.09922493956459,
+   "is_focus": false,
+   "category": 6,
    "step": 18
   },
   {
    "id": "102928173380170",
-   "name": "用户0170",
+   "name": "武宗正德",
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 4
   },
   {
    "id": "103388303055668",
-   "name": "用户5668",
+   "name": "总决赛光头俱乐部",
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "105402052851469",
-   "name": "用户1469",
+   "name": "体彩天天红",
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 4,
-   "step": 12
-  },
-  {
-   "id": "113400267972364",
-   "name": "用户2364",
-   "posts": 2,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
+   "is_focus": false,
    "category": 3,
    "step": 12
   },
   {
-   "id": "129463128792292",
-   "name": "用户2292",
+   "id": "113400267972364",
+   "name": "村里的阿芬儿",
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 1,
+   "is_focus": false,
+   "category": 14,
+   "step": 12
+  },
+  {
+   "id": "129463128792292",
+   "name": "记性太好",
+   "posts": 2,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 2,
    "step": 4
   },
   {
    "id": "129599798994448",
-   "name": "用户4448",
+   "name": "眷恋晚秋",
    "posts": 4,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 16
   },
   {
    "id": "133112273022618",
-   "name": "用户2618",
+   "name": "暖浪拂心田",
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 16
   },
   {
    "id": "138353891234542",
-   "name": "用户4542",
+   "name": "一日一城的够特",
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
+   "is_focus": false,
    "category": 5,
    "step": 12
   },
   {
    "id": "143106738878300",
-   "name": "用户8300",
+   "name": "虎扑JR2086350670",
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 19
   },
   {
-   "id": "177224883525809",
-   "name": "用户5809",
-   "posts": 3,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 1,
-   "step": 8
-  },
-  {
    "id": "19961417474588",
-   "name": "用户4588",
+   "name": "会奔跑的绵羊",
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "222385565357635",
-   "name": "用户7635",
+   "name": "用户0716114602",
    "posts": 3,
    "value": 58,
    "symbolSize": 16.946323485971476,
+   "is_focus": false,
    "category": 5,
    "step": 12
   },
   {
    "id": "258796999337945",
-   "name": "用户7945",
+   "name": "正義篮球",
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
+   "is_focus": false,
    "category": 5,
    "step": 12
   },
   {
    "id": "264043886043683",
-   "name": "用户3683",
+   "name": "唯有弯道超车",
    "posts": 3,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 16
   },
   {
    "id": "51426686403503",
-   "name": "用户3503",
+   "name": "灯火重生",
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "75786781963901",
-   "name": "用户3901",
+   "name": "youngbrainer",
    "posts": 3,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 17
   },
   {
    "id": "162543567563902",
-   "name": "用户3902",
+   "name": "红唇呓语",
    "posts": 3,
    "value": 57,
    "symbolSize": 16.868784548081784,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 18
   },
   {
    "id": "152741965517827",
-   "name": "用户7827",
+   "name": "虎扑JR1998903168",
    "posts": 4,
    "value": 55,
    "symbolSize": 16.71143019700231,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 13
   },
   {
    "id": "165884803515112",
-   "name": "用户5112",
+   "name": "要开心快乐",
    "posts": 2,
    "value": 54,
    "symbolSize": 16.631571979161265,
-   "category": 9,
+   "is_focus": false,
+   "category": 12,
    "step": 8
   },
   {
    "id": "173237934121278",
-   "name": "用户1278",
+   "name": "SC30丶库里",
    "posts": 3,
    "value": 54,
    "symbolSize": 16.631571979161265,
+   "is_focus": false,
    "category": 5,
    "step": 12
   },
   {
    "id": "193346725398543",
-   "name": "用户8543",
+   "name": "拉黑是一种态度",
    "posts": 3,
    "value": 54,
    "symbolSize": 16.631571979161265,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 19
   },
   {
    "id": "74231647555141",
-   "name": "用户5141",
+   "name": "乔丹也虐菜鸡",
    "posts": 10,
    "value": 53,
    "symbolSize": 16.550896174428306,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 16
   },
   {
    "id": "10224174383095",
-   "name": "用户3095",
+   "name": "虎扑JR0784680869",
    "posts": 3,
    "value": 52,
    "symbolSize": 16.46937874490575,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "122102068990639",
-   "name": "用户0639",
+   "name": "我是爷爷带大的",
    "posts": 4,
    "value": 52,
    "symbolSize": 16.46937874490575,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 20
   },
   {
    "id": "161100274594190",
-   "name": "用户4190",
+   "name": "wzc3838",
    "posts": 2,
    "value": 52,
    "symbolSize": 16.46937874490575,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 10
   },
   {
    "id": "211381570340824",
-   "name": "用户0824",
+   "name": "牛逼的小老虎",
    "posts": 2,
    "value": 52,
    "symbolSize": 16.46937874490575,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 10
   },
   {
    "id": "231913109124436",
-   "name": "用户4436",
+   "name": "虎扑JR0575894008",
    "posts": 2,
    "value": 52,
    "symbolSize": 16.46937874490575,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 4
   },
   {
    "id": "176674274599424",
-   "name": "用户9424",
+   "name": "高速开车不戴",
    "posts": 2,
    "value": 51,
    "symbolSize": 16.38699446746179,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 20
   },
   {
    "id": "100250904713633",
-   "name": "用户3633",
+   "name": "必须瘦下来aaa",
    "posts": 3,
    "value": 50,
    "symbolSize": 16.30371685076448,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 18
   },
   {
    "id": "129770774082874",
-   "name": "用户2874",
+   "name": "Andy活着",
    "posts": 2,
    "value": 50,
    "symbolSize": 16.30371685076448,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 12
   },
   {
    "id": "149776038850800",
-   "name": "用户0800",
+   "name": "WarofRosesLynn",
    "posts": 4,
    "value": 50,
    "symbolSize": 16.30371685076448,
-   "category": 7,
+   "is_focus": false,
+   "category": 15,
    "step": 12
   },
   {
    "id": "108501355430083",
-   "name": "用户0083",
+   "name": "懒胜",
    "posts": 4,
    "value": 49,
    "symbolSize": 16.219518044722097,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 17
   },
   {
    "id": "114573286269938",
-   "name": "用户9938",
+   "name": "黛西露珠毛毛",
    "posts": 2,
    "value": 49,
    "symbolSize": 16.219518044722097,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 13
   },
   {
    "id": "191016717547856",
-   "name": "用户7856",
+   "name": "我的小十六",
    "posts": 2,
    "value": 49,
    "symbolSize": 16.219518044722097,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "206147628722693",
-   "name": "用户2693",
+   "name": "欧美亚非拉",
    "posts": 3,
    "value": 49,
    "symbolSize": 16.219518044722097,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 20
   },
   {
    "id": "128902804159132",
-   "name": "用户9132",
+   "name": "竹杖芒鞋轻胜马CS",
    "posts": 3,
    "value": 48,
    "symbolSize": 16.134368741464655,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 4
   },
   {
    "id": "250610364055618",
-   "name": "用户5618",
+   "name": "往来无白嫖",
    "posts": 3,
    "value": 48,
    "symbolSize": 16.134368741464655,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 5
   },
   {
    "id": "44974465864462",
-   "name": "用户4462",
+   "name": "黴笑甜瓜",
    "posts": 2,
    "value": 48,
    "symbolSize": 16.134368741464655,
-   "category": 9,
+   "is_focus": false,
+   "category": 10,
    "step": 20
   },
   {
    "id": "201547682277838",
-   "name": "用户7838",
+   "name": "虎扑JR1841274086",
    "posts": 2,
    "value": 47,
    "symbolSize": 16.048238066882554,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 17
   },
   {
    "id": "204727644753701",
-   "name": "用户3701",
+   "name": "一走就是八步",
    "posts": 4,
    "value": 47,
    "symbolSize": 16.048238066882554,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 3
   },
   {
    "id": "209858176894596",
-   "name": "用户4596",
+   "name": "戒了詹姆斯我不习惯",
    "posts": 2,
    "value": 47,
    "symbolSize": 16.048238066882554,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 16
   },
   {
    "id": "114540048789208",
-   "name": "用户9208",
+   "name": "千夜不懒惰",
    "posts": 2,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 17
   },
   {
    "id": "14720556820566",
-   "name": "用户0566",
+   "name": "GogoChelsea",
    "posts": 2,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 6,
+   "is_focus": false,
+   "category": 13,
    "step": 12
   },
   {
    "id": "162671861146032",
-   "name": "用户6032",
+   "name": "云和山",
    "posts": 2,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 16
   },
   {
    "id": "181670404850489",
-   "name": "用户0489",
+   "name": "倍儿爽",
    "posts": 4,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 10
   },
   {
    "id": "207458739682096",
-   "name": "用户2096",
+   "name": "water_st",
    "posts": 4,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "229153196356480",
-   "name": "用户6480",
+   "name": "关小贰",
    "posts": 2,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 6,
+   "is_focus": false,
+   "category": 13,
    "step": 12
   },
   {
    "id": "29680959651668",
-   "name": "用户1668",
+   "name": "Baileys_k",
    "posts": 4,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 20
   },
   {
    "id": "58206074872363",
-   "name": "用户2363",
+   "name": "Mandybao",
    "posts": 2,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 9,
+   "is_focus": false,
+   "category": 10,
    "step": 19
   },
   {
    "id": "120687505148305",
-   "name": "用户8305",
+   "name": "二师兄来啦",
    "posts": 4,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 7,
+   "is_focus": false,
+   "category": 15,
    "step": 12
   },
   {
    "id": "150401451951404",
-   "name": "用户1404",
+   "name": "花纯999",
    "posts": 8,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 7,
+   "is_focus": false,
+   "category": 15,
    "step": 12
   },
   {
    "id": "161489873887312",
-   "name": "用户7312",
+   "name": "有我拉风的昵称吗",
    "posts": 2,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 20
   },
   {
    "id": "180752621351394",
-   "name": "用户1394",
+   "name": "点灯照亮我的家门",
    "posts": 3,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 9,
-   "step": 12
-  },
-  {
-   "id": "181892437805207",
-   "name": "用户5207",
-   "posts": 5,
-   "value": 45,
-   "symbolSize": 15.872900550102711,
-   "category": 9,
-   "step": 7
-  },
-  {
-   "id": "213985963595850",
-   "name": "用户5850",
-   "posts": 2,
-   "value": 45,
-   "symbolSize": 15.872900550102711,
+   "is_focus": false,
    "category": 6,
    "step": 12
   },
   {
+   "id": "181892437805207",
+   "name": "老涛与老猪",
+   "posts": 5,
+   "value": 45,
+   "symbolSize": 15.872900550102711,
+   "is_focus": false,
+   "category": 6,
+   "step": 7
+  },
+  {
+   "id": "213985963595850",
+   "name": "Earenblue",
+   "posts": 2,
+   "value": 45,
+   "symbolSize": 15.872900550102711,
+   "is_focus": false,
+   "category": 13,
+   "step": 12
+  },
+  {
    "id": "22528581368474",
-   "name": "用户8474",
+   "name": "四川第一深情在深圳奋斗",
    "posts": 3,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 12
   },
   {
    "id": "225487820594420",
-   "name": "用户4420",
+   "name": "喝多了就滚啊",
    "posts": 5,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 20
   },
   {
    "id": "251900050322144",
-   "name": "用户2144",
+   "name": "曾经国米小肠胃",
    "posts": 2,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 12
   },
   {
    "id": "281179454898849",
-   "name": "用户8849",
+   "name": "大业未成",
    "posts": 3,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 19
   },
   {
    "id": "64068691909361",
-   "name": "用户9361",
+   "name": "虎扑JR0378260978",
    "posts": 2,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 12
   },
   {
    "id": "9556285977609",
-   "name": "用户7609",
+   "name": "古巨基阮惊天",
    "posts": 3,
    "value": 45,
    "symbolSize": 15.872900550102711,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 15
   },
   {
    "id": "127046416252784",
-   "name": "用户2784",
+   "name": "cj_yyds",
    "posts": 2,
    "value": 44,
    "symbolSize": 15.783622996542382,
-   "category": 8,
+   "is_focus": false,
+   "category": 17,
    "step": 12
   },
   {
    "id": "129621056974444",
-   "name": "用户4444",
+   "name": "wesley769",
    "posts": 4,
    "value": 44,
    "symbolSize": 15.783622996542382,
+   "is_focus": false,
    "category": 9,
    "step": 17
   },
   {
    "id": "234793518116065",
-   "name": "用户6065",
+   "name": "虎扑JR0524678159",
    "posts": 2,
    "value": 44,
    "symbolSize": 15.783622996542382,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 16
   },
   {
    "id": "262231365810513",
-   "name": "用户0513",
+   "name": "小嘴儿啵儿吧",
    "posts": 3,
    "value": 44,
    "symbolSize": 15.783622996542382,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 16
   },
   {
    "id": "38047332743981",
-   "name": "用户3981",
+   "name": "sjconjurer",
    "posts": 3,
    "value": 44,
    "symbolSize": 15.783622996542382,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "40285047838372",
-   "name": "用户8372",
+   "name": "庚申猴票",
    "posts": 2,
    "value": 44,
    "symbolSize": 15.783622996542382,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "109243699678658",
-   "name": "用户8658",
+   "name": "守好前十的门不瞎比",
    "posts": 2,
    "value": 43,
    "symbolSize": 15.693222345537931,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "115240215085966",
-   "name": "用户5966",
+   "name": "卢森克虏伯",
    "posts": 3,
    "value": 43,
    "symbolSize": 15.693222345537931,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 15
   },
   {
    "id": "225061070004459",
-   "name": "用户4459",
+   "name": "看球不费电",
    "posts": 4,
    "value": 43,
    "symbolSize": 15.693222345537931,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 15
   },
   {
    "id": "152084212203614",
-   "name": "用户3614",
+   "name": "陌上杨柳绿烟丝",
    "posts": 3,
    "value": 42,
    "symbolSize": 15.601657846011857,
-   "category": 6,
+   "is_focus": false,
+   "category": 13,
    "step": 12
   },
   {
    "id": "167732088458076",
-   "name": "用户8076",
+   "name": "深聊本聊",
    "posts": 4,
    "value": 42,
    "symbolSize": 15.601657846011857,
-   "category": 6,
+   "is_focus": false,
+   "category": 13,
    "step": 12
   },
   {
+   "id": "220544479112073",
+   "name": "阿树在等最后一班车",
+   "posts": 3,
+   "value": 42,
+   "symbolSize": 15.601657846011857,
+   "is_focus": false,
+   "category": 6,
+   "step": 19
+  },
+  {
+   "id": "39956873426215",
+   "name": "lmyt",
+   "posts": 4,
+   "value": 42,
+   "symbolSize": 15.601657846011857,
+   "is_focus": false,
+   "category": 6,
+   "step": 10
+  },
+  {
    "id": "4321763962792",
-   "name": "用户2792",
+   "name": "没啥排面嗷铁子",
    "posts": 2,
    "value": 42,
    "symbolSize": 15.601657846011857,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 10
   },
   {
    "id": "40982784537465",
-   "name": "用户7465",
+   "name": "阿德路小四",
    "posts": 2,
    "value": 41,
    "symbolSize": 15.50888625581146,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 17
   },
   {
    "id": "50802281575610",
-   "name": "用户5610",
+   "name": "虎扑JR1586219458",
    "posts": 4,
    "value": 41,
    "symbolSize": 15.50888625581146,
-   "category": 7,
+   "is_focus": false,
+   "category": 15,
    "step": 12
   },
   {
    "id": "50986638722569",
-   "name": "用户2569",
+   "name": "一抹阳光L",
    "posts": 2,
    "value": 41,
    "symbolSize": 15.50888625581146,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 9
   },
   {
    "id": "58603478692340",
-   "name": "用户2340",
+   "name": "氢奇点",
    "posts": 3,
    "value": 41,
    "symbolSize": 15.50888625581146,
-   "category": 6,
+   "is_focus": false,
+   "category": 13,
    "step": 12
   },
   {
    "id": "98477491351287",
-   "name": "用户1287",
+   "name": "david105",
    "posts": 3,
    "value": 41,
    "symbolSize": 15.50888625581146,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 3
   },
   {
    "id": "11587387240126",
-   "name": "用户0126",
+   "name": "囧囧多姆",
    "posts": 3,
    "value": 40,
    "symbolSize": 15.414861624492639,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 19
   },
   {
+   "id": "203444605288211",
+   "name": "湘西阿铁渣",
+   "posts": 3,
+   "value": 40,
+   "symbolSize": 15.414861624492639,
+   "is_focus": false,
+   "category": 6,
+   "step": 18
+  },
+  {
    "id": "8144209454068",
-   "name": "用户4068",
+   "name": "今天先别卷",
    "posts": 2,
    "value": 40,
    "symbolSize": 15.414861624492639,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 20
   },
   {
    "id": "81443886681125",
-   "name": "用户1125",
+   "name": "不喜欢吃西瓜",
    "posts": 2,
    "value": 39,
    "symbolSize": 15.319535051214293,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 15
   },
   {
    "id": "54755069374101",
-   "name": "用户4101",
+   "name": "tx4332690 楼主",
    "posts": 7,
    "value": 38,
    "symbolSize": 15.222854414174448,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 6
   },
   {
    "id": "97257845917978",
-   "name": "用户7978",
+   "name": "有个姑娘叫老芳",
    "posts": 3,
    "value": 38,
    "symbolSize": 15.222854414174448,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 6
   },
   {
-   "id": "98918015000066",
-   "name": "用户0066",
-   "posts": 2,
-   "value": 38,
-   "symbolSize": 15.222854414174448,
-   "category": 9,
-   "step": 20
-  },
-  {
    "id": "154133859782991",
-   "name": "用户2991",
+   "name": "虎扑JR0360366595",
    "posts": 3,
    "value": 37,
    "symbolSize": 15.124764067399218,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 16
   },
   {
    "id": "164582732104625",
-   "name": "用户4625",
+   "name": "08孟菲斯",
    "posts": 2,
    "value": 37,
    "symbolSize": 15.124764067399218,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "208176662104535",
-   "name": "用户4535",
+   "name": "无温的阳光",
    "posts": 5,
    "value": 37,
    "symbolSize": 15.124764067399218,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 3
   },
   {
    "id": "277461130380609",
-   "name": "用户0609",
+   "name": "开着拖拉机迎你",
    "posts": 2,
    "value": 37,
    "symbolSize": 15.124764067399218,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 10
   },
   {
    "id": "60601893630217",
-   "name": "用户0217",
+   "name": "下起了雨2046",
    "posts": 5,
    "value": 37,
    "symbolSize": 15.124764067399218,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 17
   },
   {
    "id": "203895222473773",
-   "name": "用户3773",
+   "name": "虎扑JR0357931358",
    "posts": 2,
    "value": 36,
    "symbolSize": 15.025204499948194,
-   "category": 7,
+   "is_focus": false,
+   "category": 15,
    "step": 12
   },
   {
    "id": "150245909241241",
-   "name": "用户1241",
+   "name": "用户1148771735",
    "posts": 3,
    "value": 35,
    "symbolSize": 14.924111951694112,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 20
   },
   {
    "id": "51854123476106",
-   "name": "用户6106",
+   "name": "直到时间消逝",
    "posts": 2,
    "value": 35,
    "symbolSize": 14.924111951694112,
-   "category": 6,
+   "is_focus": false,
+   "category": 13,
    "step": 12
   },
   {
    "id": "24831212105911",
-   "name": "用户5911",
+   "name": "李无伤 楼主",
    "posts": 4,
    "value": 34,
    "symbolSize": 14.821417978731986,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 19
   },
   {
+   "id": "248709199044950",
+   "name": "OuiNonPeutetre",
+   "posts": 2,
+   "value": 34,
+   "symbolSize": 14.821417978731986,
+   "is_focus": false,
+   "category": 6,
+   "step": 7
+  },
+  {
    "id": "82698728394053",
-   "name": "用户4053",
+   "name": "逍遥散的忠实用户",
    "posts": 5,
    "value": 34,
    "symbolSize": 14.821417978731986,
+   "is_focus": false,
    "category": 9,
    "step": 4
   },
   {
    "id": "35358642582437",
-   "name": "用户2437",
+   "name": "陶汉林隔扣巩大湿",
    "posts": 2,
    "value": 33,
    "symbolSize": 14.717048960123055,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 12
   },
   {
    "id": "103711074225468",
-   "name": "用户5468",
+   "name": "最熊的神",
    "posts": 2,
    "value": 32,
    "symbolSize": 14.610925536017415,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 12
   },
   {
    "id": "159659727001641",
-   "name": "用户1641",
+   "name": "陪卢卡渡过漫长岁月",
    "posts": 2,
    "value": 32,
    "symbolSize": 14.610925536017415,
-   "category": 8,
+   "is_focus": false,
+   "category": 17,
    "step": 12
   },
   {
    "id": "193172409664412",
-   "name": "用户4412",
+   "name": "光武秀",
    "posts": 3,
    "value": 32,
    "symbolSize": 14.610925536017415,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 12
   },
   {
    "id": "262565491402845",
-   "name": "用户2845",
+   "name": "兰舟容与",
    "posts": 3,
    "value": 32,
    "symbolSize": 14.610925536017415,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 12
   },
   {
    "id": "80174499202860",
-   "name": "用户2860",
+   "name": "用户1892183815",
    "posts": 2,
    "value": 32,
    "symbolSize": 14.610925536017415,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 11
   },
   {
    "id": "237649427025505",
-   "name": "用户5505",
+   "name": "xhbw",
    "posts": 2,
    "value": 30,
    "symbolSize": 14.393065387076918,
-   "category": 9,
+   "is_focus": false,
+   "category": 6,
    "step": 12
   },
   {
    "id": "100593930408380",
-   "name": "用户8380",
+   "name": "Wxpy",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "101170763816218",
-   "name": "用户6218",
+   "name": "Style一Chun",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "102979578684955",
-   "name": "用户4955",
+   "name": "虎扑JR2026347801",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "104989122982704",
-   "name": "用户2704",
+   "name": "调查任何人",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "105768822961790",
-   "name": "用户1790",
+   "name": "kn000",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "10602365525230",
-   "name": "用户5230",
+   "name": "澈步",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "1066588970687",
-   "name": "用户0687",
+   "name": "虎扑JR1888852398",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "107384373147446",
-   "name": "用户7446",
+   "name": "不吹犯规我就摊手",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "109366219769256",
-   "name": "用户9256",
+   "name": "楼船夜雪瓜洲渡铁马秋风大散关",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 9
   },
   {
    "id": "109457980907664",
-   "name": "用户7664",
+   "name": "无敌最寂寞v",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "110534174179467",
-   "name": "用户9467",
+   "name": "1996ERIC",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "110799145718520",
-   "name": "用户8520",
+   "name": "AskAboutMe",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "111421103343573",
-   "name": "用户3573",
+   "name": "合五气",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 1
   },
   {
    "id": "111844993394103",
-   "name": "用户4103",
+   "name": "不尊重别人还想要尊重",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "113128783015359",
-   "name": "用户5359",
+   "name": "去哪都行",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "113365677314947",
-   "name": "用户4947",
+   "name": "Timetry",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": true,
+   "category": 9,
    "step": 12
   },
   {
    "id": "113584727225185",
-   "name": "用户5185",
+   "name": "E灯师太的老相好",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 9
   },
   {
    "id": "114321689377873",
-   "name": "用户7873",
+   "name": "我就爱吃玉米片",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
+   "step": 12
+  },
+  {
+   "id": "115220456008730",
+   "name": "叫我小果冻",
+   "posts": 1,
+   "value": 29,
+   "symbolSize": 14.281134971529434,
+   "is_focus": true,
+   "category": 14,
    "step": 12
   },
   {
    "id": "115675111667865",
-   "name": "用户7865",
+   "name": "梦想之车尊界s800",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "116489647929821",
-   "name": "用户9821",
+   "name": "gigigigigi登登",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "11651087480997",
-   "name": "用户0997",
+   "name": "是白川吖",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "117163264348272",
-   "name": "用户8272",
+   "name": "钢铁直男迈克",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "117781964880643",
-   "name": "用户0643",
+   "name": "黎明的酒馆",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "119572896255338",
-   "name": "用户5338",
+   "name": "东村70",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "119775634277419",
-   "name": "用户7419",
+   "name": "历史理性第一人",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "120434727088600",
-   "name": "用户8600",
+   "name": "紫金军团重现昔日荣光",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "120803390146408",
-   "name": "用户6408",
+   "name": "23lbj地球人谁能阻挡",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "125101366904692",
-   "name": "用户4692",
+   "name": "然后然后然后然后",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "126401721347194",
-   "name": "用户7194",
+   "name": "我嘞个那个去",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "129757256218382",
-   "name": "用户8382",
+   "name": "相信点什么",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "131633428246205",
-   "name": "用户6205",
+   "name": "湖勇球迷你们没急吧",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "131870037091542",
-   "name": "用户1542",
+   "name": "神秘的老用户",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "134008171609547",
-   "name": "用户9547",
+   "name": "塔到底图什姆",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "135783148237462",
-   "name": "用户7462",
+   "name": "极端米以后要洄游了",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "137351593862980",
-   "name": "用户2980",
+   "name": "罗招财",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "141148438560307",
-   "name": "用户0307",
+   "name": "一位想打球的程序员",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "141579083305493",
-   "name": "用户5493",
+   "name": "二楼啊啊",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "141759878957344",
-   "name": "用户7344",
+   "name": "我也是一个广东人",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "141931978350251",
-   "name": "用户0251",
+   "name": "zjr25",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "1445759503984",
-   "name": "用户3984",
+   "name": "虎扑JR1449606199",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "145612223201445",
-   "name": "用户1445",
+   "name": "水花w",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "146667963253164",
-   "name": "用户3164",
+   "name": "虎扑JR0940139730",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "147296061608353",
-   "name": "用户8353",
+   "name": "登卡没错",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "147296092574643",
-   "name": "用户4643",
+   "name": "下水道boy",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "147714985697322",
-   "name": "用户7322",
+   "name": "coolbob",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "148127552888389",
-   "name": "用户8389",
+   "name": "New0rder",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "148534466137617",
-   "name": "用户7617",
+   "name": "别逗我笑了v",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "148738309810103",
-   "name": "用户0103",
+   "name": "杜欧往事2021",
    "posts": 3,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "149187979192896",
-   "name": "用户2896",
+   "name": "猫草",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "150525139079681",
-   "name": "用户9681",
+   "name": "保罗沃克109",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 9
   },
   {
    "id": "151060737312371",
-   "name": "用户2371",
+   "name": "我愿称之为绝活",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "151515081316035",
-   "name": "用户6035",
+   "name": "用户0749748348",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "15248619132608",
-   "name": "用户2608",
+   "name": "龙骑士丶尹志平",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "15531598079427",
-   "name": "用户9427",
+   "name": "郝卢卡",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "15623950814617",
-   "name": "用户4617",
+   "name": "费城勒布朗23詹姆斯",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "156400992966258",
-   "name": "用户6258",
+   "name": "立春有夏",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "157236643604147",
-   "name": "用户4147",
+   "name": "Wiley马刺",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "158200680673584",
-   "name": "用户3584",
+   "name": "我是KOP好多年",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 9
   },
   {
    "id": "158808821737632",
-   "name": "用户7632",
+   "name": "MammaAiuto",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 2
   },
   {
    "id": "159020115237297",
-   "name": "用户7297",
+   "name": "玄学高手张小艺",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "159378241750146",
-   "name": "用户0146",
+   "name": "西汉武帝",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "161090325788180",
-   "name": "用户8180",
+   "name": "臧之助",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "162482868884645",
-   "name": "用户4645",
+   "name": "腺样体不发言",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "162970124848378",
-   "name": "用户8378",
+   "name": "FlaggCooper",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "163919182898903",
-   "name": "用户8903",
+   "name": "陌路321",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": true,
+   "category": 2,
    "step": 9
   },
   {
    "id": "16470646607354",
-   "name": "用户7354",
+   "name": "虎扑JR1911488914",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": true,
+   "category": 9,
    "step": 12
   },
   {
    "id": "165406018388555",
-   "name": "用户8555",
+   "name": "啊阿康呀",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "167191027625319",
-   "name": "用户5319",
+   "name": "荆棘魔法使",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "167353360651459",
-   "name": "用户1459",
+   "name": "虎扑JR1148461948",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "168356155531983",
-   "name": "用户1983",
+   "name": "YNWA915",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "169416215275245",
-   "name": "用户5245",
+   "name": "kfc1986",
    "posts": 3,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "169677399210132",
-   "name": "用户0132",
+   "name": "你睡醒再看",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "171587815674310",
-   "name": "用户4310",
+   "name": "美丽的阿勇伯",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "171805451291259",
-   "name": "用户1259",
+   "name": "上庸武陵人士",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "17320261037542",
-   "name": "用户7542",
+   "name": "是福不是祸是祸躲不过就这样吧",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "17463045527646",
-   "name": "用户7646",
+   "name": "虎扑JR1121663415",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "174635378012744",
-   "name": "用户2744",
+   "name": "Aventador22",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "176307204169672",
-   "name": "用户9672",
+   "name": "小杨打出名堂",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "176379572895899",
-   "name": "用户5899",
+   "name": "拯救你的无邪",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "177298679380536",
-   "name": "用户0536",
+   "name": "王勇鑫",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "177598016612729",
-   "name": "用户2729",
+   "name": "小宋song",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "178684481793340",
-   "name": "用户3340",
+   "name": "我不是很爱笑",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "180477402699577",
-   "name": "用户9577",
+   "name": "ThaiNBA",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "181260730612877",
-   "name": "用户2877",
+   "name": "纳木错的守护神",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "182641385953505",
-   "name": "用户3505",
+   "name": "看球啊朋友",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "183746191944141",
-   "name": "用户4141",
+   "name": "虎扑JR0985769545",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "184437831918919",
-   "name": "用户8919",
+   "name": "Outliers",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "185057848603653",
-   "name": "用户3653",
+   "name": "布兰奇三世",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "185115408522243",
-   "name": "用户2243",
+   "name": "虎扑JR1902771227",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "185354410474752",
-   "name": "用户4752",
+   "name": "虎扑祖",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "185970858484157",
-   "name": "用户4157",
+   "name": "你打开的方式不对",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "186398520339807",
-   "name": "用户9807",
+   "name": "球队进攻防守都要抓",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "18795325813919",
-   "name": "用户3919",
+   "name": "没根的才会被扫地出门",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "188152457915615",
-   "name": "用户5615",
+   "name": "畅饮波尔多液",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "189256700573772",
-   "name": "用户3772",
+   "name": "懂不懂爆点亚尔",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "189714765164285",
-   "name": "用户4285",
+   "name": "虎扑JR1371642918",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "190261892370655",
-   "name": "用户0655",
+   "name": "爱上小主的猪",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "190501983649696",
-   "name": "用户9696",
+   "name": "甜瓜很大很甜",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "192360813954000",
-   "name": "用户4000",
+   "name": "JKum1nga24",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "192701019423809",
-   "name": "用户3809",
+   "name": "tyloo_d0Nk",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "192888548400745",
-   "name": "用户0745",
+   "name": "文ban猛犸",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "193551650162935",
-   "name": "用户2935",
+   "name": "jcho畅",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "196020412386998",
-   "name": "用户6998",
+   "name": "黑暗骑士K",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": true,
+   "category": 2,
    "step": 8
   },
   {
    "id": "197467439680984",
-   "name": "用户0984",
+   "name": "下天霸登",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "198522745202586",
-   "name": "用户2586",
+   "name": "洛琪希米格路迪亚",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "201415915502678",
-   "name": "用户2678",
+   "name": "狼头老大爷",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "201780626444904",
-   "name": "用户4904",
+   "name": "吾观汝等插标卖首耳",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "202241946420080",
-   "name": "用户0080",
+   "name": "不可控核聚变",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 1
   },
   {
    "id": "202479872119285",
-   "name": "用户9285",
+   "name": "己巳",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "202527130038556",
-   "name": "用户8556",
+   "name": "母猪生育护理大使",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "204780803003284",
-   "name": "用户3284",
+   "name": "走步山羊",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "205798233567714",
-   "name": "用户7714",
+   "name": "中辣芋圆",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "206417013795386",
-   "name": "用户5386",
+   "name": "einstein1982",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "20771213872038",
-   "name": "用户2038",
+   "name": "虎扑JR1185123092",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "207858261381972",
-   "name": "用户1972",
+   "name": "yk6606",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "2080917838215",
-   "name": "用户8215",
+   "name": "uPetrichor",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "208306596068038",
-   "name": "用户8038",
+   "name": "唱跳rua噗篮球music",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 1
   },
   {
    "id": "208867604611872",
-   "name": "用户1872",
+   "name": "湖人总冠军咯",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "209807455655681",
-   "name": "用户5681",
+   "name": "劈扣打铁",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "209807540196302",
-   "name": "用户6302",
+   "name": "虎扑JR1676180158",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "210065258995833",
-   "name": "用户5833",
+   "name": "熊猫老酒仙呀",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "212615579189632",
-   "name": "用户9632",
+   "name": "唐纳德特靠谱",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "213608749125677",
-   "name": "用户5677",
+   "name": "dota2小爬",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 1
   },
   {
    "id": "213958748359697",
-   "name": "用户9697",
+   "name": "用户1505977255",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 9
   },
   {
    "id": "214607581238708",
-   "name": "用户8708",
+   "name": "神留真",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "214612592084069",
-   "name": "用户4069",
+   "name": "CBA名宿黄大仙",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "216394574009120",
-   "name": "用户9120",
+   "name": "开心不要被它控制",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "21753125089401",
-   "name": "用户9401",
+   "name": "鬼眼c",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 1,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
    "id": "218091124469343",
-   "name": "用户9343",
+   "name": "cello17",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "2185694064851",
-   "name": "用户4851",
+   "name": "吿特小丑皇",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "22441920677293",
-   "name": "用户7293",
+   "name": "查理爸爸哈",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "230473525633938",
-   "name": "用户3938",
+   "name": "虎扑JR4min4",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "231535130578509",
-   "name": "用户8509",
+   "name": "开玩了这是",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "234767151321907",
-   "name": "用户1907",
+   "name": "三百多分儿",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "23615501928178",
-   "name": "用户8178",
+   "name": "虎扑JR1417616078",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "237050025956768",
-   "name": "用户6768",
+   "name": "我不能总是打包行李逃跑8",
    "posts": 3,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "237111721106896",
-   "name": "用户6896",
+   "name": "都来单打东契奇",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "237571644039271",
-   "name": "用户9271",
+   "name": "胖爺",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "237649490419434",
-   "name": "用户9434",
+   "name": "嘿嘿哈哈嘻嘻哇哇",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "237868843874547",
-   "name": "用户4547",
+   "name": "波特兰少帅",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "239039594040017",
-   "name": "用户0017",
+   "name": "会议室的勒布朗",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "24033705270746",
-   "name": "用户0746",
+   "name": "TMACurry7",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "241154980080838",
-   "name": "用户0838",
+   "name": "心宽体胖瘦不下来",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "243541115082460",
-   "name": "用户2460",
+   "name": "i.KG",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 0
   },
   {
    "id": "245278353104426",
-   "name": "用户4426",
+   "name": "丛林中的鼠尾草",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "245841379218477",
-   "name": "用户8477",
+   "name": "一盏残茶",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "247348773863561",
-   "name": "用户3561",
+   "name": "ArjenMeg10",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 0,
+   "is_focus": false,
+   "category": 4,
    "step": 2
   },
   {
    "id": "248867260560098",
-   "name": "用户0098",
+   "name": "久丶Boss",
    "posts": 3,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "249559351557110",
-   "name": "用户7110",
+   "name": "喝大瓶脉动",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": true,
+   "category": 9,
    "step": 12
   },
   {
    "id": "249892234879435",
-   "name": "用户9435",
+   "name": "sexy杜",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "25101086455564",
-   "name": "用户5564",
+   "name": "醋味噌凉拌鱿鱼",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "251960405166314",
-   "name": "用户6314",
+   "name": "L嘤嘤速至",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "253990499572969",
-   "name": "用户2969",
+   "name": "緒山真寻",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "25508837016008",
-   "name": "用户6008",
+   "name": "拉风保罗跑",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "256331563036032",
-   "name": "用户6032",
+   "name": "东帝汶男子国家足球队",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 5,
-   "step": 12
-  },
-  {
-   "id": "256440093862160",
-   "name": "用户2160",
-   "posts": 1,
-   "value": 29,
-   "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 0,
    "step": 12
   },
   {
    "id": "257854072362061",
-   "name": "用户2061",
+   "name": "亲爱的zui",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "259653387923251",
-   "name": "用户3251",
+   "name": "Yustin",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "261300119009211",
-   "name": "用户9211",
+   "name": "用户1545172527",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "261721058869431",
-   "name": "用户9431",
+   "name": "姐夫J格林",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "262505322956487",
-   "name": "用户6487",
+   "name": "RayDg",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
-   "step": 12
-  },
-  {
-   "id": "26969044656410",
-   "name": "用户6410",
-   "posts": 2,
-   "value": 29,
-   "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "271505341601400",
-   "name": "用户1400",
+   "name": "库里的小話筒",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
-   "step": 12
-  },
-  {
-   "id": "27223766834434",
-   "name": "用户4434",
-   "posts": 1,
-   "value": 29,
-   "symbolSize": 14.281134971529434,
-   "category": 5,
-   "step": 12
-  },
-  {
-   "id": "275251650614285",
-   "name": "用户4285",
-   "posts": 1,
-   "value": 29,
-   "symbolSize": 14.281134971529434,
-   "category": 5,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "276286961290460",
-   "name": "用户0460",
+   "name": "吹西吹西",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "276800762647747",
-   "name": "用户7747",
+   "name": "11投0中湖人依然领先",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 3,
+   "is_focus": false,
+   "category": 14,
    "step": 12
   },
   {
    "id": "280516518789675",
-   "name": "用户9675",
+   "name": "赵胖胖zzz",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
-   "step": 12
-  },
-  {
-   "id": "280927712519974",
-   "name": "用户9974",
-   "posts": 1,
-   "value": 29,
-   "symbolSize": 14.281134971529434,
-   "category": 10,
-   "step": 12
-  },
-  {
-   "id": "28781243874967",
-   "name": "用户4967",
-   "posts": 1,
-   "value": 29,
-   "symbolSize": 14.281134971529434,
-   "category": 4,
-   "step": 12
-  },
-  {
-   "id": "29210699734594",
-   "name": "用户4594",
-   "posts": 2,
-   "value": 29,
-   "symbolSize": 14.281134971529434,
-   "category": 2,
-   "step": 12
-  },
-  {
-   "id": "29879637483171",
-   "name": "用户3171",
-   "posts": 1,
-   "value": 29,
-   "symbolSize": 14.281134971529434,
+   "is_focus": false,
    "category": 3,
    "step": 12
   },
   {
-   "id": "33037275467327",
-   "name": "用户7327",
+   "id": "280927712519974",
+   "name": "虎扑JR000000018",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
+   "step": 12
+  },
+  {
+   "id": "28781243874967",
+   "name": "MindTransform",
+   "posts": 1,
+   "value": 29,
+   "symbolSize": 14.281134971529434,
+   "is_focus": false,
+   "category": 3,
+   "step": 12
+  },
+  {
+   "id": "29210699734594",
+   "name": "滚水6脚",
+   "posts": 2,
+   "value": 29,
+   "symbolSize": 14.281134971529434,
+   "is_focus": false,
+   "category": 9,
+   "step": 12
+  },
+  {
+   "id": "29879637483171",
+   "name": "戴拿站左边",
+   "posts": 1,
+   "value": 29,
+   "symbolSize": 14.281134971529434,
+   "is_focus": false,
+   "category": 14,
+   "step": 12
+  },
+  {
+   "id": "33037275467327",
+   "name": "走进hc",
+   "posts": 1,
+   "value": 29,
+   "symbolSize": 14.281134971529434,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "33563116075959",
-   "name": "用户5959",
+   "name": "美特四",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "34805463325285",
-   "name": "用户5285",
+   "name": "NBA超巨凯文杜兰特",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 4,
+   "is_focus": false,
+   "category": 3,
    "step": 12
   },
   {
    "id": "40811995568981",
-   "name": "用户8981",
+   "name": "松花江边",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "41101890587983",
-   "name": "用户7983",
+   "name": "帽小红",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "44198261587257",
-   "name": "用户7257",
+   "name": "的不我呐哒咋啦咖fm",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
    "step": 12
   },
   {
    "id": "44221735173611",
-   "name": "用户3611",
+   "name": "奧斯特絡夫斯基",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "51926760065332",
-   "name": "用户5332",
+   "name": "不会做饭的工人不是好医生",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "62131040025754",
-   "name": "用户5754",
+   "name": "优秀的贾巴里",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": true,
+   "category": 11,
    "step": 12
   },
   {
    "id": "68707490086832",
-   "name": "用户6832",
+   "name": "冲吧小吉",
    "posts": 1,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "70683708804478",
-   "name": "用户4478",
+   "name": "七宗罪x",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 2,
+   "is_focus": false,
+   "category": 9,
    "step": 12
   },
   {
    "id": "71872998009134",
-   "name": "用户9134",
+   "name": "中国篮球没有希望",
    "posts": 2,
    "value": 29,
    "symbolSize": 14.281134971529434,
-   "category": 10,
+   "is_focus": false,
+   "category": 11,
+   "step": 12
+  },
+  {
+   "id": "68590015127727",
+   "name": "虎扑JR1808770141",
+   "posts": 3,
+   "value": 25,
+   "symbolSize": 13.810719380166278,
+   "is_focus": true,
+   "category": 15,
+   "step": 12
+  },
+  {
+   "id": "25859225850624",
+   "name": "什锦饼干",
+   "posts": 2,
+   "value": 23,
+   "symbolSize": 13.559904378580448,
+   "is_focus": true,
+   "category": 13,
+   "step": 12
+  },
+  {
+   "id": "176779504987639",
+   "name": "哈登康康uzi",
+   "posts": 1,
+   "value": 21,
+   "symbolSize": 13.29678210688221,
+   "is_focus": true,
+   "category": 6,
+   "step": 12
+  },
+  {
+   "id": "80644064253745",
+   "name": "梅球王和库萌神",
+   "posts": 4,
+   "value": 19,
+   "symbolSize": 13.019481763818078,
+   "is_focus": true,
+   "category": 8,
+   "step": 12
+  },
+  {
+   "id": "136011936318462",
+   "name": "虎扑JR1010527151",
+   "posts": 2,
+   "value": 17,
+   "symbolSize": 12.725613092336724,
+   "is_focus": true,
+   "category": 13,
+   "step": 12
+  },
+  {
+   "id": "87505829481086",
+   "name": "虎扑JR0801776904",
+   "posts": 2,
+   "value": 16,
+   "symbolSize": 12.571523605095194,
+   "is_focus": true,
+   "category": 6,
+   "step": 12
+  },
+  {
+   "id": "185879132534788",
+   "name": "肥美的肉体",
+   "posts": 2,
+   "value": 15,
+   "symbolSize": 12.412040641205014,
+   "is_focus": true,
+   "category": 6,
+   "step": 11
+  },
+  {
+   "id": "136887961939668",
+   "name": "虎扑JR1728829349",
+   "posts": 1,
+   "value": 14,
+   "symbolSize": 12.246595696805961,
+   "is_focus": true,
+   "category": 1,
+   "step": 8
+  },
+  {
+   "id": "185314423289801",
+   "name": "DrStrangeLove",
+   "posts": 1,
+   "value": 4,
+   "symbolSize": 9.985705572917784,
+   "is_focus": true,
+   "category": 7,
+   "step": 12
+  },
+  {
+   "id": "95004524563617",
+   "name": "香菜不吃考研IKUN版",
+   "posts": 2,
+   "value": 0,
+   "symbolSize": 9,
+   "is_focus": true,
+   "category": 16,
    "step": 12
   }
  ],
  "links": [
+  {
+   "source": "185879132534788",
+   "target": "80174499202860",
+   "value": 1,
+   "step": 11
+  },
   {
    "source": "177376349041162",
    "target": "97257845917978",
@@ -5331,48 +5637,6 @@
    "step": 2
   },
   {
-   "source": "135989362083025",
-   "target": "161100274594190",
-   "value": 1,
-   "step": 10
-  },
-  {
-   "source": "135989362083025",
-   "target": "181670404850489",
-   "value": 1,
-   "step": 10
-  },
-  {
-   "source": "135989362083025",
-   "target": "211381570340824",
-   "value": 2,
-   "step": 10
-  },
-  {
-   "source": "135989362083025",
-   "target": "231913109124436",
-   "value": 1,
-   "step": 10
-  },
-  {
-   "source": "135989362083025",
-   "target": "277461130380609",
-   "value": 1,
-   "step": 10
-  },
-  {
-   "source": "135989362083025",
-   "target": "4321763962792",
-   "value": 1,
-   "step": 10
-  },
-  {
-   "source": "135989362083025",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 10
-  },
-  {
    "source": "161100274594190",
    "target": "181670404850489",
    "value": 1,
@@ -5398,14 +5662,14 @@
   },
   {
    "source": "161100274594190",
-   "target": "4321763962792",
+   "target": "39956873426215",
    "value": 1,
    "step": 10
   },
   {
    "source": "161100274594190",
-   "target": "79730222460518",
-   "value": 2,
+   "target": "4321763962792",
+   "value": 1,
    "step": 10
   },
   {
@@ -5428,13 +5692,13 @@
   },
   {
    "source": "181670404850489",
-   "target": "4321763962792",
+   "target": "39956873426215",
    "value": 1,
    "step": 10
   },
   {
    "source": "181670404850489",
-   "target": "79730222460518",
+   "target": "4321763962792",
    "value": 1,
    "step": 10
   },
@@ -5452,13 +5716,13 @@
   },
   {
    "source": "211381570340824",
-   "target": "4321763962792",
+   "target": "39956873426215",
    "value": 1,
    "step": 10
   },
   {
    "source": "211381570340824",
-   "target": "79730222460518",
+   "target": "4321763962792",
    "value": 1,
    "step": 10
   },
@@ -5470,13 +5734,19 @@
   },
   {
    "source": "231913109124436",
-   "target": "4321763962792",
+   "target": "39956873426215",
    "value": 1,
    "step": 10
   },
   {
    "source": "231913109124436",
-   "target": "79730222460518",
+   "target": "4321763962792",
+   "value": 1,
+   "step": 10
+  },
+  {
+   "source": "277461130380609",
+   "target": "39956873426215",
    "value": 1,
    "step": 10
   },
@@ -5487,14 +5757,8 @@
    "step": 10
   },
   {
-   "source": "277461130380609",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 10
-  },
-  {
-   "source": "4321763962792",
-   "target": "79730222460518",
+   "source": "39956873426215",
+   "target": "4321763962792",
    "value": 1,
    "step": 10
   },
@@ -5542,12 +5806,6 @@
   },
   {
    "source": "100593930408380",
-   "target": "135989362083025",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "100593930408380",
    "target": "141148438560307",
    "value": 1,
    "step": 8
@@ -5710,12 +5968,6 @@
   },
   {
    "source": "101170763816218",
-   "target": "135989362083025",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "101170763816218",
    "target": "141148438560307",
    "value": 1,
    "step": 8
@@ -5872,12 +6124,6 @@
   },
   {
    "source": "102979578684955",
-   "target": "135989362083025",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "102979578684955",
    "target": "141148438560307",
    "value": 1,
    "step": 8
@@ -6028,12 +6274,6 @@
   },
   {
    "source": "109243699678658",
-   "target": "135989362083025",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "109243699678658",
    "target": "141148438560307",
    "value": 1,
    "step": 8
@@ -6178,12 +6418,6 @@
   },
   {
    "source": "109366219769256",
-   "target": "135989362083025",
-   "value": 1,
-   "step": 9
-  },
-  {
-   "source": "109366219769256",
    "target": "141148438560307",
    "value": 1,
    "step": 9
@@ -6322,12 +6556,6 @@
   },
   {
    "source": "113584727225185",
-   "target": "135989362083025",
-   "value": 1,
-   "step": 9
-  },
-  {
-   "source": "113584727225185",
    "target": "141148438560307",
    "value": 1,
    "step": 9
@@ -6460,12 +6688,6 @@
   },
   {
    "source": "117781964880643",
-   "target": "135989362083025",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "117781964880643",
    "target": "141148438560307",
    "value": 1,
    "step": 8
@@ -6592,12 +6814,6 @@
   },
   {
    "source": "129463128792292",
-   "target": "135989362083025",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "129463128792292",
    "target": "141148438560307",
    "value": 1,
    "step": 8
@@ -6718,132 +6934,6 @@
   },
   {
    "source": "129463128792292",
-   "target": "21753125089401",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "141148438560307",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "147296092574643",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "148738309810103",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "150525139079681",
-   "value": 1,
-   "step": 9
-  },
-  {
-   "source": "135989362083025",
-   "target": "15248619132608",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "156400992966258",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "158200680673584",
-   "value": 1,
-   "step": 9
-  },
-  {
-   "source": "135989362083025",
-   "target": "159378241750146",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "163919182898903",
-   "value": 1,
-   "step": 9
-  },
-  {
-   "source": "135989362083025",
-   "target": "164582732104625",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "177224883525809",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "177598016612729",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "181260730612877",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "185354410474752",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "190261892370655",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "196020412386998",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "201415915502678",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "202527130038556",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "207458739682096",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "135989362083025",
-   "target": "213958748359697",
-   "value": 1,
-   "step": 9
-  },
-  {
-   "source": "135989362083025",
    "target": "21753125089401",
    "value": 1,
    "step": 8
@@ -13365,13 +13455,19 @@
    "step": 12
   },
   {
-   "source": "104825346299921",
-   "target": "64068691909361",
+   "source": "129770774082874",
+   "target": "176779504987639",
    "value": 1,
    "step": 12
   },
   {
    "source": "129770774082874",
+   "target": "22528581368474",
+   "value": 1,
+   "step": 12
+  },
+  {
+   "source": "176779504987639",
    "target": "22528581368474",
    "value": 1,
    "step": 12
@@ -13401,6 +13497,12 @@
    "step": 12
   },
   {
+   "source": "103711074225468",
+   "target": "87505829481086",
+   "value": 1,
+   "step": 12
+  },
+  {
    "source": "180752621351394",
    "target": "193172409664412",
    "value": 1,
@@ -13419,6 +13521,12 @@
    "step": 12
   },
   {
+   "source": "180752621351394",
+   "target": "87505829481086",
+   "value": 1,
+   "step": 12
+  },
+  {
    "source": "193172409664412",
    "target": "251900050322144",
    "value": 1,
@@ -13431,8 +13539,26 @@
    "step": 12
   },
   {
+   "source": "193172409664412",
+   "target": "87505829481086",
+   "value": 1,
+   "step": 12
+  },
+  {
    "source": "251900050322144",
    "target": "262565491402845",
+   "value": 1,
+   "step": 12
+  },
+  {
+   "source": "251900050322144",
+   "target": "87505829481086",
+   "value": 1,
+   "step": 12
+  },
+  {
+   "source": "262565491402845",
+   "target": "87505829481086",
    "value": 1,
    "step": 12
   },
@@ -18700,12 +18826,6 @@
   },
   {
    "source": "107384373147446",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "107384373147446",
    "target": "18795325813919",
    "value": 1,
    "step": 12
@@ -18749,30 +18869,6 @@
   {
    "source": "107384373147446",
    "target": "256331563036032",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "107384373147446",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "107384373147446",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "107384373147446",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "107384373147446",
-   "target": "275251650614285",
    "value": 1,
    "step": 12
   },
@@ -18814,12 +18910,6 @@
   },
   {
    "source": "119775634277419",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "119775634277419",
    "target": "18795325813919",
    "value": 1,
    "step": 12
@@ -18863,30 +18953,6 @@
   {
    "source": "119775634277419",
    "target": "256331563036032",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "119775634277419",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "119775634277419",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "119775634277419",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "119775634277419",
-   "target": "275251650614285",
    "value": 1,
    "step": 12
   },
@@ -18922,12 +18988,6 @@
   },
   {
    "source": "120434727088600",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "120434727088600",
    "target": "18795325813919",
    "value": 1,
    "step": 12
@@ -18971,30 +19031,6 @@
   {
    "source": "120434727088600",
    "target": "256331563036032",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "120434727088600",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "120434727088600",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "120434727088600",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "120434727088600",
-   "target": "275251650614285",
    "value": 1,
    "step": 12
   },
@@ -19024,12 +19060,6 @@
   },
   {
    "source": "120803390146408",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "120803390146408",
    "target": "18795325813919",
    "value": 1,
    "step": 12
@@ -19073,30 +19103,6 @@
   {
    "source": "120803390146408",
    "target": "256331563036032",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "120803390146408",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "120803390146408",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "120803390146408",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "120803390146408",
-   "target": "275251650614285",
    "value": 1,
    "step": 12
   },
@@ -19120,12 +19126,6 @@
   },
   {
    "source": "134008171609547",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "134008171609547",
    "target": "18795325813919",
    "value": 1,
    "step": 12
@@ -19169,30 +19169,6 @@
   {
    "source": "134008171609547",
    "target": "256331563036032",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "134008171609547",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "134008171609547",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "134008171609547",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "134008171609547",
-   "target": "275251650614285",
    "value": 1,
    "step": 12
   },
@@ -19210,12 +19186,6 @@
   },
   {
    "source": "148127552888389",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "148127552888389",
    "target": "18795325813919",
    "value": 1,
    "step": 12
@@ -19259,30 +19229,6 @@
   {
    "source": "148127552888389",
    "target": "256331563036032",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "148127552888389",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "148127552888389",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "148127552888389",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "148127552888389",
-   "target": "275251650614285",
    "value": 1,
    "step": 12
   },
@@ -19294,12 +19240,6 @@
   },
   {
    "source": "151515081316035",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "151515081316035",
    "target": "18795325813919",
    "value": 1,
    "step": 12
@@ -19343,36 +19283,6 @@
   {
    "source": "151515081316035",
    "target": "256331563036032",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "151515081316035",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "151515081316035",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "151515081316035",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "151515081316035",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "15531598079427",
-   "target": "176027366054843",
    "value": 1,
    "step": 12
   },
@@ -19425,102 +19335,6 @@
    "step": 12
   },
   {
-   "source": "15531598079427",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "15531598079427",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "15531598079427",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "15531598079427",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "18795325813919",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "201780626444904",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "20771213872038",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "2185694064851",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "237050025956768",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "239039594040017",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "245841379218477",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "256331563036032",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
    "source": "18795325813919",
    "target": "201780626444904",
    "value": 1,
@@ -19563,30 +19377,6 @@
    "step": 12
   },
   {
-   "source": "18795325813919",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "18795325813919",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "18795325813919",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "18795325813919",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
    "source": "201780626444904",
    "target": "20771213872038",
    "value": 1,
@@ -19623,30 +19413,6 @@
    "step": 12
   },
   {
-   "source": "201780626444904",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "201780626444904",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "201780626444904",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "201780626444904",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
    "source": "20771213872038",
    "target": "2185694064851",
    "value": 1,
@@ -19677,30 +19443,6 @@
    "step": 12
   },
   {
-   "source": "20771213872038",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "20771213872038",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "20771213872038",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "20771213872038",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
    "source": "2185694064851",
    "target": "237050025956768",
    "value": 1,
@@ -19725,30 +19467,6 @@
    "step": 12
   },
   {
-   "source": "2185694064851",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "2185694064851",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "2185694064851",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "2185694064851",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
    "source": "237050025956768",
    "target": "239039594040017",
    "value": 1,
@@ -19767,30 +19485,6 @@
    "step": 12
   },
   {
-   "source": "237050025956768",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "237050025956768",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "237050025956768",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "237050025956768",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
    "source": "239039594040017",
    "target": "245841379218477",
    "value": 1,
@@ -19803,116 +19497,8 @@
    "step": 12
   },
   {
-   "source": "239039594040017",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "239039594040017",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "239039594040017",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "239039594040017",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
    "source": "245841379218477",
    "target": "256331563036032",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "245841379218477",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "245841379218477",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "245841379218477",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "245841379218477",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "256331563036032",
-   "target": "256440093862160",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "256331563036032",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "256331563036032",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "256331563036032",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "256440093862160",
-   "target": "26969044656410",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "256440093862160",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "256440093862160",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "26969044656410",
-   "target": "27223766834434",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "26969044656410",
-   "target": "275251650614285",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "27223766834434",
-   "target": "275251650614285",
    "value": 1,
    "step": 12
   },
@@ -19924,12 +19510,6 @@
   },
   {
    "source": "138353891234542",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "138353891234542",
    "target": "222385565357635",
    "value": 1,
    "step": 12
@@ -19942,30 +19522,12 @@
   },
   {
    "source": "173237934121278",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "173237934121278",
    "target": "222385565357635",
    "value": 1,
    "step": 12
   },
   {
    "source": "173237934121278",
-   "target": "258796999337945",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "222385565357635",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
    "target": "258796999337945",
    "value": 1,
    "step": 12
@@ -19974,24 +19536,6 @@
    "source": "222385565357635",
    "target": "258796999337945",
    "value": 2,
-   "step": 12
-  },
-  {
-   "source": "104825346299921",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "104825346299921",
-   "target": "19961417474588",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "176027366054843",
-   "target": "19961417474588",
-   "value": 1,
    "step": 12
   },
   {
@@ -20009,6 +19553,12 @@
   {
    "source": "105402052851469",
    "target": "113400267972364",
+   "value": 1,
+   "step": 12
+  },
+  {
+   "source": "103388303055668",
+   "target": "115220456008730",
    "value": 1,
    "step": 12
   },
@@ -20031,6 +19581,12 @@
    "step": 12
   },
   {
+   "source": "152084212203614",
+   "target": "25859225850624",
+   "value": 1,
+   "step": 12
+  },
+  {
    "source": "167732088458076",
    "target": "58603478692340",
    "value": 1,
@@ -20045,6 +19601,24 @@
   {
    "source": "152084212203614",
    "target": "167732088458076",
+   "value": 1,
+   "step": 12
+  },
+  {
+   "source": "136011936318462",
+   "target": "14720556820566",
+   "value": 1,
+   "step": 12
+  },
+  {
+   "source": "136011936318462",
+   "target": "229153196356480",
+   "value": 1,
+   "step": 12
+  },
+  {
+   "source": "136011936318462",
+   "target": "51854123476106",
    "value": 1,
    "step": 12
   },
@@ -20074,8 +19648,8 @@
   },
   {
    "source": "120687505148305",
-   "target": "52501701678707",
-   "value": 2,
+   "target": "68590015127727",
+   "value": 1,
    "step": 12
   },
   {
@@ -20086,14 +19660,14 @@
   },
   {
    "source": "149776038850800",
-   "target": "52501701678707",
-   "value": 2,
+   "target": "68590015127727",
+   "value": 1,
    "step": 12
   },
   {
    "source": "50802281575610",
-   "target": "52501701678707",
-   "value": 2,
+   "target": "68590015127727",
+   "value": 1,
    "step": 12
   },
   {
@@ -20103,12 +19677,6 @@
    "step": 12
   },
   {
-   "source": "203895222473773",
-   "target": "52501701678707",
-   "value": 2,
-   "step": 12
-  },
-  {
    "source": "150401451951404",
    "target": "203895222473773",
    "value": 1,
@@ -20121,34 +19689,10 @@
    "step": 12
   },
   {
-   "source": "150401451951404",
-   "target": "52501701678707",
-   "value": 1,
-   "step": 12
-  },
-  {
    "source": "203895222473773",
    "target": "50802281575610",
    "value": 1,
    "step": 12
-  },
-  {
-   "source": "54755069374101",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 6
-  },
-  {
-   "source": "50986638722569",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 9
-  },
-  {
-   "source": "135989362083025",
-   "target": "216587176987581",
-   "value": 1,
-   "step": 20
   },
   {
    "source": "129621056974444",
@@ -20193,18 +19737,6 @@
    "step": 20
   },
   {
-   "source": "152741965517827",
-   "target": "38473770326557",
-   "value": 2,
-   "step": 13
-  },
-  {
-   "source": "22528581368474",
-   "target": "38473770326557",
-   "value": 1,
-   "step": 20
-  },
-  {
    "source": "115240215085966",
    "target": "11587387240126",
    "value": 1,
@@ -20217,28 +19749,10 @@
    "step": 17
   },
   {
-   "source": "115240215085966",
-   "target": "38473770326557",
-   "value": 1,
-   "step": 17
-  },
-  {
    "source": "11587387240126",
    "target": "225061070004459",
    "value": 1,
    "step": 19
-  },
-  {
-   "source": "11587387240126",
-   "target": "38473770326557",
-   "value": 1,
-   "step": 19
-  },
-  {
-   "source": "225061070004459",
-   "target": "38473770326557",
-   "value": 1,
-   "step": 17
   },
   {
    "source": "100250904713633",
@@ -20254,12 +19768,6 @@
   },
   {
    "source": "100250904713633",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "100250904713633",
    "target": "74231647555141",
    "value": 1,
    "step": 20
@@ -20278,12 +19786,6 @@
   },
   {
    "source": "16220141172731",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "16220141172731",
    "target": "74231647555141",
    "value": 1,
    "step": 20
@@ -20296,30 +19798,12 @@
   },
   {
    "source": "176674274599424",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "176674274599424",
    "target": "74231647555141",
    "value": 1,
    "step": 20
   },
   {
    "source": "176674274599424",
-   "target": "98477491351287",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "264673827565295",
-   "target": "74231647555141",
-   "value": 2,
-   "step": 20
-  },
-  {
-   "source": "264673827565295",
    "target": "98477491351287",
    "value": 1,
    "step": 20
@@ -20355,12 +19839,6 @@
    "step": 20
   },
   {
-   "source": "143106738878300",
-   "target": "192286113181506",
-   "value": 1,
-   "step": 19
-  },
-  {
    "source": "162671861146032",
    "target": "8144209454068",
    "value": 1,
@@ -20377,30 +19855,6 @@
    "target": "97257845917978",
    "value": 1,
    "step": 18
-  },
-  {
-   "source": "104825346299921",
-   "target": "128902804159132",
-   "value": 1,
-   "step": 4
-  },
-  {
-   "source": "104825346299921",
-   "target": "129463128792292",
-   "value": 1,
-   "step": 4
-  },
-  {
-   "source": "104825346299921",
-   "target": "16220141172731",
-   "value": 1,
-   "step": 4
-  },
-  {
-   "source": "104825346299921",
-   "target": "231913109124436",
-   "value": 1,
-   "step": 4
   },
   {
    "source": "128902804159132",
@@ -20439,18 +19893,6 @@
    "step": 4
   },
   {
-   "source": "157801896369449",
-   "target": "209858176894596",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "157801896369449",
-   "target": "260124551720782",
-   "value": 1,
-   "step": 20
-  },
-  {
    "source": "209858176894596",
    "target": "260124551720782",
    "value": 2,
@@ -20464,7 +19906,7 @@
   },
   {
    "source": "10224174383095",
-   "target": "278759578895334",
+   "target": "220544479112073",
    "value": 1,
    "step": 20
   },
@@ -20476,7 +19918,7 @@
   },
   {
    "source": "122102068990639",
-   "target": "278759578895334",
+   "target": "220544479112073",
    "value": 1,
    "step": 20
   },
@@ -20487,7 +19929,7 @@
    "step": 20
   },
   {
-   "source": "278759578895334",
+   "source": "220544479112073",
    "target": "8144209454068",
    "value": 1,
    "step": 20
@@ -20530,51 +19972,21 @@
   },
   {
    "source": "207458739682096",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 16
-  },
-  {
-   "source": "207458739682096",
    "target": "9556285977609",
    "value": 1,
    "step": 16
-  },
-  {
-   "source": "79730222460518",
-   "target": "9556285977609",
-   "value": 1,
-   "step": 15
-  },
-  {
-   "source": "157801896369449",
-   "target": "44974465864462",
-   "value": 2,
-   "step": 20
-  },
-  {
-   "source": "165884803515112",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "165884803515112",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 8
-  },
-  {
-   "source": "264673827565295",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 8
   },
   {
    "source": "11587387240126",
    "target": "29680959651668",
    "value": 1,
-   "step": 24
+   "step": 23
+  },
+  {
+   "source": "181892437805207",
+   "target": "248709199044950",
+   "value": 1,
+   "step": 7
   },
   {
    "source": "181892437805207",
@@ -20583,14 +19995,8 @@
    "step": 14
   },
   {
-   "source": "181892437805207",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 7
-  },
-  {
-   "source": "35358642582437",
-   "target": "79730222460518",
+   "source": "248709199044950",
+   "target": "35358642582437",
    "value": 1,
    "step": 14
   },
@@ -20599,36 +20005,6 @@
    "target": "250610364055618",
    "value": 1,
    "step": 5
-  },
-  {
-   "source": "128902804159132",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 5
-  },
-  {
-   "source": "250610364055618",
-   "target": "79730222460518",
-   "value": 2,
-   "step": 5
-  },
-  {
-   "source": "135989362083025",
-   "target": "143106738878300",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "135989362083025",
-   "target": "180752621351394",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "135989362083025",
-   "target": "225487820594420",
-   "value": 1,
-   "step": 20
   },
   {
    "source": "143106738878300",
@@ -20665,42 +20041,6 @@
    "target": "225487820594420",
    "value": 1,
    "step": 20
-  },
-  {
-   "source": "120478579766419",
-   "target": "129599798994448",
-   "value": 1,
-   "step": 17
-  },
-  {
-   "source": "120478579766419",
-   "target": "133112273022618",
-   "value": 1,
-   "step": 17
-  },
-  {
-   "source": "120478579766419",
-   "target": "162671861146032",
-   "value": 1,
-   "step": 17
-  },
-  {
-   "source": "120478579766419",
-   "target": "177376349041162",
-   "value": 1,
-   "step": 17
-  },
-  {
-   "source": "120478579766419",
-   "target": "264043886043683",
-   "value": 1,
-   "step": 17
-  },
-  {
-   "source": "120478579766419",
-   "target": "50986638722569",
-   "value": 1,
-   "step": 17
   },
   {
    "source": "129599798994448",
@@ -20847,12 +20187,6 @@
    "step": 20
   },
   {
-   "source": "264673827565295",
-   "target": "98918015000066",
-   "value": 1,
-   "step": 20
-  },
-  {
    "source": "74231647555141",
    "target": "98918015000066",
    "value": 1,
@@ -20889,12 +20223,6 @@
    "step": 20
   },
   {
-   "source": "122102068990639",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 20
-  },
-  {
    "source": "161100274594190",
    "target": "161489873887312",
    "value": 1,
@@ -20937,12 +20265,6 @@
    "step": 20
   },
   {
-   "source": "161489873887312",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 20
-  },
-  {
    "source": "176674274599424",
    "target": "177224883525809",
    "value": 1,
@@ -20955,26 +20277,8 @@
    "step": 20
   },
   {
-   "source": "176674274599424",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 20
-  },
-  {
    "source": "177224883525809",
    "target": "260124551720782",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "177224883525809",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "260124551720782",
-   "target": "79730222460518",
    "value": 1,
    "step": 20
   },
@@ -20997,30 +20301,6 @@
    "step": 18
   },
   {
-   "source": "157801896369449",
-   "target": "192286113181506",
-   "value": 2,
-   "step": 4
-  },
-  {
-   "source": "157801896369449",
-   "target": "58206074872363",
-   "value": 2,
-   "step": 19
-  },
-  {
-   "source": "192286113181506",
-   "target": "44974465864462",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "192286113181506",
-   "target": "58206074872363",
-   "value": 1,
-   "step": 20
-  },
-  {
    "source": "44974465864462",
    "target": "58206074872363",
    "value": 1,
@@ -21030,23 +20310,11 @@
    "source": "193346725398543",
    "target": "234793518116065",
    "value": 1,
-   "step": 25
-  },
-  {
-   "source": "193346725398543",
-   "target": "38473770326557",
-   "value": 1,
-   "step": 25
+   "step": 24
   },
   {
    "source": "193346725398543",
    "target": "98918015000066",
-   "value": 1,
-   "step": 26
-  },
-  {
-   "source": "234793518116065",
-   "target": "38473770326557",
    "value": 1,
    "step": 25
   },
@@ -21054,13 +20322,7 @@
    "source": "234793518116065",
    "target": "98918015000066",
    "value": 1,
-   "step": 26
-  },
-  {
-   "source": "38473770326557",
-   "target": "98918015000066",
-   "value": 1,
-   "step": 26
+   "step": 25
   },
   {
    "source": "114573286269938",
@@ -21076,12 +20338,6 @@
   },
   {
    "source": "114573286269938",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 21
-  },
-  {
-   "source": "114573286269938",
    "target": "29680959651668",
    "value": 1,
    "step": 21
@@ -21100,12 +20356,6 @@
   },
   {
    "source": "206147628722693",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "206147628722693",
    "target": "29680959651668",
    "value": 1,
    "step": 20
@@ -21118,12 +20368,6 @@
   },
   {
    "source": "216587176987581",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 22
-  },
-  {
-   "source": "216587176987581",
    "target": "29680959651668",
    "value": 1,
    "step": 22
@@ -21133,18 +20377,6 @@
    "target": "81443886681125",
    "value": 1,
    "step": 22
-  },
-  {
-   "source": "264673827565295",
-   "target": "29680959651668",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "264673827565295",
-   "target": "81443886681125",
-   "value": 1,
-   "step": 20
   },
   {
    "source": "29680959651668",
@@ -21154,18 +20386,6 @@
   },
   {
    "source": "114540048789208",
-   "target": "38473770326557",
-   "value": 1,
-   "step": 17
-  },
-  {
-   "source": "114540048789208",
-   "target": "54755069374101",
-   "value": 1,
-   "step": 17
-  },
-  {
-   "source": "38473770326557",
    "target": "54755069374101",
    "value": 1,
    "step": 17
@@ -21201,12 +20421,6 @@
    "step": 17
   },
   {
-   "source": "114540048789208",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 17
-  },
-  {
    "source": "201547682277838",
    "target": "225061070004459",
    "value": 1,
@@ -21231,12 +20445,6 @@
    "step": 17
   },
   {
-   "source": "201547682277838",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 17
-  },
-  {
    "source": "225061070004459",
    "target": "250610364055618",
    "value": 1,
@@ -21255,12 +20463,6 @@
    "step": 17
   },
   {
-   "source": "225061070004459",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 17
-  },
-  {
    "source": "250610364055618",
    "target": "264043886043683",
    "value": 1,
@@ -21275,48 +20477,6 @@
   {
    "source": "264043886043683",
    "target": "75786781963901",
-   "value": 1,
-   "step": 17
-  },
-  {
-   "source": "264043886043683",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 16
-  },
-  {
-   "source": "75786781963901",
-   "target": "79730222460518",
-   "value": 2,
-   "step": 17
-  },
-  {
-   "source": "120478579766419",
-   "target": "181892437805207",
-   "value": 1,
-   "step": 17
-  },
-  {
-   "source": "120478579766419",
-   "target": "209858176894596",
-   "value": 1,
-   "step": 17
-  },
-  {
-   "source": "120478579766419",
-   "target": "251900050322144",
-   "value": 1,
-   "step": 17
-  },
-  {
-   "source": "120478579766419",
-   "target": "260124551720782",
-   "value": 1,
-   "step": 17
-  },
-  {
-   "source": "120478579766419",
-   "target": "262231365810513",
    "value": 1,
    "step": 17
   },
@@ -21375,12 +20535,6 @@
    "step": 16
   },
   {
-   "source": "120478579766419",
-   "target": "181670404850489",
-   "value": 1,
-   "step": 20
-  },
-  {
    "source": "129621056974444",
    "target": "38047332743981",
    "value": 1,
@@ -21388,30 +20542,12 @@
   },
   {
    "source": "129621056974444",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 19
-  },
-  {
-   "source": "129621056974444",
    "target": "82698728394053",
    "value": 1,
    "step": 19
   },
   {
    "source": "38047332743981",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 18
-  },
-  {
-   "source": "38047332743981",
-   "target": "82698728394053",
-   "value": 1,
-   "step": 18
-  },
-  {
-   "source": "79730222460518",
    "target": "82698728394053",
    "value": 1,
    "step": 18
@@ -21420,19 +20556,7 @@
    "source": "152741965517827",
    "target": "24831212105911",
    "value": 1,
-   "step": 26
-  },
-  {
-   "source": "152741965517827",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 27
-  },
-  {
-   "source": "24831212105911",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 27
+   "step": 25
   },
   {
    "source": "150245909241241",
@@ -21459,24 +20583,6 @@
    "step": 20
   },
   {
-   "source": "237649427025505",
-   "target": "38473770326557",
-   "value": 1,
-   "step": 20
-  },
-  {
-   "source": "278759578895334",
-   "target": "75786781963901",
-   "value": 1,
-   "step": 23
-  },
-  {
-   "source": "278759578895334",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 23
-  },
-  {
    "source": "108501355430083",
    "target": "191016717547856",
    "value": 1,
@@ -21484,30 +20590,6 @@
   },
   {
    "source": "102928173380170",
-   "target": "157801896369449",
-   "value": 1,
-   "step": 4
-  },
-  {
-   "source": "102928173380170",
-   "target": "192286113181506",
-   "value": 1,
-   "step": 4
-  },
-  {
-   "source": "102928173380170",
-   "target": "208176662104535",
-   "value": 1,
-   "step": 4
-  },
-  {
-   "source": "157801896369449",
-   "target": "208176662104535",
-   "value": 1,
-   "step": 4
-  },
-  {
-   "source": "192286113181506",
    "target": "208176662104535",
    "value": 1,
    "step": 4
@@ -21583,6 +20665,30 @@
    "target": "208176662104535",
    "value": 1,
    "step": 17
+  },
+  {
+   "source": "220544479112073",
+   "target": "39956873426215",
+   "value": 1,
+   "step": 26
+  },
+  {
+   "source": "177224883525809",
+   "target": "203444605288211",
+   "value": 1,
+   "step": 18
+  },
+  {
+   "source": "177224883525809",
+   "target": "98918015000066",
+   "value": 1,
+   "step": 18
+  },
+  {
+   "source": "203444605288211",
+   "target": "98918015000066",
+   "value": 1,
+   "step": 18
   }
  ],
  "categories": [
@@ -21596,7 +20702,14 @@
   7,
   8,
   9,
-  10
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
  ],
  "timeline": {
   "steps": [
@@ -21607,138 +20720,133 @@
    },
    {
     "label": "2026-09-29",
-    "nodes": 29,
+    "nodes": 28,
     "edges": 378
    },
    {
     "label": "2026-09-30",
-    "nodes": 31,
+    "nodes": 30,
     "edges": 435
    },
    {
     "label": "2026-12-02",
-    "nodes": 34,
+    "nodes": 33,
     "edges": 435
    },
    {
     "label": "2026-12-03",
-    "nodes": 43,
-    "edges": 452
+    "nodes": 39,
+    "edges": 443
    },
    {
     "label": "2026-12-04",
-    "nodes": 44,
-    "edges": 455
+    "nodes": 40,
+    "edges": 444
    },
    {
     "label": "2026-12-07",
-    "nodes": 46,
-    "edges": 458
+    "nodes": 42,
+    "edges": 446
    },
    {
     "label": "2026-12-08",
-    "nodes": 47,
-    "edges": 459
+    "nodes": 44,
+    "edges": 447
    },
    {
     "label": "2026-12-09",
-    "nodes": 72,
-    "edges": 738
+    "nodes": 68,
+    "edges": 700
    },
    {
     "label": "2026-12-10",
-    "nodes": 79,
-    "edges": 898
+    "nodes": 75,
+    "edges": 853
    },
    {
     "label": "2026-12-11",
-    "nodes": 84,
-    "edges": 926
+    "nodes": 81,
+    "edges": 874
    },
    {
     "label": "2026-12-12",
-    "nodes": 85,
-    "edges": 926
+    "nodes": 83,
+    "edges": 875
    },
    {
     "label": "2026-12-13",
-    "nodes": 255,
-    "edges": 2930
+    "nodes": 256,
+    "edges": 2791
    },
    {
     "label": "2026-12-14",
     "nodes": 258,
-    "edges": 2931
+    "edges": 2791
    },
    {
     "label": "2026-12-15",
     "nodes": 258,
-    "edges": 2933
+    "edges": 2793
    },
    {
     "label": "2026-12-16",
     "nodes": 262,
-    "edges": 2935
+    "edges": 2794
    },
    {
     "label": "2026-12-17",
     "nodes": 272,
-    "edges": 2957
+    "edges": 2814
    },
    {
     "label": "2026-12-18",
-    "nodes": 280,
-    "edges": 3010
+    "nodes": 279,
+    "edges": 2848
    },
    {
     "label": "2026-12-19",
-    "nodes": 283,
-    "edges": 3019
+    "nodes": 284,
+    "edges": 2858
    },
    {
     "label": "2026-12-20",
-    "nodes": 289,
-    "edges": 3035
+    "nodes": 291,
+    "edges": 2870
    },
    {
     "label": "2026-12-21",
     "nodes": 300,
-    "edges": 3126
+    "edges": 2935
    },
    {
     "label": "2026-12-22 03",
     "nodes": 300,
-    "edges": 3130
+    "edges": 2938
    },
    {
     "label": "2026-12-22 04",
     "nodes": 300,
-    "edges": 3135
-   },
-   {
-    "label": "2026-12-22 05",
-    "nodes": 300,
-    "edges": 3137
+    "edges": 2942
    },
    {
     "label": "2026-12-22 08",
     "nodes": 300,
-    "edges": 3138
+    "edges": 2943
    },
    {
     "label": "2026-12-22 09",
     "nodes": 300,
-    "edges": 3141
+    "edges": 2944
    },
    {
     "label": "2026-12-22 10",
     "nodes": 300,
-    "edges": 3145
+    "edges": 2947
    },
    {
-    "label": "2026-12-22 12",
+    "label": "2026-12-22 15",
     "nodes": 300,
-    "edges": 3147
+    "edges": 2948
    }
   ],
   "max_date": "2026-12-22"

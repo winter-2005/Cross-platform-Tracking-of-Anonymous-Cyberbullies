@@ -34,6 +34,17 @@ def main():
         pass
     labels = {r["native_id"]: r for r in csv.DictReader(open(LABELS, encoding="utf-8-sig"))}
 
+    # 原始公开昵称（按 uid 取出现最多的非空作者名）
+    name_votes = collections.defaultdict(collections.Counter)
+    thread_title = {}
+    for r in rows:
+        uid0 = r.get("author_uid") or ""
+        nm = (r.get("author_name") or "").strip()
+        if uid0 and nm and nm != "楼主":
+            name_votes[uid0][nm] += 1
+        if r.get("tid") and r.get("title") and r["tid"] not in thread_title:
+            thread_title[r["tid"]] = r["title"]
+
     # 帖子热度：同帖回复数
     thread_size = collections.Counter(r["tid"] for r in rows)
     mx = max(thread_size.values()) or 1
@@ -71,7 +82,10 @@ def main():
             kd = kd_of(thread_size[r["tid"]], mx)
             c = cri_of(si_of(ls, ti), kd)
             p["hits"].append({"id": r["native_id"], "labels": ls, "cri": c,
-                              "verified": r["native_id"] in gold, "text": r["text"][:80]})
+                              "verified": r["native_id"] in gold, "text": r["text"][:120],
+                              "time": r.get("created_at") or "", "floor": r.get("floor"),
+                              "tid": r.get("tid") or "", "board": r.get("board") or "",
+                              "thread_title": thread_title.get(r.get("tid"), "")})
             p["max_cri"] = max(p["max_cri"], c)
             for l in ls:
                 p["labels"][l] += 1
@@ -91,12 +105,11 @@ def main():
 
     profiles = []
     for uid, p in prof.items():
-        if p["posts"] < 2:      # 只保留有重复行为的账号
-            continue
         peak = p["hours"].most_common(1)[0][0] if p["hours"] else None
+        real_name = name_votes[uid].most_common(1)[0][0] if name_votes[uid] else ("用户" + uid[-4:])
         profiles.append({
             "uid": uid,
-            "name": "用户" + uid[-4:],
+            "name": real_name,
             "posts": p["posts"],
             "threads": len(p["threads"]),
             "boards": dict(p["boards"]),
@@ -108,7 +121,7 @@ def main():
             "verified_count": sum(1 for h in p["hits"] if h["verified"]),
             "max_cri": round(p["max_cri"], 1),
             "labels": dict(p["labels"]),
-            "hits": p["hits"][:3],
+            "hits": sorted(p["hits"], key=lambda x: -x["cri"])[:5],
         })
     profiles.sort(key=lambda x: (-x["hit_count"], -x["max_cri"], -x["posts"]))
 
@@ -150,7 +163,7 @@ def main():
     json.dump(queue, open(f"{OUT_DIR}/queue.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 
-    print(f"账号画像 {len(profiles)} 个（发帖≥2）")
+    print(f"账号画像 {len(profiles)} 个（覆盖全部出现账号）")
     print(f"预警（仅已核）{len(alerts)} 条 | 分布: {collections.Counter(a['level'] for a in alerts)}")
     print(f"待核队列 {len(queue)} 条")
     for a in alerts[:6]:

@@ -58,8 +58,8 @@
     <div class="content">
       <div class="grid">
         <section class="panel span12">
-          <div class="head"><h2>研判结论 · 重点账号（落地到人）</h2><span class="n" id="pa-n"></span>
-            <span class="right">人工可研判 · 点击看画像 / 原帖 / 去研判</span></div>
+          <div class="head"><h2>研判结论 · 重点账号（待研判 · 落地到人）</h2><span class="n" id="pa-n"></span>
+            <span class="right">待研判可画像 / 原帖定位 / 去研判；研判完成后移至已研判记录</span></div>
           <div class="body">
             <div class="mini" id="pa-sum" style="margin-bottom:8px;line-height:1.7"></div>
             <div style="overflow-x:auto">
@@ -71,7 +71,8 @@
                 <tbody id="pa-rows"></tbody>
               </table>
             </div>
-            <div class="mini" style="margin-top:6px">判决口径：命中为模型判定（精确率约 50%），「已确认 / 已排除」才是人工研判结论；未研判账号一律标待研判。完整内容已写入报告 §1 研判结论与 §2 画像卡片。</div>
+            <div class="mini" id="pa-resolved" style="margin-top:8px;line-height:1.7"></div>
+            <div class="mini" style="margin-top:4px">判决口径：命中为模型判定（精确率约 50%），「已确认 / 已排除」才是人工研判结论；本表只列待研判重点账号，研判完成后移入上方「已研判账号」与报告 §1.3 / §2.4。完整内容已写入报告 §1 研判结论与 §2 画像卡片。</div>
           </div>
         </section>
 
@@ -96,7 +97,8 @@
               <div><span>1.2</span>风险类型分布</div>
               <div><span>1.3</span>人工研判记录</div>
               <div><span>二</span>重点账号与用户画像（画像卡片）</div>
-              <div><span>2.3</span>跨平台线索（弱候选）</div>
+              <div><span>2.3</span>已研判账号（移至已核预警）</div>
+              <div><span>2.4</span>跨平台线索（弱候选）</div>
               <div><span>三</span>预警 / 热门榜 / 走向预测 / 涉政</div>
               <div><span>四</span>协同群体与账号网络</div>
               <div><span>五</span>典型样本</div>
@@ -179,34 +181,31 @@ if (offline) {
   });
 }
 
-/* ---------- 研判结论与重点账号（与报告 §一/§二 同源） ---------- */
+/* ---------- 研判结论与重点账号（待研判；已研判单列） ---------- */
 const PA = D.problem_accounts || {};
 const accs = PA.accounts || [];
-const REV = D.reviews || {};
+const resolved = PA.resolved || [];
 const paSum = PA.summary || {};
-document.getElementById("pa-n").textContent = `${accs.length} 个账号`;
-if (document.getElementById("md-n")) document.getElementById("md-n").textContent = `重点账号 ${accs.length} · 报告 ${reports.length} 份`;
+document.getElementById("pa-n").textContent = `待研判 ${accs.length} 个 · 已研判 ${resolved.length} 个`;
+if (document.getElementById("md-n")) document.getElementById("md-n").textContent = `待研判 ${accs.length} · 已研判 ${resolved.length} · 报告 ${reports.length} 份`;
 document.getElementById("pa-sum").innerHTML =
-  `<span class="chip ok">命中归并账号 ${paSum.accounts ?? accs.length}</span>　` +
-  `<span class="chip ${(paSum.high || 0) > 0 ? "warn" : ""}">高危 ${paSum.high ?? 0}</span>　` +
+  `<span class="chip ok">待研判 ${accs.length}</span>　` +
+  `<span class="chip ${(paSum.high || 0) > 0 ? "warn" : ""}">待研判中高危 ${paSum.high ?? 0}</span>　` +
   `<span class="chip">已确认 ${paSum.confirmed ?? 0}</span>　` +
   `<span class="chip">已排除 ${paSum.rejected ?? 0}</span>　` +
-  `<span class="chip">待研判 ${paSum.pending ?? 0}</span>` +
-  `　<span class="mut" style="font-size:11px">口径：命中为模型判定，人工研判后在研判台「确认 / 排除」，结论实时同步到本页与报告 1.3。</span>`;
-function decChip(uid) {
-  const d = (REV[uid] || {}).decision || "pending";
-  return d === "confirmed" ? '<span class="tag r2">已确认</span>'
-       : d === "rejected" ? '<span class="tag ok">已排除</span>'
-       : '<span class="tag wait">待研判</span>';
-}
+  `<span class="chip">累计账号 ${paSum.total_accounts ?? accs.length + resolved.length}</span>` +
+  `　<span class="mut" style="font-size:11px">口径：模型命中→人工研判；确认/排除后账号自动移出待研判栏，进入研判台「已核预警」与本页已研判记录，报告同步重算。</span>`;
 document.getElementById("pa-rows").innerHTML = accs.length ? accs.map((a, i) => {
   const labs = Object.entries(a.labels || {}).map(([k, v]) => `<span class="tag r1">${k}×${v}</span>`).join(" ") || '<span class="mut">—</span>';
   const words = (a.top_words || []).slice(0, 3).join("、") || "—";
+  const uid = encodeURIComponent(a.uid);
+  const graphUrl = `/graph.html?uid=${uid}&focus=1`;
+  const threadUrl = a.focus_url || a.thread_url || "#";
   return `<tr>
     <td class="num mut">${i + 1}</td>
-    <td><a href="${a.graph_url || "/graph.html?uid=" + a.uid}" target="_blank"><b>${esc(a.name)}</b></a><div class="mut" style="font-size:10px">UID ${esc(a.uid)}</div></td>
+    <td><a href="${graphUrl}" target="_blank"><b>${esc(a.name)}</b></a><div class="mut" style="font-size:10px">UID ${esc(a.uid)}</div></td>
     <td><span class="chip lv-${a.risk_level === "高危" ? "高" : a.risk_level === "中危" ? "中" : "低"}">${esc(a.risk_level)}</span></td>
-    <td>${decChip(a.uid)}</td>
+    <td><span class="tag wait">待研判</span></td>
     <td class="num cri">${Number(a.max_cri || 0).toFixed(1)}</td>
     <td>${labs}</td>
     <td class="mut">${esc(a.ip || "—")}</td>
@@ -214,12 +213,19 @@ document.getElementById("pa-rows").innerHTML = accs.length ? accs.map((a, i) => 
     <td class="mut" style="font-size:11px">${esc(words)}</td>
     <td class="txt" style="font-size:11.5px">${esc((a.sample || "").slice(0, 46))}${(a.sample || "").length > 46 ? "…" : ""}</td>
     <td style="font-size:11px;white-space:nowrap">
-      <a href="${a.graph_url || "/graph.html?uid=" + a.uid}" target="_blank" style="color:var(--cyan)">画像</a>
-      ${a.thread_url ? ` · <a href="${a.thread_url}" target="_blank" rel="noopener" style="color:var(--cyan)">原帖</a>` : ""}
-      · <a href="/analysis.html" style="color:var(--cyan)">去研判</a>
+      <a href="${graphUrl}" target="_blank" style="color:var(--cyan)">画像</a>
+      ${threadUrl && threadUrl !== "#" ? ` · <a href="${threadUrl}" target="_blank" rel="noopener" style="color:var(--cyan)" title="站内高亮目标回复">原帖定位</a>` : ""}
+      · <a href="/analysis.html?uid=${uid}#rv-${uid}" style="color:var(--cyan)">去研判</a>
     </td>
   </tr>`;
-}).join("") : '<tr><td colspan="11" class="mut">暂无重点账号，点击「重新生成最新报告」或先采集 / 研判</td></tr>';
+}).join("") : '<tr><td colspan="11" class="mut">当前没有待研判重点账号；新命中会随巡检补充，已研判账号见下方记录与研判台「已核预警」。</td></tr>';
+document.getElementById("pa-resolved").innerHTML = resolved.length
+  ? `<span class="mut">已研判账号（已移出待研判栏）：</span>` + resolved.slice(0, 16).map(a => {
+      const u = encodeURIComponent(a.uid);
+      const d = a.decision === "confirmed" ? '<span class="tag r2">已确认</span>' : '<span class="tag ok">已排除</span>';
+      return `<a href="/analysis.html?uid=${u}#rv-${u}" style="color:var(--cyan)">${esc(a.name)}</a> ${d} <span class="mut">${esc(a.decision_at || "")}</span>`;
+    }).join("　")
+  : `<span class="mut">已研判账号：暂无（在研判台确认或排除后会出现在这里，并同步写入报告人工研判记录）。</span>`;
 
 /* ---------- 话题预警 ---------- */
 const alerts = (D.topics && D.topics.alerts) || [];

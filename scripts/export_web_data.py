@@ -61,7 +61,7 @@ def export_risk():
 def export_graph(top_n=60, filename="graph.json"):
     rows = json.load(open(RAW, encoding="utf-8"))
     by_thread = {}
-    name = {}
+    name_votes = {}
     posts = {}
     first_of = {}
     thread_first = {}
@@ -69,7 +69,10 @@ def export_graph(top_n=60, filename="graph.json"):
         uid = r.get("author_uid")
         if not uid:
             continue
-        name[uid] = r.get("author_name") or uid
+        nm = (r.get("author_name") or "").strip()
+        if nm and nm != "楼主":
+            name_votes.setdefault(uid, {})
+            name_votes[uid][nm] = name_votes[uid].get(nm, 0) + 1
         posts[uid] = posts.get(uid, 0) + 1
         by_thread.setdefault(r["tid"], set()).add(uid)
         t = r.get("created_at") or ""
@@ -97,8 +100,23 @@ def export_graph(top_n=60, filename="graph.json"):
         weight[b] = weight.get(b, 0) + w
 
     import networkx as nx
-    keep = set(sorted(weight, key=lambda u: -weight[u])[:top_n])
+    name = {u: (max(name_votes.get(u, {}).items(), key=lambda kv: kv[1])[0] if name_votes.get(u) else u) for u in posts}
+    try:
+        proba = json.load(open(".workbuddy/m01/problem_accounts.json", encoding="utf-8"))
+        focus_uids = {str(a.get("uid")) for a in (proba.get("accounts") or []) + (proba.get("resolved") or []) if a.get("uid")}
+    except Exception:
+        focus_uids = set()
+    ranked = sorted(weight, key=lambda u: -weight[u])
+    keep = set(ranked[:top_n])
+    must = [u for u in focus_uids if u in posts]     # 重点账号必须出现在 60/300 视图里
+    for u in must:
+        keep.add(u)
+    if len(keep) > top_n:
+        removable = [u for u in ranked if u in keep and u not in must]
+        keep -= set(removable[:len(keep) - top_n])
     G = nx.Graph()
+    for u in keep:
+        G.add_node(u)
     for (a, b), w in edges.items():
         if a in keep and b in keep:
             G.add_edge(a, b, weight=w)
@@ -109,7 +127,7 @@ def export_graph(top_n=60, filename="graph.json"):
                 comm[u] = i
 
     # ---- 时间轴（F11 回放）：按首现时间分桶。批次当天按小时，更早的按天 ----
-    order = sorted(keep, key=lambda u: (-weight[u], u))
+    order = sorted(keep, key=lambda u: (-weight.get(u, 0), u))
     max_date = max(first_of.values())[:10] if first_of else ""
 
     def bucket(t):
@@ -136,8 +154,9 @@ def export_graph(top_n=60, filename="graph.json"):
         })
 
     nodes = [{
-        "id": u, "name": "用户" + u[-4:], "posts": posts[u], "value": weight[u],
-        "symbolSize": max(9, min(26, 7 + weight[u] ** 0.45 * 1.6)),
+        "id": u, "name": name.get(u, u), "posts": posts[u], "value": weight.get(u, 0),
+        "symbolSize": max(9, min(26, 7 + (weight.get(u, 0) or 0.6) ** 0.45 * 1.6)),
+        "is_focus": u in focus_uids,
         "category": comm.get(u, 0), "step": node_step[u],
     } for u in order]
     links = [{"source": a, "target": b, "value": w, "step": link_step[(a, b)]}
@@ -146,7 +165,7 @@ def export_graph(top_n=60, filename="graph.json"):
     json.dump({"nodes": nodes, "links": links, "categories": cats,
                "timeline": {"steps": steps, "max_date": max_date}},
               open(f"{OUT_DIR}/{filename}", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("graph:", len(nodes), "nodes", len(links), "links | 时间轴", len(steps), "步", "|", filename)
+    print("graph:", len(nodes), "nodes", len(links), "links | 重点账号已纳入", len(must), "| 时间轴", len(steps), "步 |", filename)
     for st in steps:
         print("   ", st["label"], st["nodes"], "节点", st["edges"], "边")
 

@@ -1,584 +1,608 @@
 {
  "nodes": [
   {
-   "id": "79730222460518",
-   "name": "用户0518",
-   "posts": 39,
-   "value": 304,
-   "symbolSize": 26,
-   "category": 2,
-   "step": 1
-  },
-  {
-   "id": "176027366054843",
-   "name": "用户4843",
-   "posts": 7,
-   "value": 116,
-   "symbolSize": 20.587078288538752,
-   "category": 3,
-   "step": 7
-  },
-  {
-   "id": "157801896369449",
-   "name": "用户9449",
-   "posts": 8,
-   "value": 112,
-   "symbolSize": 20.374208605223096,
-   "category": 7,
-   "step": 3
-  },
-  {
-   "id": "135989362083025",
-   "name": "用户3025",
-   "posts": 6,
-   "value": 110,
-   "symbolSize": 20.26620459976543,
-   "category": 1,
-   "step": 5
-  },
-  {
-   "id": "264673827565295",
-   "name": "用户5295",
-   "posts": 7,
-   "value": 98,
-   "symbolSize": 19.594232796963958,
-   "category": 0,
-   "step": 5
-  },
-  {
-   "id": "38473770326557",
-   "name": "用户6557",
-   "posts": 10,
-   "value": 97,
-   "symbolSize": 19.53623899508255,
-   "category": 6,
-   "step": 8
-  },
-  {
-   "id": "192286113181506",
-   "name": "用户1506",
-   "posts": 6,
-   "value": 87,
-   "symbolSize": 18.937232326450363,
-   "category": 7,
-   "step": 3
-  },
-  {
-   "id": "104825346299921",
-   "name": "用户9921",
-   "posts": 3,
-   "value": 86,
-   "symbolSize": 18.875291684921685,
-   "category": 1,
-   "step": 3
-  },
-  {
-   "id": "52501701678707",
-   "name": "用户8707",
-   "posts": 5,
-   "value": 86,
-   "symbolSize": 18.875291684921685,
-   "category": 5,
-   "step": 7
-  },
-  {
-   "id": "120478579766419",
-   "name": "用户6419",
-   "posts": 4,
-   "value": 81,
-   "symbolSize": 18.55947848934732,
-   "category": 8,
-   "step": 10
-  },
-  {
-   "id": "278759578895334",
-   "name": "用户5334",
-   "posts": 3,
-   "value": 81,
-   "symbolSize": 18.55947848934732,
-   "category": 2,
-   "step": 13
-  },
-  {
-   "id": "16220141172731",
-   "name": "用户2731",
-   "posts": 4,
-   "value": 80,
-   "symbolSize": 18.495039734074638,
-   "category": 0,
-   "step": 0
-  },
-  {
-   "id": "260124551720782",
-   "name": "用户0782",
-   "posts": 6,
-   "value": 76,
-   "symbolSize": 18.232750155192875,
-   "category": 7,
-   "step": 9
-  },
-  {
-   "id": "177376349041162",
-   "name": "用户1162",
-   "posts": 3,
-   "value": 67,
-   "symbolSize": 17.61337828793819,
-   "category": 8,
-   "step": 3
-  },
-  {
-   "id": "216587176987581",
-   "name": "用户7581",
-   "posts": 3,
-   "value": 64,
-   "symbolSize": 17.396830673359815,
-   "category": 8,
-   "step": 11
-  },
-  {
    "id": "102928173380170",
-   "name": "用户0170",
+   "name": "武宗正德",
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 8,
-   "step": 3
+   "is_focus": false,
+   "category": 21,
+   "step": 2
   },
   {
    "id": "103388303055668",
-   "name": "用户5668",
+   "name": "总决赛光头俱乐部",
    "posts": 2,
    "value": 58,
    "symbolSize": 16.946323485971476,
-   "category": 3,
-   "step": 7
-  },
-  {
-   "id": "105402052851469",
-   "name": "用户1469",
-   "posts": 2,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 3,
-   "step": 7
-  },
-  {
-   "id": "113400267972364",
-   "name": "用户2364",
-   "posts": 2,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 3,
-   "step": 7
-  },
-  {
-   "id": "129463128792292",
-   "name": "用户2292",
-   "posts": 2,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 1,
-   "step": 3
-  },
-  {
-   "id": "129599798994448",
-   "name": "用户4448",
-   "posts": 4,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 8,
-   "step": 9
-  },
-  {
-   "id": "133112273022618",
-   "name": "用户2618",
-   "posts": 2,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 8,
-   "step": 9
-  },
-  {
-   "id": "138353891234542",
-   "name": "用户4542",
-   "posts": 2,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 3,
-   "step": 7
-  },
-  {
-   "id": "143106738878300",
-   "name": "用户8300",
-   "posts": 2,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 1,
-   "step": 12
-  },
-  {
-   "id": "177224883525809",
-   "name": "用户5809",
-   "posts": 3,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 1,
-   "step": 5
-  },
-  {
-   "id": "19961417474588",
-   "name": "用户4588",
-   "posts": 2,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 3,
-   "step": 7
-  },
-  {
-   "id": "222385565357635",
-   "name": "用户7635",
-   "posts": 3,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 3,
-   "step": 7
-  },
-  {
-   "id": "258796999337945",
-   "name": "用户7945",
-   "posts": 2,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 3,
-   "step": 7
-  },
-  {
-   "id": "264043886043683",
-   "name": "用户3683",
-   "posts": 3,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 2,
-   "step": 9
-  },
-  {
-   "id": "51426686403503",
-   "name": "用户3503",
-   "posts": 2,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 6,
-   "step": 7
-  },
-  {
-   "id": "75786781963901",
-   "name": "用户3901",
-   "posts": 3,
-   "value": 58,
-   "symbolSize": 16.946323485971476,
-   "category": 2,
-   "step": 10
-  },
-  {
-   "id": "162543567563902",
-   "name": "用户3902",
-   "posts": 3,
-   "value": 57,
-   "symbolSize": 16.868784548081784,
-   "category": 8,
-   "step": 11
-  },
-  {
-   "id": "152741965517827",
-   "name": "用户7827",
-   "posts": 4,
-   "value": 55,
-   "symbolSize": 16.71143019700231,
-   "category": 6,
+   "is_focus": false,
+   "category": 20,
    "step": 8
   },
   {
-   "id": "165884803515112",
-   "name": "用户5112",
+   "id": "105402052851469",
+   "name": "体彩天天红",
    "posts": 2,
-   "value": 54,
-   "symbolSize": 16.631571979161265,
-   "category": 0,
-   "step": 5
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 20,
+   "step": 8
   },
   {
-   "id": "173237934121278",
-   "name": "用户1278",
-   "posts": 3,
-   "value": 54,
-   "symbolSize": 16.631571979161265,
+   "id": "113400267972364",
+   "name": "村里的阿芬儿",
+   "posts": 2,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 20,
+   "step": 8
+  },
+  {
+   "id": "129463128792292",
+   "name": "记性太好",
+   "posts": 2,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
    "category": 3,
-   "step": 7
+   "step": 2
   },
   {
-   "id": "193346725398543",
-   "name": "用户8543",
-   "posts": 3,
-   "value": 54,
-   "symbolSize": 16.631571979161265,
-   "category": 6,
-   "step": 12
-  },
-  {
-   "id": "74231647555141",
-   "name": "用户5141",
-   "posts": 10,
-   "value": 53,
-   "symbolSize": 16.550896174428306,
-   "category": 0,
-   "step": 9
-  },
-  {
-   "id": "10224174383095",
-   "name": "用户3095",
-   "posts": 3,
-   "value": 52,
-   "symbolSize": 16.46937874490575,
-   "category": 2,
-   "step": 7
-  },
-  {
-   "id": "122102068990639",
-   "name": "用户0639",
+   "id": "129599798994448",
+   "name": "眷恋晚秋",
    "posts": 4,
-   "value": 52,
-   "symbolSize": 16.46937874490575,
-   "category": 2,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 5,
+   "step": 10
+  },
+  {
+   "id": "133112273022618",
+   "name": "暖浪拂心田",
+   "posts": 2,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 21,
+   "step": 10
+  },
+  {
+   "id": "138353891234542",
+   "name": "一日一城的够特",
+   "posts": 2,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 0,
+   "step": 8
+  },
+  {
+   "id": "143106738878300",
+   "name": "虎扑JR2086350670",
+   "posts": 2,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 18,
    "step": 13
   },
   {
+   "id": "19961417474588",
+   "name": "会奔跑的绵羊",
+   "posts": 2,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 20,
+   "step": 8
+  },
+  {
+   "id": "222385565357635",
+   "name": "用户0716114602",
+   "posts": 3,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 0,
+   "step": 8
+  },
+  {
+   "id": "258796999337945",
+   "name": "正義篮球",
+   "posts": 2,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 0,
+   "step": 8
+  },
+  {
+   "id": "264043886043683",
+   "name": "唯有弯道超车",
+   "posts": 3,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 5,
+   "step": 10
+  },
+  {
+   "id": "51426686403503",
+   "name": "灯火重生",
+   "posts": 2,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 17,
+   "step": 8
+  },
+  {
+   "id": "75786781963901",
+   "name": "youngbrainer",
+   "posts": 3,
+   "value": 58,
+   "symbolSize": 16.946323485971476,
+   "is_focus": false,
+   "category": 5,
+   "step": 11
+  },
+  {
+   "id": "162543567563902",
+   "name": "红唇呓语",
+   "posts": 3,
+   "value": 57,
+   "symbolSize": 16.868784548081784,
+   "is_focus": false,
+   "category": 21,
+   "step": 12
+  },
+  {
+   "id": "152741965517827",
+   "name": "虎扑JR1998903168",
+   "posts": 4,
+   "value": 55,
+   "symbolSize": 16.71143019700231,
+   "is_focus": false,
+   "category": 8,
+   "step": 9
+  },
+  {
+   "id": "165884803515112",
+   "name": "要开心快乐",
+   "posts": 2,
+   "value": 54,
+   "symbolSize": 16.631571979161265,
+   "is_focus": false,
+   "category": 11,
+   "step": 4
+  },
+  {
+   "id": "173237934121278",
+   "name": "SC30丶库里",
+   "posts": 3,
+   "value": 54,
+   "symbolSize": 16.631571979161265,
+   "is_focus": false,
+   "category": 0,
+   "step": 8
+  },
+  {
+   "id": "193346725398543",
+   "name": "拉黑是一种态度",
+   "posts": 3,
+   "value": 54,
+   "symbolSize": 16.631571979161265,
+   "is_focus": false,
+   "category": 17,
+   "step": 13
+  },
+  {
+   "id": "74231647555141",
+   "name": "乔丹也虐菜鸡",
+   "posts": 10,
+   "value": 53,
+   "symbolSize": 16.550896174428306,
+   "is_focus": false,
+   "category": 18,
+   "step": 10
+  },
+  {
+   "id": "10224174383095",
+   "name": "虎扑JR0784680869",
+   "posts": 3,
+   "value": 52,
+   "symbolSize": 16.46937874490575,
+   "is_focus": false,
+   "category": 16,
+   "step": 8
+  },
+  {
+   "id": "122102068990639",
+   "name": "我是爷爷带大的",
+   "posts": 4,
+   "value": 52,
+   "symbolSize": 16.46937874490575,
+   "is_focus": false,
+   "category": 18,
+   "step": 14
+  },
+  {
    "id": "161100274594190",
-   "name": "用户4190",
+   "name": "wzc3838",
    "posts": 2,
    "value": 52,
    "symbolSize": 16.46937874490575,
-   "category": 1,
+   "is_focus": false,
+   "category": 18,
    "step": 6
   },
   {
    "id": "211381570340824",
-   "name": "用户0824",
+   "name": "牛逼的小老虎",
    "posts": 2,
    "value": 52,
    "symbolSize": 16.46937874490575,
-   "category": 1,
+   "is_focus": false,
+   "category": 18,
    "step": 6
   },
   {
    "id": "231913109124436",
-   "name": "用户4436",
+   "name": "虎扑JR0575894008",
    "posts": 2,
    "value": 52,
    "symbolSize": 16.46937874490575,
-   "category": 1,
-   "step": 3
+   "is_focus": false,
+   "category": 18,
+   "step": 2
   },
   {
    "id": "176674274599424",
-   "name": "用户9424",
+   "name": "高速开车不戴",
    "posts": 2,
    "value": 51,
    "symbolSize": 16.38699446746179,
-   "category": 0,
-   "step": 13
+   "is_focus": false,
+   "category": 18,
+   "step": 14
   },
   {
    "id": "100250904713633",
-   "name": "用户3633",
+   "name": "必须瘦下来aaa",
    "posts": 3,
    "value": 50,
    "symbolSize": 16.30371685076448,
-   "category": 0,
-   "step": 11
+   "is_focus": false,
+   "category": 18,
+   "step": 12
   },
   {
    "id": "129770774082874",
-   "name": "用户2874",
+   "name": "Andy活着",
    "posts": 2,
    "value": 50,
    "symbolSize": 16.30371685076448,
-   "category": 0,
-   "step": 7
-  },
-  {
-   "id": "149776038850800",
-   "name": "用户0800",
-   "posts": 4,
-   "value": 50,
-   "symbolSize": 16.30371685076448,
-   "category": 5,
-   "step": 7
-  },
-  {
-   "id": "108501355430083",
-   "name": "用户0083",
-   "posts": 4,
-   "value": 49,
-   "symbolSize": 16.219518044722097,
-   "category": 0,
-   "step": 10
-  },
-  {
-   "id": "114573286269938",
-   "name": "用户9938",
-   "posts": 2,
-   "value": 49,
-   "symbolSize": 16.219518044722097,
-   "category": 8,
+   "is_focus": false,
+   "category": 2,
    "step": 8
   },
   {
-   "id": "191016717547856",
-   "name": "用户7856",
+   "id": "149776038850800",
+   "name": "WarofRosesLynn",
+   "posts": 4,
+   "value": 50,
+   "symbolSize": 16.30371685076448,
+   "is_focus": false,
+   "category": 13,
+   "step": 8
+  },
+  {
+   "id": "108501355430083",
+   "name": "懒胜",
+   "posts": 4,
+   "value": 49,
+   "symbolSize": 16.219518044722097,
+   "is_focus": false,
+   "category": 5,
+   "step": 11
+  },
+  {
+   "id": "114573286269938",
+   "name": "黛西露珠毛毛",
    "posts": 2,
    "value": 49,
    "symbolSize": 16.219518044722097,
-   "category": 0,
+   "is_focus": false,
+   "category": 21,
+   "step": 9
+  },
+  {
+   "id": "191016717547856",
+   "name": "我的小十六",
+   "posts": 2,
+   "value": 49,
+   "symbolSize": 16.219518044722097,
+   "is_focus": false,
+   "category": 5,
    "step": 0
   },
   {
    "id": "206147628722693",
-   "name": "用户2693",
+   "name": "欧美亚非拉",
    "posts": 3,
    "value": 49,
    "symbolSize": 16.219518044722097,
-   "category": 8,
-   "step": 13
+   "is_focus": false,
+   "category": 21,
+   "step": 14
   },
   {
    "id": "128902804159132",
-   "name": "用户9132",
+   "name": "竹杖芒鞋轻胜马CS",
    "posts": 3,
    "value": 48,
    "symbolSize": 16.134368741464655,
-   "category": 1,
-   "step": 3
-  },
-  {
-   "id": "250610364055618",
-   "name": "用户5618",
-   "posts": 3,
-   "value": 48,
-   "symbolSize": 16.134368741464655,
-   "category": 2,
-   "step": 4
-  },
-  {
-   "id": "44974465864462",
-   "name": "用户4462",
-   "posts": 2,
-   "value": 48,
-   "symbolSize": 16.134368741464655,
-   "category": 7,
-   "step": 13
-  },
-  {
-   "id": "201547682277838",
-   "name": "用户7838",
-   "posts": 2,
-   "value": 47,
-   "symbolSize": 16.048238066882554,
-   "category": 2,
-   "step": 10
-  },
-  {
-   "id": "204727644753701",
-   "name": "用户3701",
-   "posts": 4,
-   "value": 47,
-   "symbolSize": 16.048238066882554,
-   "category": 2,
+   "is_focus": false,
+   "category": 3,
    "step": 2
   },
   {
-   "id": "209858176894596",
-   "name": "用户4596",
+   "id": "250610364055618",
+   "name": "往来无白嫖",
+   "posts": 3,
+   "value": 48,
+   "symbolSize": 16.134368741464655,
+   "is_focus": false,
+   "category": 5,
+   "step": 3
+  },
+  {
+   "id": "44974465864462",
+   "name": "黴笑甜瓜",
+   "posts": 2,
+   "value": 48,
+   "symbolSize": 16.134368741464655,
+   "is_focus": false,
+   "category": 19,
+   "step": 14
+  },
+  {
+   "id": "201547682277838",
+   "name": "虎扑JR1841274086",
    "posts": 2,
    "value": 47,
    "symbolSize": 16.048238066882554,
-   "category": 7,
-   "step": 9
+   "is_focus": false,
+   "category": 5,
+   "step": 11
+  },
+  {
+   "id": "204727644753701",
+   "name": "一走就是八步",
+   "posts": 4,
+   "value": 47,
+   "symbolSize": 16.048238066882554,
+   "is_focus": false,
+   "category": 16,
+   "step": 1
+  },
+  {
+   "id": "209858176894596",
+   "name": "戒了詹姆斯我不习惯",
+   "posts": 2,
+   "value": 47,
+   "symbolSize": 16.048238066882554,
+   "is_focus": false,
+   "category": 1,
+   "step": 10
   },
   {
    "id": "14720556820566",
-   "name": "用户0566",
+   "name": "GogoChelsea",
    "posts": 2,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 4,
-   "step": 7
+   "is_focus": false,
+   "category": 12,
+   "step": 8
   },
   {
    "id": "181670404850489",
-   "name": "用户0489",
+   "name": "倍儿爽",
    "posts": 4,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 1,
+   "is_focus": false,
+   "category": 18,
    "step": 6
   },
   {
    "id": "207458739682096",
-   "name": "用户2096",
+   "name": "water_st",
    "posts": 4,
    "value": 46,
    "symbolSize": 15.961093461600319,
-   "category": 1,
+   "is_focus": false,
+   "category": 3,
+   "step": 4
+  },
+  {
+   "id": "113365677314947",
+   "name": "Timetry",
+   "posts": 2,
+   "value": 29,
+   "symbolSize": 14.281134971529434,
+   "is_focus": true,
+   "category": 16,
+   "step": 8
+  },
+  {
+   "id": "115220456008730",
+   "name": "叫我小果冻",
+   "posts": 1,
+   "value": 29,
+   "symbolSize": 14.281134971529434,
+   "is_focus": true,
+   "category": 20,
+   "step": 8
+  },
+  {
+   "id": "163919182898903",
+   "name": "陌路321",
+   "posts": 1,
+   "value": 29,
+   "symbolSize": 14.281134971529434,
+   "is_focus": true,
+   "category": 3,
    "step": 5
   },
   {
-   "id": "229153196356480",
-   "name": "用户6480",
+   "id": "16470646607354",
+   "name": "虎扑JR1911488914",
    "posts": 2,
-   "value": 46,
-   "symbolSize": 15.961093461600319,
-   "category": 4,
+   "value": 29,
+   "symbolSize": 14.281134971529434,
+   "is_focus": true,
+   "category": 16,
+   "step": 8
+  },
+  {
+   "id": "196020412386998",
+   "name": "黑暗骑士K",
+   "posts": 1,
+   "value": 29,
+   "symbolSize": 14.281134971529434,
+   "is_focus": true,
+   "category": 3,
+   "step": 4
+  },
+  {
+   "id": "249559351557110",
+   "name": "喝大瓶脉动",
+   "posts": 1,
+   "value": 29,
+   "symbolSize": 14.281134971529434,
+   "is_focus": true,
+   "category": 16,
+   "step": 8
+  },
+  {
+   "id": "62131040025754",
+   "name": "优秀的贾巴里",
+   "posts": 1,
+   "value": 29,
+   "symbolSize": 14.281134971529434,
+   "is_focus": true,
+   "category": 17,
+   "step": 8
+  },
+  {
+   "id": "68590015127727",
+   "name": "虎扑JR1808770141",
+   "posts": 3,
+   "value": 25,
+   "symbolSize": 13.810719380166278,
+   "is_focus": true,
+   "category": 13,
+   "step": 8
+  },
+  {
+   "id": "25859225850624",
+   "name": "什锦饼干",
+   "posts": 2,
+   "value": 23,
+   "symbolSize": 13.559904378580448,
+   "is_focus": true,
+   "category": 14,
+   "step": 8
+  },
+  {
+   "id": "176779504987639",
+   "name": "哈登康康uzi",
+   "posts": 1,
+   "value": 21,
+   "symbolSize": 13.29678210688221,
+   "is_focus": true,
+   "category": 2,
+   "step": 8
+  },
+  {
+   "id": "80644064253745",
+   "name": "梅球王和库萌神",
+   "posts": 4,
+   "value": 19,
+   "symbolSize": 13.019481763818078,
+   "is_focus": true,
+   "category": 9,
+   "step": 8
+  },
+  {
+   "id": "136011936318462",
+   "name": "虎扑JR1010527151",
+   "posts": 2,
+   "value": 17,
+   "symbolSize": 12.725613092336724,
+   "is_focus": true,
+   "category": 12,
+   "step": 8
+  },
+  {
+   "id": "87505829481086",
+   "name": "虎扑JR0801776904",
+   "posts": 2,
+   "value": 16,
+   "symbolSize": 12.571523605095194,
+   "is_focus": true,
+   "category": 15,
+   "step": 8
+  },
+  {
+   "id": "185879132534788",
+   "name": "肥美的肉体",
+   "posts": 2,
+   "value": 15,
+   "symbolSize": 12.412040641205014,
+   "is_focus": true,
+   "category": 6,
    "step": 7
+  },
+  {
+   "id": "136887961939668",
+   "name": "虎扑JR1728829349",
+   "posts": 1,
+   "value": 14,
+   "symbolSize": 12.246595696805961,
+   "is_focus": true,
+   "category": 4,
+   "step": 4
+  },
+  {
+   "id": "185314423289801",
+   "name": "DrStrangeLove",
+   "posts": 1,
+   "value": 4,
+   "symbolSize": 9.985705572917784,
+   "is_focus": true,
+   "category": 7,
+   "step": 8
+  },
+  {
+   "id": "95004524563617",
+   "name": "香菜不吃考研IKUN版",
+   "posts": 2,
+   "value": 0,
+   "symbolSize": 9,
+   "is_focus": true,
+   "category": 10,
+   "step": 8
   }
  ],
  "links": [
   {
-   "source": "16220141172731",
-   "target": "191016717547856",
-   "value": 1,
-   "step": 0
-  },
-  {
-   "source": "135989362083025",
-   "target": "161100274594190",
-   "value": 1,
-   "step": 6
-  },
-  {
-   "source": "135989362083025",
-   "target": "181670404850489",
-   "value": 1,
-   "step": 6
-  },
-  {
-   "source": "135989362083025",
-   "target": "211381570340824",
-   "value": 2,
-   "step": 6
-  },
-  {
-   "source": "135989362083025",
-   "target": "231913109124436",
-   "value": 1,
-   "step": 6
-  },
-  {
-   "source": "135989362083025",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 6
-  },
-  {
    "source": "161100274594190",
    "target": "181670404850489",
    "value": 1,
@@ -597,12 +621,6 @@
    "step": 6
   },
   {
-   "source": "161100274594190",
-   "target": "79730222460518",
-   "value": 2,
-   "step": 6
-  },
-  {
    "source": "181670404850489",
    "target": "211381570340824",
    "value": 1,
@@ -615,668 +633,344 @@
    "step": 6
   },
   {
-   "source": "181670404850489",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 6
-  },
-  {
    "source": "211381570340824",
    "target": "231913109124436",
    "value": 1,
    "step": 6
   },
   {
-   "source": "211381570340824",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 6
-  },
-  {
-   "source": "231913109124436",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 6
-  },
-  {
    "source": "129463128792292",
-   "target": "135989362083025",
+   "target": "163919182898903",
    "value": 1,
    "step": 5
   },
   {
    "source": "129463128792292",
-   "target": "177224883525809",
+   "target": "196020412386998",
    "value": 1,
-   "step": 5
+   "step": 4
   },
   {
    "source": "129463128792292",
    "target": "207458739682096",
    "value": 1,
-   "step": 5
+   "step": 4
   },
   {
-   "source": "135989362083025",
-   "target": "177224883525809",
+   "source": "163919182898903",
+   "target": "196020412386998",
    "value": 1,
    "step": 5
   },
   {
-   "source": "135989362083025",
+   "source": "163919182898903",
    "target": "207458739682096",
    "value": 1,
    "step": 5
   },
   {
-   "source": "177224883525809",
+   "source": "196020412386998",
    "target": "207458739682096",
    "value": 1,
-   "step": 5
+   "step": 4
+  },
+  {
+   "source": "51426686403503",
+   "target": "62131040025754",
+   "value": 1,
+   "step": 8
+  },
+  {
+   "source": "10224174383095",
+   "target": "113365677314947",
+   "value": 1,
+   "step": 8
+  },
+  {
+   "source": "10224174383095",
+   "target": "16470646607354",
+   "value": 1,
+   "step": 8
   },
   {
    "source": "10224174383095",
    "target": "204727644753701",
    "value": 1,
-   "step": 7
+   "step": 8
+  },
+  {
+   "source": "10224174383095",
+   "target": "249559351557110",
+   "value": 1,
+   "step": 8
+  },
+  {
+   "source": "113365677314947",
+   "target": "16470646607354",
+   "value": 1,
+   "step": 8
+  },
+  {
+   "source": "113365677314947",
+   "target": "204727644753701",
+   "value": 1,
+   "step": 8
+  },
+  {
+   "source": "113365677314947",
+   "target": "249559351557110",
+   "value": 1,
+   "step": 8
+  },
+  {
+   "source": "16470646607354",
+   "target": "204727644753701",
+   "value": 1,
+   "step": 8
+  },
+  {
+   "source": "16470646607354",
+   "target": "249559351557110",
+   "value": 1,
+   "step": 8
+  },
+  {
+   "source": "204727644753701",
+   "target": "249559351557110",
+   "value": 1,
+   "step": 8
+  },
+  {
+   "source": "129770774082874",
+   "target": "176779504987639",
+   "value": 1,
+   "step": 8
   },
   {
    "source": "105402052851469",
    "target": "19961417474588",
    "value": 1,
-   "step": 7
+   "step": 8
   },
   {
    "source": "138353891234542",
    "target": "173237934121278",
    "value": 1,
-   "step": 7
-  },
-  {
-   "source": "138353891234542",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 7
+   "step": 8
   },
   {
    "source": "138353891234542",
    "target": "222385565357635",
    "value": 1,
-   "step": 7
+   "step": 8
   },
   {
    "source": "138353891234542",
    "target": "258796999337945",
    "value": 1,
-   "step": 7
-  },
-  {
-   "source": "173237934121278",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 7
+   "step": 8
   },
   {
    "source": "173237934121278",
    "target": "222385565357635",
    "value": 1,
-   "step": 7
+   "step": 8
   },
   {
    "source": "173237934121278",
    "target": "258796999337945",
    "value": 1,
-   "step": 7
-  },
-  {
-   "source": "176027366054843",
-   "target": "222385565357635",
-   "value": 1,
-   "step": 7
-  },
-  {
-   "source": "176027366054843",
-   "target": "258796999337945",
-   "value": 1,
-   "step": 7
+   "step": 8
   },
   {
    "source": "222385565357635",
    "target": "258796999337945",
    "value": 2,
-   "step": 7
-  },
-  {
-   "source": "104825346299921",
-   "target": "176027366054843",
-   "value": 1,
-   "step": 7
-  },
-  {
-   "source": "104825346299921",
-   "target": "19961417474588",
-   "value": 1,
-   "step": 7
-  },
-  {
-   "source": "176027366054843",
-   "target": "19961417474588",
-   "value": 1,
-   "step": 7
+   "step": 8
   },
   {
    "source": "103388303055668",
    "target": "105402052851469",
    "value": 1,
-   "step": 7
+   "step": 8
   },
   {
    "source": "103388303055668",
    "target": "113400267972364",
    "value": 1,
-   "step": 7
+   "step": 8
   },
   {
    "source": "105402052851469",
    "target": "113400267972364",
    "value": 1,
-   "step": 7
+   "step": 8
   },
   {
-   "source": "14720556820566",
-   "target": "229153196356480",
-   "value": 2,
-   "step": 7
+   "source": "103388303055668",
+   "target": "115220456008730",
+   "value": 1,
+   "step": 8
+  },
+  {
+   "source": "136011936318462",
+   "target": "14720556820566",
+   "value": 1,
+   "step": 8
   },
   {
    "source": "149776038850800",
-   "target": "52501701678707",
-   "value": 2,
-   "step": 7
-  },
-  {
-   "source": "135989362083025",
-   "target": "216587176987581",
+   "target": "68590015127727",
    "value": 1,
-   "step": 13
-  },
-  {
-   "source": "152741965517827",
-   "target": "38473770326557",
-   "value": 2,
    "step": 8
   },
   {
    "source": "100250904713633",
-   "target": "16220141172731",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "100250904713633",
    "target": "176674274599424",
    "value": 1,
-   "step": 13
-  },
-  {
-   "source": "100250904713633",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 13
+   "step": 14
   },
   {
    "source": "100250904713633",
    "target": "74231647555141",
    "value": 1,
-   "step": 13
-  },
-  {
-   "source": "16220141172731",
-   "target": "176674274599424",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "16220141172731",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "16220141172731",
-   "target": "74231647555141",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "176674274599424",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 13
+   "step": 14
   },
   {
    "source": "176674274599424",
    "target": "74231647555141",
    "value": 1,
-   "step": 13
-  },
-  {
-   "source": "264673827565295",
-   "target": "74231647555141",
-   "value": 2,
-   "step": 13
-  },
-  {
-   "source": "143106738878300",
-   "target": "192286113181506",
-   "value": 1,
-   "step": 12
-  },
-  {
-   "source": "104825346299921",
-   "target": "128902804159132",
-   "value": 1,
-   "step": 3
-  },
-  {
-   "source": "104825346299921",
-   "target": "129463128792292",
-   "value": 1,
-   "step": 3
-  },
-  {
-   "source": "104825346299921",
-   "target": "16220141172731",
-   "value": 1,
-   "step": 3
-  },
-  {
-   "source": "104825346299921",
-   "target": "231913109124436",
-   "value": 1,
-   "step": 3
+   "step": 14
   },
   {
    "source": "128902804159132",
    "target": "129463128792292",
    "value": 1,
-   "step": 3
-  },
-  {
-   "source": "128902804159132",
-   "target": "16220141172731",
-   "value": 1,
-   "step": 3
+   "step": 2
   },
   {
    "source": "128902804159132",
    "target": "231913109124436",
    "value": 1,
-   "step": 3
-  },
-  {
-   "source": "129463128792292",
-   "target": "16220141172731",
-   "value": 1,
-   "step": 3
+   "step": 2
   },
   {
    "source": "129463128792292",
    "target": "231913109124436",
    "value": 1,
-   "step": 3
-  },
-  {
-   "source": "16220141172731",
-   "target": "231913109124436",
-   "value": 1,
-   "step": 3
-  },
-  {
-   "source": "157801896369449",
-   "target": "209858176894596",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "157801896369449",
-   "target": "260124551720782",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "209858176894596",
-   "target": "260124551720782",
-   "value": 2,
-   "step": 9
+   "step": 2
   },
   {
    "source": "10224174383095",
    "target": "122102068990639",
    "value": 1,
-   "step": 13
-  },
-  {
-   "source": "10224174383095",
-   "target": "278759578895334",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "122102068990639",
-   "target": "278759578895334",
-   "value": 1,
-   "step": 13
+   "step": 14
   },
   {
    "source": "193346725398543",
    "target": "51426686403503",
    "value": 1,
-   "step": 12
-  },
-  {
-   "source": "207458739682096",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 9
-  },
-  {
-   "source": "157801896369449",
-   "target": "44974465864462",
-   "value": 2,
    "step": 13
-  },
-  {
-   "source": "165884803515112",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 5
-  },
-  {
-   "source": "165884803515112",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 5
-  },
-  {
-   "source": "264673827565295",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 5
   },
   {
    "source": "128902804159132",
    "target": "250610364055618",
    "value": 1,
-   "step": 4
-  },
-  {
-   "source": "128902804159132",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 4
-  },
-  {
-   "source": "250610364055618",
-   "target": "79730222460518",
-   "value": 2,
-   "step": 4
-  },
-  {
-   "source": "135989362083025",
-   "target": "143106738878300",
-   "value": 1,
-   "step": 13
+   "step": 3
   },
   {
    "source": "143106738878300",
    "target": "211381570340824",
    "value": 1,
-   "step": 13
-  },
-  {
-   "source": "120478579766419",
-   "target": "129599798994448",
-   "value": 1,
-   "step": 10
-  },
-  {
-   "source": "120478579766419",
-   "target": "133112273022618",
-   "value": 1,
-   "step": 10
-  },
-  {
-   "source": "120478579766419",
-   "target": "177376349041162",
-   "value": 1,
-   "step": 10
-  },
-  {
-   "source": "120478579766419",
-   "target": "264043886043683",
-   "value": 1,
-   "step": 10
+   "step": 14
   },
   {
    "source": "129599798994448",
    "target": "133112273022618",
    "value": 1,
-   "step": 9
-  },
-  {
-   "source": "129599798994448",
-   "target": "177376349041162",
-   "value": 1,
-   "step": 9
+   "step": 10
   },
   {
    "source": "129599798994448",
    "target": "264043886043683",
    "value": 1,
-   "step": 9
-  },
-  {
-   "source": "133112273022618",
-   "target": "177376349041162",
-   "value": 1,
-   "step": 9
+   "step": 10
   },
   {
    "source": "133112273022618",
    "target": "264043886043683",
    "value": 1,
-   "step": 9
-  },
-  {
-   "source": "177376349041162",
-   "target": "264043886043683",
-   "value": 1,
-   "step": 9
+   "step": 10
   },
   {
    "source": "201547682277838",
    "target": "204727644753701",
    "value": 1,
-   "step": 12
+   "step": 13
   },
   {
    "source": "102928173380170",
    "target": "133112273022618",
    "value": 1,
-   "step": 13
+   "step": 14
   },
   {
    "source": "102928173380170",
    "target": "162543567563902",
    "value": 1,
-   "step": 13
+   "step": 14
   },
   {
    "source": "102928173380170",
    "target": "206147628722693",
    "value": 1,
-   "step": 13
+   "step": 14
   },
   {
    "source": "133112273022618",
    "target": "162543567563902",
    "value": 1,
-   "step": 13
+   "step": 14
   },
   {
    "source": "133112273022618",
    "target": "206147628722693",
    "value": 1,
-   "step": 13
+   "step": 14
   },
   {
    "source": "162543567563902",
    "target": "206147628722693",
    "value": 1,
-   "step": 13
+   "step": 14
   },
   {
    "source": "122102068990639",
    "target": "161100274594190",
    "value": 1,
-   "step": 13
+   "step": 14
   },
   {
    "source": "122102068990639",
    "target": "176674274599424",
    "value": 1,
-   "step": 13
-  },
-  {
-   "source": "122102068990639",
-   "target": "177224883525809",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "122102068990639",
-   "target": "260124551720782",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "122102068990639",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 13
+   "step": 14
   },
   {
    "source": "161100274594190",
    "target": "176674274599424",
    "value": 1,
-   "step": 13
-  },
-  {
-   "source": "161100274594190",
-   "target": "177224883525809",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "161100274594190",
-   "target": "260124551720782",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "176674274599424",
-   "target": "177224883525809",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "176674274599424",
-   "target": "260124551720782",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "176674274599424",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "177224883525809",
-   "target": "260124551720782",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "177224883525809",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "260124551720782",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 13
+   "step": 14
   },
   {
    "source": "100250904713633",
    "target": "162543567563902",
    "value": 1,
-   "step": 11
-  },
-  {
-   "source": "157801896369449",
-   "target": "192286113181506",
-   "value": 2,
-   "step": 3
-  },
-  {
-   "source": "192286113181506",
-   "target": "44974465864462",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "193346725398543",
-   "target": "38473770326557",
-   "value": 1,
-   "step": 17
+   "step": 12
   },
   {
    "source": "114573286269938",
    "target": "206147628722693",
-   "value": 1,
-   "step": 14
-  },
-  {
-   "source": "114573286269938",
-   "target": "216587176987581",
-   "value": 1,
-   "step": 15
-  },
-  {
-   "source": "114573286269938",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 14
-  },
-  {
-   "source": "206147628722693",
-   "target": "216587176987581",
-   "value": 1,
-   "step": 15
-  },
-  {
-   "source": "206147628722693",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "216587176987581",
-   "target": "264673827565295",
    "value": 1,
    "step": 15
   },
@@ -1284,115 +978,49 @@
    "source": "201547682277838",
    "target": "250610364055618",
    "value": 1,
-   "step": 10
+   "step": 11
   },
   {
    "source": "201547682277838",
    "target": "264043886043683",
    "value": 1,
-   "step": 10
+   "step": 11
   },
   {
    "source": "201547682277838",
    "target": "75786781963901",
    "value": 1,
-   "step": 10
-  },
-  {
-   "source": "201547682277838",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 10
+   "step": 11
   },
   {
    "source": "250610364055618",
    "target": "264043886043683",
    "value": 1,
-   "step": 9
+   "step": 10
   },
   {
    "source": "250610364055618",
    "target": "75786781963901",
    "value": 1,
-   "step": 10
+   "step": 11
   },
   {
    "source": "264043886043683",
    "target": "75786781963901",
    "value": 1,
-   "step": 10
-  },
-  {
-   "source": "264043886043683",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 9
-  },
-  {
-   "source": "75786781963901",
-   "target": "79730222460518",
-   "value": 2,
-   "step": 10
-  },
-  {
-   "source": "120478579766419",
-   "target": "209858176894596",
-   "value": 1,
-   "step": 10
-  },
-  {
-   "source": "120478579766419",
-   "target": "260124551720782",
-   "value": 1,
-   "step": 10
-  },
-  {
-   "source": "120478579766419",
-   "target": "181670404850489",
-   "value": 1,
-   "step": 13
-  },
-  {
-   "source": "152741965517827",
-   "target": "264673827565295",
-   "value": 1,
-   "step": 18
-  },
-  {
-   "source": "278759578895334",
-   "target": "75786781963901",
-   "value": 1,
-   "step": 16
-  },
-  {
-   "source": "278759578895334",
-   "target": "79730222460518",
-   "value": 1,
-   "step": 16
+   "step": 11
   },
   {
    "source": "108501355430083",
    "target": "191016717547856",
    "value": 1,
-   "step": 13
-  },
-  {
-   "source": "102928173380170",
-   "target": "157801896369449",
-   "value": 1,
-   "step": 3
-  },
-  {
-   "source": "102928173380170",
-   "target": "192286113181506",
-   "value": 1,
-   "step": 3
+   "step": 14
   },
   {
    "source": "108501355430083",
    "target": "129599798994448",
    "value": 1,
-   "step": 10
+   "step": 11
   }
  ],
  "categories": [
@@ -1404,104 +1032,102 @@
   5,
   6,
   7,
-  8
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21
  ],
  "timeline": {
   "steps": [
    {
     "label": "2026-09-28",
-    "nodes": 2,
-    "edges": 1
-   },
-   {
-    "label": "2026-09-29",
-    "nodes": 3,
-    "edges": 1
+    "nodes": 1,
+    "edges": 0
    },
    {
     "label": "2026-12-02",
-    "nodes": 4,
-    "edges": 1
+    "nodes": 2,
+    "edges": 0
    },
    {
     "label": "2026-12-03",
-    "nodes": 12,
-    "edges": 14
+    "nodes": 6,
+    "edges": 3
    },
    {
     "label": "2026-12-04",
-    "nodes": 13,
-    "edges": 17
+    "nodes": 7,
+    "edges": 4
    },
    {
     "label": "2026-12-09",
-    "nodes": 18,
-    "edges": 26
+    "nodes": 11,
+    "edges": 7
+   },
+   {
+    "label": "2026-12-10",
+    "nodes": 12,
+    "edges": 10
    },
    {
     "label": "2026-12-11",
-    "nodes": 21,
-    "edges": 41
+    "nodes": 15,
+    "edges": 16
+   },
+   {
+    "label": "2026-12-12",
+    "nodes": 16,
+    "edges": 16
    },
    {
     "label": "2026-12-13",
-    "nodes": 37,
-    "edges": 61
+    "nodes": 42,
+    "edges": 41
    },
    {
     "label": "2026-12-14",
-    "nodes": 40,
-    "edges": 62
+    "nodes": 44,
+    "edges": 41
    },
    {
     "label": "2026-12-17",
-    "nodes": 46,
-    "edges": 72
+    "nodes": 49,
+    "edges": 45
    },
    {
     "label": "2026-12-18",
-    "nodes": 50,
-    "edges": 86
+    "nodes": 52,
+    "edges": 51
    },
    {
     "label": "2026-12-19",
-    "nodes": 53,
-    "edges": 87
+    "nodes": 54,
+    "edges": 52
    },
    {
     "label": "2026-12-20",
-    "nodes": 55,
-    "edges": 90
+    "nodes": 56,
+    "edges": 54
    },
    {
     "label": "2026-12-21",
     "nodes": 60,
-    "edges": 133
+    "edges": 69
    },
    {
     "label": "2026-12-22 03",
     "nodes": 60,
-    "edges": 135
-   },
-   {
-    "label": "2026-12-22 04",
-    "nodes": 60,
-    "edges": 138
-   },
-   {
-    "label": "2026-12-22 05",
-    "nodes": 60,
-    "edges": 140
-   },
-   {
-    "label": "2026-12-22 09",
-    "nodes": 60,
-    "edges": 141
-   },
-   {
-    "label": "2026-12-22 12",
-    "nodes": 60,
-    "edges": 142
+    "edges": 70
    }
   ],
   "max_date": "2026-12-22"
